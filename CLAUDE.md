@@ -38,4 +38,4 @@ line here, written as the rule to follow.
 - The boat picture is the 3D model render with the caption "3D model, not a photo". Replace it with a real photo once the robot is assembled.
 - Cost comparison, competitor comparison and revenue estimates live in one compact money block, with every number stamped estimate or receipt. The SDGs are one short line inside that block, not a section.
 - No FAQ section. An answer that is still true goes on the page it belongs to.
-- Do not start the build or assume a style frame until `docs/site-v2/DECISIONS.md` names the chosen frame.
+- The site's look is Frame B, the lab logbook. The build must match `docs/site-v2/frames/frame-b-logbook.html`; do not drift back to the navy-and-coral glass look.

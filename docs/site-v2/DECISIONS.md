@@ -7,16 +7,45 @@ Last updated: Nov 30, 2026.
 
 ---
 
-## STILL NEEDED BEFORE THE BUILD CAN START
+## The chosen style frame
 
-**The style frame has not been chosen.** Eddie has not yet said A, B or C. The build must
-not start, and no frame may be assumed, until one line is added here:
+**Frame B, lab logbook.** Chosen by Eddie on Nov 30, 2026.
 
-> Chosen frame: ______ (the HTML file in `docs/site-v2/frames/` that the build must match)
+The build must match `docs/site-v2/frames/frame-b-logbook.html` (screenshots:
+`frames/shots/b-logbook-1440x900-full.png` and `b-logbook-390x844-full.png`). That file
+is the reference for:
 
-Also still unanswered: everything in `fill-in.md` (Eddie's 23 questions, the failure
-dates and rules, prices and receipts, photos; Minnie's list; Luna's list). Anything
-still unanswered when the build starts is left off the site, never guessed.
+- the paper and grid background, the red margin line and the punched holes;
+- the binder tabs for Robot, Journey, Materials and Team;
+- the headline treatment: "First" struck out in red pen with "Second" handwritten above it;
+- inked, slightly rotated stamps with the word always printed and the date under it;
+- the boat taped to a blueprint sheet with a dimension line and a title block;
+- the failure card as a ruled index card: the first try struck through in red, the rule
+  handwritten and circled in red pen, the cause on a black label-maker strip;
+- the Materials receipt as a paper till receipt with a torn edge, dead and cancelled
+  lines struck through with a red handwritten note.
+
+Frames A and C are not used. Frame A stays in the folder as the example of what to avoid.
+
+Notes for the build, from making the frame:
+
+- The frame loads its three fonts (Courier Prime, Caveat, Archivo Narrow; all open
+  licence) from Google Fonts because it is a static mock-up. The real pages self-host
+  them as `woff2` files in `public/fonts/`.
+- Handwriting (Caveat) is for corrections, rules and short notes only, never for body
+  text. Body text is the typewriter face at 17 px or larger; if the judge test or the
+  design critic finds long passages hard to read in it, raise the size before changing
+  the face, and ask Eddie before changing the face.
+- Rotations and the multiply blend on stamps are decoration: the page must read the
+  same with them off, and nothing moves.
+- Check contrast for every ink colour on the paper colours against the 4.5 to 1 rule;
+  the grey stamp and the form-label grey are the closest to the limit.
+
+## Still unanswered
+
+Everything in `fill-in.md` (Eddie's 23 questions, the failure dates and rules, prices and
+receipts, photos; Minnie's list; Luna's list). Anything still unanswered when the build
+starts is left off the site, never guessed. The build can start without them.
 
 ---
 
