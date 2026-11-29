@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frame A: REJECT, the dark dashboard (style frame, not the real site)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      /* FRAME A: REJECT. The safest, most expected dark dashboard, done well. It exists to show what to avoid. */
+      :root {
+        --bg: #0b1016;
+        --card: rgba(20, 28, 36, 0.72);
+        --line: rgba(148, 170, 190, 0.18);
+        --text: #eef3f6;
+        --text-2: #b6c2cc;
+        --coral: #ff7a62;
+        --blue: #6fb6e6;
+        --green: #5fd3a0;
+        --amber: #f2b45a;
+        --disp: 'Space Grotesk', system-ui, sans-serif;
+        --body: 'Inter', system-ui, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { font-family: var(--body); font-size: 17px; line-height: 1.6; color: var(--text); background: radial-gradient(ellipse at 18% 8%, rgba(28, 78, 112, 0.75) 0%, transparent 55%), radial-gradient(ellipse at 88% 78%, rgba(255, 122, 98, 0.16) 0%, transparent 50%), var(--bg); background-attachment: fixed; }
+      .frame-label { background: #111; color: #fff; font: 600 13px/1.4 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 20px; }
+      .frame-label b { color: #ff6b6b; }
+      .page { max-width: 1440px; margin: 0 auto; padding: 0 56px 72px; }
+      .glass { background: var(--card); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+      .brand { display: flex; align-items: center; gap: 12px; font: 700 20px/1 var(--disp); letter-spacing: 0.02em; }
+      .brand img { height: 34px; width: auto; }
+      .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(20, 28, 36, 0.7); }
+      .tabs a { display: flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: var(--text-2); text-decoration: none; font: 600 15px/1 var(--body); }
+      .tabs a[aria-current] { background: var(--coral); color: #0b1016; }
+
+      .stamp { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; background: rgba(255, 255, 255, 0.04); font: 500 12px/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+      .stamp::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+      .stamp small { font-size: 11px; opacity: 0.75; }
+      .stamp.bench, .stamp.on { color: var(--green); }
+      .stamp.planned, .stamp.spare { color: var(--blue); }
+      .stamp.dropped, .stamp.dead, .stamp.cancelled { color: var(--coral); }
+      .chip { display: inline-block; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); font: 500 12px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+
+      .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 770px; padding: 30px 0 40px; }
+      .kicker { display: flex; flex-wrap: wrap; gap: 8px; }
+      h1 { margin: 22px 0 0; font: 700 104px/0.98 var(--disp); letter-spacing: -0.035em; }
+      h1 span { background: linear-gradient(90deg, #ff7a62, #ffb199); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lede { margin: 22px 0 0; max-width: 33em; font-size: 20px; line-height: 1.55; color: #dbe3ea; }
+      .facts { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 10px; }
+      .facts li { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; }
+      .facts p { margin: 0; font-size: 17px; line-height: 1.4; }
+      .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; min-height: 48px; padding: 0 22px; border-radius: 12px; background: var(--coral); color: #0b1016; text-decoration: none; font: 600 16px/1 var(--body); box-shadow: 0 0 28px rgba(255, 122, 98, 0.4); }
+      .viewer { position: relative; padding: 46px 30px 30px; }
+      .viewer::before, .viewer::after { content: ''; position: absolute; width: 22px; height: 22px; border: 2px solid var(--coral); opacity: 0.8; }
+      .viewer::before { left: 14px; top: 14px; border-right: 0; border-bottom: 0; }
+      .viewer::after { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+      .viewer img { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.55)); }
+      .viewer .ring { position: absolute; left: 50%; top: 56%; width: 78%; aspect-ratio: 2.6; border: 1px solid rgba(111, 182, 230, 0.4); border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 40px rgba(111, 182, 230, 0.18) inset; }
+      .viewer .read { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; font: 500 12px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+      .viewer .read b { display: block; color: var(--text); font-size: 15px; letter-spacing: 0; }
+
+      .specimens { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; padding-top: 34px; border-top: 1px solid var(--line); }
+      .spec-label { font: 500 12px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); margin: 0 0 16px; }
+      .card { padding: 28px 30px; }
+      .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+      .card-head div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .card h2 { margin: 16px 0 4px; font: 700 32px/1.1 var(--disp); letter-spacing: -0.02em; }
+      .card dl { margin: 18px 0 0; display: grid; grid-template-columns: 190px 1fr; gap: 14px 18px; }
+      .card dt { font: 500 12px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral); padding-top: 3px; }
+      .card dd { margin: 0; font-size: 17px; line-height: 1.5; color: #dbe3ea; }
+      .card dd.rule { font: 600 22px/1.3 var(--disp); color: var(--text); padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255, 122, 98, 0.5); background: rgba(255, 122, 98, 0.1); }
+
+      .receipt { padding: 24px 24px 20px; }
+      .receipt h3 { margin: 0; font: 700 22px/1.2 var(--disp); }
+      .receipt .sub { margin: 4px 0 12px; font: 500 12px/1.5 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+      .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+      .row .name { font-weight: 600; }
+      .row .price { font: 600 16px/1.5 var(--mono); text-align: right; white-space: nowrap; }
+      .row .price small { font-weight: 400; font-size: 12px; color: var(--text-2); }
+      .row .does { color: var(--text-2); font-size: 16px; line-height: 1.4; }
+      .row .st { justify-self: end; }
+      .row.gone .name, .row.gone .price { text-decoration: line-through; opacity: 0.7; }
+      .row.gone .price.none { text-decoration: none; }
+      .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      .totals div { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+      .totals span { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+      .totals b { display: block; font: 600 26px/1.2 var(--mono); }
+
+      @media (max-width: 900px) {
+        body { font-size: 16px; }
+        .page { padding: 0 16px 48px; }
+        .nav { flex-direction: column; align-items: stretch; gap: 10px; }
+        .tabs a { flex: 1; justify-content: center; padding: 0 6px; font-size: 14px; }
+        .hero { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 18px 0 30px; }
+        h1 { font-size: 54px; }
+        .lede { font-size: 17px; }
+        .facts li { grid-template-columns: 1fr; gap: 8px; }
+        .facts li .stamp { justify-self: start; }
+        .viewer { padding: 34px 14px 18px; }
+        .specimens { grid-template-columns: 1fr; gap: 32px; }
+        .card { padding: 22px 18px; }
+        .card h2 { font-size: 26px; }
+        .card dl { grid-template-columns: 1fr; gap: 4px; }
+        .card dd { margin-bottom: 12px; font-size: 16px; }
+        .card dd.rule { font-size: 19px; }
+        .totals b { font-size: 21px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame-label"><b>Frame A · REJECT</b> &nbsp;·&nbsp; the expected dark dashboard, shown so we can see what to avoid &nbsp;·&nbsp; static style frame, not the real site</div>
+    <div class="page">
+      <header class="nav">
+        <div class="brand"><img src="../../../public/logo.png" alt="" /> DELPHYLAX</div>
+        <nav class="tabs" aria-label="Pages">
+          <a href="#" aria-current="page">Robot</a>
+          <a href="#">Journey</a>
+          <a href="#">Materials</a>
+          <a href="#">Team</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="kicker">
+            <span class="chip">Flood-rescue scout boat</span>
+            <span class="chip">Facts as of Nov 30, 2026</span>
+            <span class="chip">Eddie · Minnie · Luna</span>
+          </div>
+          <h1>Second try <span>works.</span></h1>
+          <p class="lede">Delphylax is a 94 cm robot boat we are building to search flooded streets, and almost every part of it failed once before it worked.</p>
+          <ul class="facts">
+            <li class="glass">
+              <p>Both thrusters spin, run from a phone page over WiFi.</p>
+              <span class="stamp bench">Works on the bench <small>Nov 30</small></span>
+            </li>
+            <li class="glass">
+              <p>The heat camera shows a live picture on the phone.</p>
+              <span class="stamp bench">Works on the bench <small>Nov 29</small></span>
+            </li>
+            <li class="glass">
+              <p>It has not been in the water yet. Nothing is measured.</p>
+              <span class="stamp planned">Planned <small>water test</small></span>
+            </li>
+          </ul>
+          <a class="more" href="#">See everything that broke &rarr;</a>
+        </div>
+
+        <figure class="viewer glass" style="margin: 0">
+          <span class="ring" aria-hidden="true"></span>
+          <img style="position: relative" src="../../../public/boat.webp" alt="3D model of the Delphylax boat: two white pipe hulls with coral nose cones, a deck, a coral cabin with a fin, and the dolphin-shaped Pod on the deck." />
+          <figcaption class="read">
+            <span>Shown<b>3D model, not a photo</b></span>
+            <span>Length<b>about 940 mm</b></span>
+            <span>Width<b>534 mm</b></span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="specimens">
+        <div>
+          <p class="spec-label">From the Journey page: one failure card</p>
+          <article class="card glass">
+            <div class="card-head">
+              <div><span class="chip">Nov 27, 2026</span><span class="chip">Delphylax</span><span class="chip">Wiring</span></div>
+              <span class="stamp dropped">Dropped <small>Nov 28</small></span>
+            </div>
+            <h2>One wire in the wrong place</h2>
+            <dl>
+              <dt>What we tried</dt>
+              <dd>Moved a ground wire with the battery still plugged in.</dd>
+              <dt>What happened</dt>
+              <dd>It went into the 12 V connector. ESP32 number 2 was damaged, and the same mistake killed the tilt sensor.</dd>
+              <dt>The fix</dt>
+              <dd>The tilt sensor was removed for good on Nov 28. The robot has no tip-over stop now.</dd>
+              <dt>The rule we follow now</dt>
+              <dd class="rule">Battery out before touching any wire.</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div>
+          <p class="spec-label">From the Materials page: a slice of the receipt</p>
+          <aside class="receipt glass">
+            <h3>Materials</h3>
+            <p class="sub">As of Nov 30, 2026 · est. = shopping-list price · rcpt. = what we paid</p>
+            <div class="row">
+              <span class="name">2 × Underwater thruster</span><span class="price">100,000 <small>est.</small></span>
+              <span class="does">Push the boat. Running one faster steers it.</span><span class="st"><span class="stamp on">On the robot</span></span>
+            </div>
+            <div class="row">
+              <span class="name">1 × Heat camera</span><span class="price">35,000 <small>est.</small></span>
+              <span class="does">Shows warm things as a picture on the phone.</span><span class="st"><span class="stamp on">On the robot</span></span>
+            </div>
+            <div class="row">
+              <span class="name">1 × Fish finder</span><span class="price">100,000 <small>est.</small></span>
+              <span class="does">Only shows depth on its own screen. Kept as a backup.</span><span class="st"><span class="stamp spare">Spare</span></span>
+            </div>
+            <div class="row gone">
+              <span class="name">1 × Tilt sensor</span><span class="price">3,000 <small>est.</small></span>
+              <span class="does">Was the tip-over stop. Killed Nov 27; see Journey.</span><span class="st"><span class="stamp dead">Dead</span></span>
+            </div>
+            <div class="row gone">
+              <span class="name">1 × Sonar sensor (SEN0599)</span><span class="price none">no price yet</span>
+              <span class="does">Ordered to measure distance under water. Shipping was too slow.</span><span class="st"><span class="stamp cancelled">Cancelled</span></span>
+            </div>
+            <div class="totals">
+              <div><span>On the robot, these lines</span><b>135,000</b><span>est. · 2 lines</span></div>
+              <div><span>Not on the robot</span><b>103,000</b><span>est. · 3 lines, 1 with no price yet</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
