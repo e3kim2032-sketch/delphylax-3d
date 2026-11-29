@@ -38,4 +38,6 @@ line here, written as the rule to follow.
 - The boat picture is the 3D model render with the caption "3D model, not a photo". Replace it with a real photo once the robot is assembled.
 - Cost comparison, competitor comparison and revenue estimates live in one compact money block, with every number stamped estimate or receipt. The SDGs are one short line inside that block, not a section.
 - No FAQ section. An answer that is still true goes on the page it belongs to.
+- A count shown to the reader must add up on the page. The failure counter reads "N things broke. N fixed. N dropped. N still open.", computed from `failures.ts`.
+- ESTIMATE and RECEIPT are for our own numbers only. A number someone else published (EMILY's price) is marked "published price" with its year and source link, never "estimate".
 - The site's look is Frame B, the lab logbook. The build must match `docs/site-v2/frames/frame-b-logbook.html`; do not drift back to the navy-and-coral glass look.

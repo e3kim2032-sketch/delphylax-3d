@@ -3,7 +3,7 @@
 Eddie's answers, written down as given. The build session reads this after `BRIEF.md`.
 Where this file and `PLAN.md` disagree, this file wins.
 
-Last updated: Nov 30, 2026.
+Last updated: Nov 30, 2026 (counter wording and the EMILY price mark corrected by Eddie).
 
 ---
 
@@ -55,7 +55,8 @@ starts is left off the site, never guessed. The build can start without them.
 
 Conrad judges score finances and marketing, so the cost comparison, the competitor
 comparison and the revenue estimates get a home: **one compact block, with every number
-stamped estimate or receipt.**
+of ours stamped estimate or receipt** (a number someone else published is marked as
+published, with its source; see "Marks on numbers" below).
 
 How the build applies it (my reading; say if any of this is wrong):
 
@@ -65,8 +66,9 @@ How the build applies it (my reading; say if any of this is wrong):
 - **Headline:** "What it costs, what it replaces, what a station would pay."
 - **Three short parts, in this order:**
   1. *Cost comparison.* One robot's build cost (the recounted "parts on the robot"
-     total) beside EMILY, the robotic lifeguard, at about $10,000 (Military.com, 2016,
-     linked). The sentence "this compares price, not ability" stays.
+     total, stamped ESTIMATE or RECEIPT) beside EMILY, the robotic lifeguard, at about
+     $10,000, marked **"published price, 2016"** with the Military.com source link.
+     The sentence "this compares price, not ability" stays.
   2. *Competitor comparison.* Delphylax, EMILY and a tethered ROV, in words: what each
      is, how it is put in the water, what it costs. The old 1-to-5 score dots are
      **not** brought back: they were never measured and are not estimates or receipts.
@@ -78,9 +80,12 @@ How the build applies it (my reading; say if any of this is wrong):
      quote" kept. Minnie may replace the three assumptions (`fill-in.md`, Minnie 6).
      The service-plan line mentions replacement glow markers; it follows Eddie's answer
      on whether markers are still part of the robot.
-- **Stamps on numbers:** our own prices are ESTIMATE or RECEIPT. EMILY's price is a
-  published figure, so it is shown as "about $10,000, estimate" with its source link
-  beside it. Nothing in the block appears without one of the two marks.
+- **Marks on numbers:** our own numbers (build cost, totals, revenue figures) are
+  stamped ESTIMATE or RECEIPT, and only those two. **EMILY's price is not our
+  estimate:** it is marked "published price, 2016" with the source link beside it, and
+  never carries the ESTIMATE stamp. The same rule holds for any other number we did not
+  produce: it shows who published it and when, with a link. No number in the block
+  appears without a mark.
 - **Data:** a new file `src/data/money.ts` (comparison rows, revenue assumptions, the
   SDG line). Every figure is computed from `materials.ts`; none is typed in twice.
 - **Size limit:** the block is at most about one screen at 1440×900 and has no
@@ -118,14 +123,26 @@ the picture's place in `robot.ts` as one field, so the swap is a one-line edit:
 ### 5. The failure counter is fine as counted
 
 - The three sonar tries are **three** failure cards.
-- "Fixed" in the header counts FIXED plus REPLACED. "Still open" counts OPEN.
+- The header shows **four** numbers so that they add up for the reader:
+  **"{N} things broke. {N} fixed. {N} dropped. {N} still open."**
+  "Fixed" counts FIXED plus REPLACED. "Dropped" counts DROPPED. "Still open" counts OPEN.
+  Fixed + dropped + still open always equals the number that broke; the build checks
+  this sum in `src/data/derive.ts` and fails loudly if it does not hold.
+- This replaces the three-number wording ("N things broke. N fixed. N still open.") in
+  `BRIEF.md` section 4 and in `PLAN.md` sections 3.1 and 3.2, everywhere the counter
+  appears (the Journey header and the line under the Robot hero's three facts).
 - The stamps proposed in `PLAN.md` section 5 stand as the first fill, including the two
   that had a question mark (ESP32 number 2: REPLACED; compass: DROPPED).
 
-With that first fill the header reads **"19 things broke. 14 fixed. 2 still open."**
-(9 FIXED + 5 REPLACED; 2 OPEN: the Deeper CHIRP+ 3 and the speaker whine; the other 3
-are DROPPED: the tilt sensor, the SEN0599 and the compass.) The sentence is computed
-from `failures.ts`, so it changes by itself when a stamp changes.
+With that first fill the header reads
+**"19 things broke. 14 fixed. 3 dropped. 2 still open."** (14 + 3 + 2 = 19.)
+
+- 14 fixed: 9 FIXED + 5 REPLACED.
+- 3 dropped: the tilt sensor, the SEN0599 and the compass.
+- 2 still open: the Deeper CHIRP+ 3 and the speaker whine.
+
+Every number in the sentence is computed from `failures.ts`, never typed, so it changes
+by itself when a stamp changes.
 
 ---
 
@@ -143,6 +160,8 @@ from `failures.ts`, so it changes by itself when a stamp changes.
   becomes part 8.
 - Section 3.1 (Robot), row 6: the cost line links to `/materials/#money` as well as to
   the receipt.
+- Sections 3.1 (Robot hero) and 3.2 (Journey header): the counter is the four-number
+  sentence in decision 5, not the three-number one.
 - Section 5 (data files): add `money.ts`.
 - Section 4 (interactions): unchanged. The money block has none, and the FAQ accordions
   stay removed.
