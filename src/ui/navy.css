@@ -1,0 +1,666 @@
+/*
+  Stamps in the site's own navy and coral design (src/index.css). A stamp is a small
+  instrument-panel tag: the word is always printed, the date sits under it, and the
+  colour only repeats what the word already says.
+*/
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 5px 10px 4px 9px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #aab8c2;
+  background: rgba(15, 21, 25, 0.78);
+  vertical-align: middle;
+}
+.stamp__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.stamp__word::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  flex: none;
+}
+.stamp__date {
+  padding-left: 13px;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #c3ced6;
+}
+/* proof stamps */
+.stamp--measured { color: #7ed9a2; }
+.stamp--bench { color: #8fc3e6; }
+.stamp--simulated { color: #c5b3ff; border-style: dashed; }
+.stamp--planned { color: #aab8c2; border-style: dashed; }
+.stamp--waiting { color: #e9b565; }
+.stamp--removed { color: #ff8a73; }
+/* failure stamps */
+.stamp--fixed { color: #7ed9a2; }
+.stamp--replaced { color: #8fc3e6; }
+.stamp--dropped { color: #ff8a73; }
+.stamp--open { color: #e9b565; }
+/* part statuses */
+.stamp--on { color: #7ed9a2; }
+.stamp--spare { color: #aab8c2; }
+.stamp--dead { color: #ff8a73; }
+.stamp--returned { color: #8fc3e6; }
+.stamp--cancelled { color: #ff8a73; border-style: dashed; }
+.stamp--unconfirmed { color: #c3ced6; border-style: dotted; border-color: rgba(255, 255, 255, 0.5); font-weight: 400; }
+.stamp--unconfirmed .stamp__word::before { display: none; }
+.stamp--small { font-size: 11.5px; padding: 4px 9px 3px 8px; }
+.stamp--small .stamp__date { font-size: 10.5px; }
+.stamp--big { font-size: 13px; padding: 7px 12px 6px 11px; }
+
+/* the cause of a failure: a plain word, not a filled tag */
+.cause-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* "est." / "rcpt." beside one of our own prices */
+.price-mark {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+/* the word in full: ESTIMATE / RECEIPT */
+.price-mark--long {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px dashed #5d6d78;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  background: rgba(15, 21, 25, 0.7);
+  vertical-align: middle;
+}
+.price-mark--receipt.price-mark--long {
+  border-style: solid;
+  border-color: #7ed9a2;
+  color: #7ed9a2;
+}
+.sources {
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+.sources a {
+  color: var(--coral-2);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 115, 0.4);
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* The shell of the calm pages (Journey, Materials, Team)               */
+/* ------------------------------------------------------------------ */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 12px;
+  z-index: 60;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  background: var(--coral);
+  color: #0f1519;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  left: 12px;
+}
+/* the page's ground: flat navy, a shade lighter at the very top. No glow, no blur. */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #131c23 0, #0f1519 34rem);
+}
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 21, 25, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.site-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 56px;
+  padding: 0 0.75rem;
+}
+.site-header__left {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 6px;
+}
+/* the tabs are 44 px tall to tap, on every page that loads this file */
+.site-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-tabs {
+  padding: 0 3px;
+}
+/* the date the facts were checked: shown where the header has room */
+.site-header__facts {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .site-header__facts {
+    display: inline-flex;
+  }
+}
+.site-header__brand span {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  white-space: nowrap;
+}
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+@media (min-width: 640px) {
+  .site-header__row {
+    padding: 0 1.5rem;
+    gap: 0.75rem;
+  }
+  .site-header__left {
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 768px) {
+  .site-header__brand span {
+    display: inline;
+  }
+}
+@media (min-width: 1024px) {
+  .site-header__row {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 5rem;
+  }
+}
+/* four tabs on a phone: a little tighter, still 44 px tall to tap */
+@media (max-width: 520px) {
+  .site-tab {
+    padding: 0.7rem 0.55rem;
+    font-size: 0.8125rem;
+  }
+}
+@media (min-width: 521px) and (max-width: 900px) {
+  .site-tab {
+    padding: 0.7rem 0.8rem;
+  }
+}
+
+.page-main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  /* one edge for every page: content runs from 80 to 1360 on a 1440 screen, like the header */
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6.25rem 1rem 3rem;
+}
+@media (min-width: 640px) {
+  .page-main {
+    padding: 6.75rem 2rem 4rem;
+  }
+}
+@media (min-width: 1024px) {
+  .page-main {
+    padding: 7rem 5rem 5rem;
+  }
+}
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #f3ede1;
+}
+.page-title em {
+  font-style: normal;
+  color: var(--coral-2);
+}
+.page-lead {
+  margin-top: 1.25rem;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #d7dde3;
+}
+@media (min-width: 640px) {
+  .page-lead {
+    font-size: 1.125rem;
+  }
+}
+.sec {
+  margin-top: 4.5rem;
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+/* the small numbered tag above a section headline */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.kicker b {
+  font-weight: 400;
+  color: var(--coral-2);
+}
+.kicker i {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--coral);
+}
+.fine {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+
+/* an empty place for a real photo: nothing is ever drawn to fill it */
+.photo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 0.75rem;
+  border: 1px dashed #3a4852;
+  border-radius: 10px;
+  background: rgba(15, 21, 25, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  text-align: center;
+}
+.photo {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+}
+
+/* a ruled table on a card */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.data-table th {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid #3a4852;
+}
+.data-table td,
+.data-table th[scope='row'] {
+  padding: 0.75rem 0.9rem;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+.data-table th[scope='row'] {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f3ede1;
+}
+.data-table tr:last-child td,
+.data-table tr:last-child th[scope='row'] {
+  border-bottom: 0;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+@media (min-width: 640px) {
+  .site-footer {
+    padding: 1.5rem 2rem 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .site-footer {
+    padding: 1.5rem 5rem 2.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The Robot page's scene on a phone                                     */
+/* ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  /* in the hero the boat is the picture: show it in full; the text sits on its own dark ground */
+  html[data-section='hero'] .scene-root canvas {
+    opacity: 1;
+  }
+  html[data-section='how'] .scene-root canvas {
+    opacity: 0.6;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Status colours by name, for anything that is not a stamp              */
+/* ------------------------------------------------------------------ */
+.tone--measured, .tone--fixed, .tone--on { --tone: #7ed9a2; }
+.tone--bench, .tone--replaced, .tone--returned { --tone: #8fc3e6; }
+.tone--simulated { --tone: #c5b3ff; }
+.tone--planned, .tone--spare, .tone--unconfirmed { --tone: #aab8c2; }
+.tone--waiting, .tone--open { --tone: #e9b565; }
+.tone--removed, .tone--dropped, .tone--dead, .tone--cancelled { --tone: #ff8a73; }
+
+/* a stamp set in running data: the same word and colour, no box around it */
+.stamp--plain {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.stamp--plain .stamp__date {
+  padding-left: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* SegmentBar: one cell per item                                         */
+/* ------------------------------------------------------------------ */
+.segbar__cells {
+  display: flex;
+  gap: 6px;
+  height: 34px;
+}
+.segbar__run {
+  display: flex;
+  flex-basis: 0;
+  gap: 2px;
+  min-width: 0;
+  color: var(--tone);
+  transition: opacity 0.15s;
+}
+.segbar__run i {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 1.5px;
+  background: currentColor;
+}
+/* a status nothing has reached yet: one empty outlined cell */
+.segbar__run[data-zero] {
+  flex: 0 0 14px;
+}
+.segbar__run[data-zero] i {
+  background: none;
+  border: 1px dashed currentColor;
+  opacity: 0.8;
+}
+.segbar__run[data-dim] {
+  opacity: 0.22;
+}
+.segbar__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.6rem;
+  margin-top: 0.9rem;
+}
+.segbar__key button,
+.segbar__entry {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 0;
+  text-align: left;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.segbar__key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--tone);
+  flex: none;
+  transform: translateY(0.02em);
+}
+.segbar__key b {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #f3ede1;
+  font-variant-numeric: tabular-nums;
+}
+.segbar__key em {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+.segbar__key button {
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.segbar__key button:hover {
+  color: #fff;
+}
+.segbar__key button[aria-pressed='true'] {
+  color: #fff;
+  border-bottom-color: var(--coral);
+}
+.segbar__key button:disabled {
+  cursor: default;
+  /* still readable at 4.5:1: an empty status is information, not a disabled control to hide */
+  opacity: 0.8;
+}
+@media (max-width: 639px) {
+  .segbar__cells {
+    gap: 3px;
+    height: 28px;
+  }
+  .segbar__run {
+    gap: 1px;
+  }
+  .segbar__key {
+    gap: 0 1.1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .segbar__run,
+  .segbar__key button {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The site's own marks (src/ui/Mark.tsx)                                */
+/* ------------------------------------------------------------------ */
+.mark {
+  display: inline-block;
+  flex: none;
+  height: 0.8em;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.mark--fin {
+  aspect-ratio: 126 / 96;
+}
+.mark--pod {
+  aspect-ratio: 320 / 183;
+}
+
+/* ------------------------------------------------------------------ */
+/* Words are set as words                                                */
+/* ------------------------------------------------------------------ */
+/*
+  The design system's `.label` is small uppercase monospace. Monospace is kept for what
+  is measured (numbers, dates, prices, readouts); a label that is a word is plain text.
+  The pitch does not load this file, so its labels stay as they are.
+*/
+.label,
+.kicker {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text-2);
+}
+/* a date or a number inside a label keeps the measuring face */
+.label time,
+.label .num {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+/* the facts date in the header is a plain line of text, not a pill */
+.site-header__facts.chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+.site-header__facts time {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+/* body copy never leaves one word alone on its last line where the browser can help it */
+main p,
+main li,
+main dd {
+  text-wrap: pretty;
+}
+main h1,
+main h2,
+main h3 {
+  text-wrap: balance;
+}
+::selection {
+  background: rgba(232, 101, 79, 0.45);
+  color: #fff;
+}
+
+/* the primary button sits on the page like the rest of it: no coral glow around it */
+.btn-primary,
+.btn-primary:hover {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* the fin closes every page, on the footer's own line */
+.site-footer__by {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.site-footer__by .mark {
+  height: 28px;
+  color: var(--text-3);
+}
+
+/* in a status bar, statuses that share a colour differ in fill: cancelled and "not confirmed" are outlines */
+.segbar__run.tone--cancelled i,
+.segbar__run.tone--unconfirmed i {
+  background: none;
+  border: 1.5px solid currentColor;
+}
+.segbar__key i.tone--cancelled,
+.segbar__key i.tone--unconfirmed {
+  background: none;
+  border: 1.5px solid var(--tone);
+}
+

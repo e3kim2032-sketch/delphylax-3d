@@ -1,0 +1,271 @@
+Skip to content
+DELPHYLAX
+Robot
+Journey
+Materials
+Team
+Facts as of
+Nov 30, 2026
+Read mode
+off
+19 things broke. 14 fixed. 3 dropped. 2 still open.
+9
+Fixed
+5
+Replaced
+3
+Dropped
+2
+Open
+
+Every version of the robot, oldest first, and everything that broke.
+
+“Fixed” in that count means 9 failures stamped Fixed and 5 stamped Replaced.
+
+Pick a day.
+Jump to today
+
+Nov 30, 2026
+
+Delphylax
+16 of 16 dated failures had happened
+
+Oct 19, 2026
+Nov 30, 2026
+Each mark is one failure
+happened that day
+happened by that day
+
+3 failures have no date in our records. They are not on the dial.
+
+Pick a failure to see where it happened.
+3D model, not a photo
+Drag to turn the boat
+Every version, oldest first.
+Floodscout V1
+October 2026
+
+A blocky catamaran concept.
+
+Photo coming
+
+Floodscout V2
+Date not recorded
+
+A fully 3D-printed single hull with four wheel-legs, to drive on land and paddle in water.
+
+Photo coming
+
+Floodscout V4
+Around Oct 19, 2026
+
+A printed hull with wheel-legs and small motors, with one coat of epoxy.
+
+Photo coming
+
+Everything that broke on Floodscout V4
+Date not recorded
+The motors did not fit the print
+FIXED
+Fit
+The fix
+Carved the print with a soldering iron.
+Floodscout V7
+Oct 20–25, 2026
+
+Two built-in propeller tunnels with small motors. It worked with no internet. The leak test passed on Oct 25, and the phone app and live camera worked.
+
+Photo coming
+
+Everything that broke on Floodscout V7
+Date not recorded
+The lid screws would not go in
+FIXED
+Fit
+The fix
+Taped the lid.
+Floodscout rebuild
+Oct 28, 2026
+
+The breadboards were replaced by a screw-terminal ESP32 board and lever connectors.
+
+Photo coming
+
+Folding scout
+Oct 29–30, 2026
+
+An idea only.
+
+What ended it
+Dropped.
+
+Photo coming
+
+Floodscout Kit
+Oct 29 – Nov 1, 2026
+
+A home flood guardian for semi-basement homes, with a door sensor box.
+
+What ended it
+Dropped for the street-flood boat.
+
+Photo coming
+
+Why we stopped building Floodscout.
+
+Its small body and toy motors were too weak for real flood water.
+
+Date not recorded
+Too small and too weak for a real flood
+REPLACED
+Idea
+The fix
+Switched to a street-flood rescue boat on PVC pipe hulls, then added brushless thrusters.
+Mudsight
+Nov 2, 2026
+
+A street-flood rescue boat on PVC pipe hulls. Brushless thrusters were added next.
+
+What ended it
+Renamed Delphylax on Nov 4.
+
+Photo coming
+
+Delphylax
+Renamed Nov 4, 2026. Build started Nov 5.
+
+The current robot.
+
+Photo coming
+
+Everything that broke on Delphylax
+Nov 9, 2026
+Support pillars stuck in the printed slots
+FIXED
+Fit
+Deck
+The fix
+Reprinted with supports off.
+Nov 19, 2026
+Sonar, first try: the fish finder
+REPLACED
+Wrong part
+Sensors
+What happened
+It only shows depth on its own screen. It is kept as a backup.
+Nov 20, 2026
+The compass came without pins
+DROPPED
+Wrong part
+What happened
+It arrived without its pins attached, and we do not solder. It is not on the robot.
+Nov 21, 2026
+Zip ties did not hold the fish finder
+FIXED
+Fit
+Sensors
+The fix
+Glued it.
+by
+Nov 22, 2026
+Cable gland holes too tight
+FIXED
+Fit
+Electronics box
+The fix
+Widened them to 14 mm.
+Nov 22, 2026
+ESP32 number 1 overheated
+REPLACED
+Wiring
+ESP32
+The fix
+Replaced by ESP32 number 2.
+Nov 23, 2026
+Cable glands hit the cabin shell
+FIXED
+Fit
+Electronics box
+The fix
+Notched the shell.
+by
+Nov 25, 2026
+The first thruster test stopped instantly
+FIXED
+Software
+Thrusters
+The fix
+Fixed in the settings and the code.
+by
+Nov 26, 2026
+Motors spun, propellers did not
+FIXED
+Fit
+Thrusters
+The fix
+Fixed with the lock nuts.
+Nov 27, 2026
+Sonar, second try: the order that never came
+DROPPED
+Shipping
+What happened
+Shipping was too slow, so we cancelled the order.
+Nov 27, 2026
+One wire in the wrong place
+REPLACED
+Wiring
+ESP32
+What happened
+It went into the 12 V connector, and ESP32 number 2 was damaged.
+by
+Nov 28, 2026
+The speaker whines
+OPEN
+What happened
+It makes a whine with the battery connected.
+Nov 28, 2026
+The tip-over stop is gone
+DROPPED
+Wiring
+What happened
+The same mistake that damaged ESP32 number 2 killed the tilt sensor. It was removed for good on Nov 28, so the robot has no tip-over safety stop now.
+Nov 29, 2026
+The thruster cannot be clamped
+REPLACED
+Fit
+Thrusters
+The fix
+Held it by its base with metal brackets instead.
+Nov 29, 2026
+The heat camera kept “disappearing”
+FIXED
+Wiring
+Sensors
+The fix
+Direct wiring, code that retries, and the wires moved to screw terminals.
+Nov 29, 2026
+Sonar, third try: it would not charge
+OPEN
+What happened
+It arrived on Nov 29 and would not charge.
+What the stamps mean
+How a failure ended
+FIXED
+We made it work.
+REPLACED
+A different part or approach took its place.
+DROPPED
+We stopped trying. It is not on the robot.
+OPEN
+Not solved yet.
+What caused it
+Wiring
+Wrong part
+Fit
+Software
+Shipping
+Idea
+
+Built by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.
+
+Facts as of Nov 30, 2026. Every proof stamp is dated: on the stamp, or once for its group.

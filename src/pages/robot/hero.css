@@ -1,0 +1,301 @@
+/* The Robot hero: Still C. Layout only; colours and type are the site's design system. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 7.4rem 1rem 1.25rem;
+  overflow-x: clip;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* phones: dark behind the words at the top, clear where the boat floats */
+  /* dark behind the words, ending under the buttons; clear where the boat floats */
+  background: linear-gradient(180deg, rgba(10, 15, 19, 0.92) 0%, rgba(10, 15, 19, 0.84) 27rem, rgba(10, 15, 19, 0) 31.5rem);
+}
+/* the tags above the name: pills on a laptop (as on Still C), one plain line on a phone */
+.hero-tags {
+  margin-bottom: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #c3ced6;
+}
+.hero-tags .chip {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none !important;
+  font-family: var(--font-body);
+  font-size: inherit;
+  letter-spacing: 0;
+  white-space: normal;
+  color: inherit !important;
+}
+.hero-tags .chip + .chip::before {
+  content: ' · ';
+}
+.hero-tags .chip:last-child {
+  display: block;
+}
+.hero-tags .chip:last-child::before {
+  content: none;
+}
+/* clicks pass through the hero to the scene, except on the hero's own content */
+.hero-copy,
+.hero-strip,
+.hero-still,
+.hero-tag {
+  pointer-events: auto;
+}
+.hero-copy {
+  position: relative;
+  max-width: 35rem;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 17vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: #f3ede1;
+}
+.hero-title em {
+  font-style: normal;
+  color: #ff8a73;
+}
+.hero-sentence {
+  margin-top: 1.25rem;
+  max-width: 27rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: #eef3f6;
+}
+/* on a phone the boat floats in the gap between the words and the strip */
+.hero-tag {
+  display: flex;
+  align-items: flex-end;
+  /* on a phone the bow is at the right: the tag sits under the stern, clear of the hull */
+  justify-content: flex-start;
+  flex: 1;
+  min-height: 14.5rem;
+  padding-bottom: 0.75rem;
+}
+.hero-caption {
+  background: rgba(15, 21, 25, 0.9);
+}
+.hero-still {
+  margin: 1.5rem 0 1rem;
+}
+.hero-still img {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.5));
+}
+.hero-still figcaption {
+  margin-top: 0.5rem;
+}
+.hero-strip {
+  display: grid;
+  gap: 0;
+  margin-top: auto;
+  /* on a phone the four facts are one block with hairlines between them, not four cards */
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: rgba(15, 21, 25, 0.94);
+  overflow: hidden;
+}
+.hero-strip > .hero-cell {
+  flex-direction: row;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hero-strip > .hero-cell + .hero-cell {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hero-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(15, 21, 25, 0.92);
+}
+.hero-cell p {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #eef3f6;
+}
+/* the two buttons sit on one row, also on a phone */
+.hero-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.hero-actions > * {
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.hero-counter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+}
+.hero-counter span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c3ced6;
+}
+.hero-counter b {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  /* from here up the tags are pills again and the facts are separate cards, as on Still C */
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero-tags .chip {
+    display: inline-flex;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: rgba(20, 28, 34, 0.8) !important;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--text-2) !important;
+  }
+  .hero-tags .chip[style] {
+    border-color: rgba(232, 101, 79, 0.45);
+    background: rgba(40, 24, 22, 0.86) !important;
+    color: #ffb4a6 !important;
+  }
+  .hero-tags .chip + .chip::before {
+    content: none;
+  }
+  .hero-tags .chip:last-child {
+    display: inline-flex;
+  }
+  .hero-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+  .hero-strip > .hero-cell {
+    flex-direction: column;
+    align-items: stretch;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: rgba(15, 21, 25, 0.92);
+  }
+  .hero-strip > .hero-cell + .hero-cell {
+    border-top: 1px solid var(--card-border);
+  }
+}
+
+/* laptops: the words top left, the boat right of centre, the strip along the bottom */
+@media (min-width: 1024px) {
+  .hero {
+    height: 100svh;
+    min-height: 46rem;
+    padding: 7.6rem 5rem 2rem;
+  }
+  .hero-shade {
+    background:
+      radial-gradient(ellipse 48rem 36rem at 12% 40%, rgba(10, 15, 19, 0.82) 0%, rgba(10, 15, 19, 0.62) 48%, rgba(10, 15, 19, 0) 80%),
+      linear-gradient(0deg, rgba(10, 15, 19, 0.55) 0%, rgba(10, 15, 19, 0) 26%);
+  }
+  .hero-tag {
+    position: absolute;
+    right: 5rem;
+    bottom: 11.75rem;
+    min-height: 0;
+    padding: 0;
+  }
+  .hero-still {
+    position: absolute;
+    right: 4%;
+    top: 46%;
+    width: 44%;
+    max-width: 720px;
+    margin: 0;
+    transform: translateY(-50%);
+    text-align: right;
+  }
+  .hero-still img {
+    max-width: none;
+  }
+  .hero-strip {
+    grid-template-columns: 1.15fr 1fr 1fr 1fr;
+  }
+  .hero-title {
+    font-size: 6.6rem;
+  }
+  .hero-tags {
+    width: max-content;
+    max-width: 46rem;
+  }
+  .hero-actions {
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .hero-actions > * {
+    padding: 0.8rem 1.35rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* a short rise as the page opens; nothing waits on it, and reduced motion skips it */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .hero-rise:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .hero-rise:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .hero-rise:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}

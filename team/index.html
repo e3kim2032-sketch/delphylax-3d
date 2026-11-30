@@ -1,31 +1,40 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="../favicon.png" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f1519" />
-    <meta
-      name="description"
-      content="The team behind Delphylax, a flood-rescue scout boat: Eddie, Minnie and Luna. Who does what, how we work, and who we talked to."
-    />
+    <meta name="description" content="The three students building Delphylax, a flood-rescue scout boat: Eddie, Minnie and Luna." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Delphylax" />
+    <meta property="og:title" content="Delphylax: the team" />
+    <meta property="og:description" content="The three students building Delphylax, a flood-rescue scout boat: Eddie, Minnie and Luna." />
+    <meta property="og:image" content="../og.png" />
+    <title>Delphylax: the team</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>Delphylax: the team</title>
+    <style>
+      html { background: #0f1519; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p style="max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; color: #eef3f6; font: 16px/1.6 system-ui, sans-serif">
-        The team behind Delphylax: Eddie (project lead; design, build and electronics), Minnie (communications director and policy researcher) and Luna (researcher and FVI program developer). The main site has a plain-text summary of the robot:
-        <a href="../" style="color: #ff8a73">open the main site</a>.
-      </p>
+      <div style="max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; font: 17px/1.6 system-ui, sans-serif; color: #eef3f6">
+        <h1>Delphylax: the team</h1>
+        <p>Eddie (project lead; design, build and electronics), Minnie (communications director and policy researcher) and Luna (researcher and Flood Vulnerability Index program developer).</p>
+        <p>
+          Pages: <a href="../">Robot</a> · <a href="../journey/">Journey</a> · <a href="../materials/">Materials</a> ·
+          <a href="../team/">Team</a>. Facts as of Nov 30, 2026.
+        </p>
+      </div>
     </noscript>
-    <script type="module" src="/src/team/main.tsx"></script>
+    <script type="module" src="/src/pages/team/main.tsx"></script>
   </body>
 </html>

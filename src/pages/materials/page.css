@@ -1,0 +1,1000 @@
+/*
+  The Materials page, in the site's navy and coral design. The look comes from
+  src/index.css and src/ui/navy.css; this file holds only what this page alone has: the
+  status bar, the ledger line, the sum, and the money block's three parts. Every class
+  starts with mt-. Nothing on this page moves.
+*/
+
+/* the boxed ESTIMATE mark sits on the baseline of the number it marks, as the small "est." does */
+[data-page='materials'] .price-mark--long {
+  vertical-align: baseline;
+}
+/* an inline link keeps its place in the sentence but is 44 px tall to tap */
+.mt-tap {
+  padding-block: 0.8rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Head: the headline, what one robot costs, the key to the marks       */
+/* ------------------------------------------------------------------ */
+.mt-head {
+  display: grid;
+  gap: 1.5rem;
+}
+/* the shared lead allows about 80 characters a line: keep it nearer 65 */
+.mt-head .page-lead {
+  max-width: 34rem;
+}
+.mt-head__total {
+  padding: 1rem 1.25rem 0.9rem;
+}
+.mt-head__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.85rem;
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+/* the mark keeps its own line height inside the big figure */
+.mt-head__figure .price-mark {
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+}
+.mt-head__usd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.35rem;
+  color: #d7dde3;
+}
+@media (min-width: 1024px) {
+  .mt-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    gap: 2.25rem 3.5rem;
+    align-items: end;
+  }
+  .mt-head__total {
+    padding: 1.25rem 1.5rem 1.1rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The status bar: the receipt's picture and its filter                 */
+/* ------------------------------------------------------------------ */
+.mt-filter {
+  margin-top: 1.5rem;
+}
+/* the meaning of the chosen status, once, under the key */
+.mt-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.6rem;
+  color: var(--text);
+}
+/* how many lines are shown, and the way back to all of them */
+.mt-shown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.25rem;
+  margin-top: 0.35rem;
+  color: var(--text-2);
+}
+.mt-all {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font-weight: 600;
+  color: var(--coral-2);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 115, 0.4);
+  text-underline-offset: 3px;
+}
+.mt-all:hover {
+  text-decoration-color: var(--coral-2);
+}
+/* a phone: the list of meanings is folded behind this button while every line is shown */
+.mt-disclose {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+}
+.mt-disclose svg {
+  flex: none;
+  color: var(--coral-2);
+}
+.mt-disclose[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+/* what each status means: its word, then its meaning */
+.mt-meanings {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.25rem 0 0.75rem;
+}
+.mt-meanings[hidden] {
+  display: none;
+}
+.mt-meanings > div {
+  display: grid;
+  gap: 0.1rem;
+}
+.mt-meanings dd {
+  color: var(--text-2);
+}
+
+/* ------------------------------------------------------------------ */
+/* The receipt: one ledger, ruled, on the page's own ground             */
+/* ------------------------------------------------------------------ */
+.mt-sheet {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.mt-column {
+  display: grid;
+  align-content: start;
+}
+/* a group: a ruled heading row, then its lines */
+.mt-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #5d6d78;
+}
+.mt-group-title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+/* how many lines, their subtotal, how many have no price: words in the body face, numbers in the measuring face. It wraps between the three, never inside one */
+.mt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+.mt-meta > span {
+  white-space: nowrap;
+}
+.mt-meta .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+/* a phone: the heading is the button that folds its group */
+.mt-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: inherit;
+}
+.mt-fold__text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.mt-fold .mt-meta {
+  justify-content: flex-start;
+}
+.mt-fold svg {
+  flex: none;
+  color: var(--coral-2);
+}
+.mt-fold[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.mt-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mt-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* a phone: the name has the whole row; the price and where the part is now share the next one */
+  grid-template-areas:
+    'name name'
+    'price stamp'
+    'does does'
+    'more more';
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  padding: 0.8rem 0 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.mt-line:first-child {
+  border-top: 0;
+}
+/* the mark stands a little clear of its number */
+.mt-line__price .price-mark {
+  margin-left: 0.2rem;
+}
+.mt-line__name {
+  grid-area: name;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f3ede1;
+}
+/* printed parts: which plate, in plain words after what was on it */
+.mt-plate {
+  margin-left: 0.6rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.mt-line__price {
+  grid-area: price;
+  white-space: nowrap;
+  line-height: 1.5;
+  color: #eef3f6;
+}
+.mt-amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mt-noprice {
+  color: var(--text-3);
+}
+.mt-line__stamp {
+  grid-area: stamp;
+  justify-self: end;
+}
+.mt-line__does {
+  grid-area: does;
+  line-height: 1.55;
+  color: #d7dde3;
+}
+.mt-line__more {
+  grid-area: more;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+/* a note runs the width of the column: keep its lines near 70 characters */
+.mt-line__more > span {
+  max-width: 33rem;
+}
+/* a part that is dead, cancelled or sent back: name and price struck through */
+.mt-line--gone .mt-name,
+.mt-line--gone .mt-amount {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--coral-2);
+  text-decoration-thickness: 1.5px;
+}
+/* the line another page linked to: the whole line tinted, a little wider than its text */
+.mt-line:target {
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 6px;
+  border-top-color: transparent;
+  background: rgba(232, 101, 79, 0.16);
+}
+.mt-line:target + .mt-line {
+  border-top-color: transparent;
+}
+@media (max-width: 639px) {
+  /* folded, a group is its heading row alone: the headings stack as a ruled list */
+  .mt-group-head {
+    padding-block: 0.45rem;
+  }
+  .mt-lines:not([hidden]) {
+    margin-bottom: 1.25rem;
+  }
+}
+@media (min-width: 640px) {
+  .mt-filter {
+    margin-top: 2rem;
+  }
+  .mt-sheet {
+    margin-top: 2.25rem;
+  }
+  .mt-column {
+    gap: 2.5rem;
+  }
+  .mt-line {
+    grid-template-areas:
+      'name price'
+      'does stamp'
+      'more more';
+    gap: 0.35rem 1.5rem;
+    padding: 0.9rem 0 1rem;
+  }
+  .mt-line__price {
+    text-align: right;
+  }
+}
+@media (min-width: 1024px) {
+  /* two columns of groups and the one hairline between them */
+  .mt-sheet {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+  .mt-sheet__rule {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Totals                                                               */
+/* ------------------------------------------------------------------ */
+.mt-card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+@media (min-width: 640px) {
+  .mt-card-title {
+    font-size: 1.75rem;
+  }
+}
+/* the sum: label, sign, amount, mark. The amounts share one right edge so it adds up by eye. */
+.mt-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: 0.7rem;
+  margin-top: 1.1rem;
+}
+.mt-sum > div {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  row-gap: 0.1rem;
+  padding: 0.4rem 0;
+}
+.mt-sum dt {
+  grid-column: 1;
+  color: #d7dde3;
+}
+.mt-sum dd {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 2 / -1;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.0625rem;
+  color: #eef3f6;
+}
+.mt-sum__sign {
+  grid-column: 1;
+  color: var(--text-3);
+}
+.mt-sum__n {
+  grid-column: 2;
+  text-align: right;
+  white-space: nowrap;
+}
+.mt-sum__mark {
+  grid-column: 3;
+}
+.mt-sum__usd {
+  grid-column: 2;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.mt-sum .mt-sum__total {
+  margin-top: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #5d6d78;
+}
+.mt-sum__total dt,
+.mt-sum__total .mt-sum__n {
+  font-weight: 600;
+  color: #f3ede1;
+}
+/* a narrow card (a phone, a small laptop): the total's long name sits on its own row; its amount stays in the amounts' column and its mark moves to the left */
+.mt-cost,
+.mt-learned {
+  container-type: inline-size;
+}
+.mt-cost {
+  align-self: start;
+}
+@container (max-width: 34rem) {
+  .mt-sum__total dt,
+  .mt-sum__total dd {
+    grid-column: 1 / -1;
+  }
+  .mt-sum__total .mt-sum__mark {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mt-sum__total .mt-sum__sign {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .mt-sum__total .mt-sum__n {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .mt-sum__total .mt-sum__usd {
+    grid-column: 3;
+  }
+}
+@media (min-width: 640px) {
+  .mt-sum {
+    column-gap: 0.9rem;
+  }
+  .mt-sum dd {
+    font-size: 1.125rem;
+  }
+}
+/* the cost card is the section's one framed element; the list beside it stands on the page's ground */
+.mt-totals {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+.mt-cost__so-far {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--card-border);
+}
+@media (min-width: 1024px) {
+  .mt-totals {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 4rem;
+  }
+  /* the list's headline sits level with the card's */
+  .mt-learned {
+    padding-top: 1.5rem;
+  }
+}
+
+/* a sentence of the totals or the money block keeps near 70 characters a line, however wide its column */
+.mt-learned__note,
+.mt-band-note,
+.mt-ratio__caveat,
+.mt-idea__body,
+.mt-idea__basis {
+  max-width: 34rem;
+}
+
+/* what it cost us to learn: a plain ruled list. Name and where it is now on one row, the failure story under them */
+.mt-learned__count {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--coral-2);
+}
+.mt-learned__note {
+  margin-top: 0.4rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.mt-learned ul {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  border-top: 1px solid #5d6d78;
+}
+.mt-learned li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.mt-learned__name {
+  font-weight: 600;
+  color: #f3ede1;
+}
+.mt-learned__why {
+  grid-column: 1 / -1;
+}
+/* wide enough: the lines in two columns */
+@container (min-width: 40rem) {
+  .mt-learned ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The money block: three shapes on the page's ground, hairlines between */
+/* ------------------------------------------------------------------ */
+.mt-money-title {
+  max-width: 24ch;
+}
+/* a part's heading: the display face, as the receipt's groups have */
+.mt-band-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+/* about 20 px between two parts, the hairline in the middle of it */
+.mt-compare,
+.mt-band {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+/* a part's heading with its one-sentence note beside it where there is room */
+.mt-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.75rem;
+}
+.mt-band-note {
+  color: var(--text-2);
+}
+
+/* 1. the cost comparison: two bars on one scale, the full width */
+.mt-scale {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.25rem;
+}
+.mt-scale__row {
+  display: grid;
+  gap: 0 1.5rem;
+  align-items: baseline;
+}
+.mt-scale__name {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.mt-scale__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  max-width: none;
+  color: #d7dde3;
+}
+.mt-figure {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #f3ede1;
+}
+.mt-scale__won {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* both bars share one scale and one left edge, 6 px apart: each track is the full width, and EMILY's published price fills it */
+.mt-bars {
+  display: grid;
+  gap: 6px;
+  margin-top: 0.35rem;
+}
+.mt-bar {
+  height: 1rem;
+}
+/* the square before a name is its bar's colour */
+.mt-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.6rem;
+  border-radius: 2px;
+}
+.mt-bar > i {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  border-radius: 2px;
+}
+.mt-bar--ours {
+  background: var(--coral-2);
+}
+.mt-bar--theirs {
+  background: var(--blue);
+}
+/* a price someone else published: solid and blue, plain words, never the dashed mark of our estimates */
+.mt-published {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #a9d0ea;
+  background: rgba(127, 179, 213, 0.1);
+  white-space: nowrap;
+}
+.mt-published + .sources a,
+.mt-rivals .sources a {
+  padding-block: 0.85rem;
+}
+/* directly under the bars, on one row where there is room: the ratio in words, the division, the caveat */
+.mt-ratio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 2.25rem;
+  margin-top: 0.6rem;
+}
+.mt-ratio__words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.9rem;
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+.mt-ratio__sum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  color: var(--text);
+}
+.mt-ratio__caveat {
+  flex: 1 1 22rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* 2. what else exists: a plain ruled table */
+.mt-rivals {
+  margin-top: 0.25rem;
+}
+/* in a cell the source sits on its own line under the price it belongs to */
+.mt-rivals .sources {
+  display: block;
+}
+
+/* 3. the revenue ideas: three ruled rows */
+.mt-ideas {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border-top: 1px solid #5d6d78;
+}
+.mt-ideas > li {
+  display: grid;
+  gap: 0.2rem 2rem;
+  padding: 0.45rem 0 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.mt-idea__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f3ede1;
+}
+.mt-idea__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  color: #d7dde3;
+}
+.mt-idea__usd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--coral-2);
+}
+.mt-idea__basis {
+  line-height: 1.55;
+  color: #d7dde3;
+}
+/* what the idea is, under the line that prices it, in the secondary colour */
+.mt-idea__body {
+  line-height: 1.55;
+  color: var(--text-3);
+}
+.mt-sdg {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+}
+/* the line may wrap between its links, never inside one */
+.mt-sdg a {
+  white-space: nowrap;
+}
+.mt-foot {
+  margin-top: 0.5rem;
+  max-width: none;
+  font-size: 1rem;
+}
+
+/* a phone: each robot of the table is a stacked block, every cell under its own label */
+@media (max-width: 767px) {
+  .mt-rivals thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mt-rivals,
+  .mt-rivals tbody,
+  .mt-rivals tr,
+  .mt-rivals td,
+  .mt-rivals th[scope='row'] {
+    display: block;
+  }
+  .mt-rivals tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .mt-rivals tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .mt-rivals td,
+  .mt-rivals th[scope='row'] {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .mt-rivals td {
+    margin-top: 0.6rem;
+  }
+  .mt-rivals td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+}
+@media (min-width: 768px) {
+  .mt-rivals {
+    table-layout: fixed;
+  }
+  .mt-rivals th:nth-child(1) {
+    width: 17%;
+  }
+  .mt-rivals th:nth-child(2) {
+    width: 33%;
+  }
+  .mt-rivals th:nth-child(3) {
+    width: 20%;
+  }
+  .mt-rivals th:first-child,
+  .mt-rivals td:first-child {
+    padding-left: 0;
+  }
+  .mt-rivals th:last-child,
+  .mt-rivals td:last-child {
+    padding-right: 0;
+  }
+  .mt-rivals thead th {
+    border-bottom-color: #5d6d78;
+  }
+  /* compact rows: the table is the quiet part of the block */
+  .mt-rivals th {
+    padding-block: 0.25rem 0.35rem;
+  }
+  .mt-rivals td,
+  .mt-rivals th[scope='row'] {
+    padding-block: 0.35rem;
+    line-height: 1.45;
+  }
+}
+/* a laptop: the whole block is about one screen */
+@media (min-width: 1200px) {
+  /* the name and its figure share a line above the bars; the two figures start at the same place */
+  .mt-scale__row {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+  .mt-scale__name {
+    white-space: nowrap;
+  }
+  /* each column head on one line, each robot's name on one line */
+  .mt-rivals th:nth-child(1) {
+    width: 20%;
+  }
+  .mt-rivals th:nth-child(2) {
+    width: 33%;
+  }
+  .mt-rivals th:nth-child(3) {
+    width: 20%;
+  }
+  /* a revenue row is one line: the idea, its price with mark and unit, how it was worked out; what it is sits under that */
+  .mt-ideas > li {
+    grid-template-columns: 18rem 22rem minmax(0, 1fr);
+    grid-template-areas:
+      'title price basis'
+      '. . body';
+    align-items: baseline;
+    row-gap: 0;
+  }
+  .mt-idea__title {
+    grid-area: title;
+  }
+  .mt-idea__price {
+    grid-area: price;
+  }
+  .mt-idea__basis {
+    grid-area: basis;
+  }
+  .mt-idea__body {
+    grid-area: body;
+  }
+  /* one line of fine print */
+  .mt-sdg {
+    max-width: none;
+  }
+}
+/* the header shows the facts date from this width up: the key does not say it a second time */
+@media (min-width: 1100px) {
+  .mt-key-asof {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Round-4 polish                                                        */
+/* ------------------------------------------------------------------ */
+/* the status of a line: 12 px, and "not confirmed yet" (27 of the 52 lines) in a cream that reads clearly */
+.mt-sheet .stamp--plain,
+.mt-learned .stamp--plain {
+  font-size: 0.75rem;
+}
+.mt-sheet .stamp--unconfirmed,
+.mt-learned .stamp--unconfirmed {
+  color: #c9c4ba;
+}
+
+/* the price notes, after the status bar: plain text under a hairline, no card */
+.mt-pricekey {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.mt-key-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1.5rem;
+}
+.mt-key-body {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.mt-key-body > div {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.mt-key-body p {
+  max-width: 34rem;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+/* the mark in its measuring face, then what it means in plain words */
+.mt-key {
+  display: grid;
+  gap: 0.35rem;
+}
+.mt-key > div {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: baseline;
+}
+.mt-key dd {
+  line-height: 1.5;
+  color: #d7dde3;
+}
+.mt-key dd b {
+  font-weight: 600;
+  color: #f3ede1;
+}
+@media (min-width: 1024px) {
+  .mt-pricekey {
+    margin-top: 1.75rem;
+  }
+  /* two columns: the marks and how to read a price; then why every price is an estimate */
+  .mt-key-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 4rem;
+    margin-top: 0.75rem;
+  }
+}
+
+/* the status key under the bar: a grid, each entry's count and status on one line, its meaning under it */
+@media (min-width: 640px) {
+  .mt-filter .segbar__key {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 2.5rem;
+    align-items: start;
+  }
+  /* square, count, status; the status takes the rest of the cell, so the meaning under it cannot push them apart */
+  .mt-filter .segbar__key button {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    width: 100%;
+    column-gap: 0.5rem;
+    row-gap: 0.1rem;
+  }
+  .mt-filter .segbar__key em {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+@media (min-width: 1024px) {
+  .mt-filter .segbar__key {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* table headings are words: the body face, not the measuring one */
+.mt-rivals thead th {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+@media (max-width: 767px) {
+  .mt-rivals td::before {
+    font-size: 0.8125rem;
+  }
+}

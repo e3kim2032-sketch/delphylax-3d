@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Site v2 review screenshots: keep the final set, the approved stills, the before/after
+# comparisons and the pitch baseline; the per-round folders stay on disk only
+docs/site-v2/shots/*
+!docs/site-v2/shots/final/
+!docs/site-v2/shots/stills/
+!docs/site-v2/shots/deai-compare/
+!docs/site-v2/shots/pitch-baseline/
+
+# working instructions for the build helpers (they hold paths from one computer)
+docs/site-v2/briefs/
+
+# design tooling installed on one computer
+.claude/skills/
+.claude/agents/
+.impeccable/

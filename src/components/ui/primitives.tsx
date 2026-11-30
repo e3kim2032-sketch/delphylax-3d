@@ -72,7 +72,7 @@ export function CardTitle({ children, icon, className = '' }: { children: ReactN
 }
 
 export function SimTag() {
-  return <span className="sim-tag">Simulated</span>
+  return <span className="sim-tag">Simulation</span>
 }
 
 /** A small external (or site-relative) link that always opens in a new tab. */

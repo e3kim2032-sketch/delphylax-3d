@@ -1,0 +1,396 @@
+/*
+  The Team page in the site's navy and coral design. The look comes from src/index.css
+  and src/ui/navy.css; this file holds the page's own layouts. Nothing here is a card:
+  everything sits on the page's ground, ruled with hairlines, and each section has a
+  layout of its own. Every class here starts with tm-.
+*/
+.tm-crew,
+.tm-pilot {
+  --rule: rgba(255, 255, 255, 0.16);
+}
+
+/* ---- the one boat, beside the headline: a still picture with its caption right under it ---- */
+.tm-boat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+.tm-boat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45));
+}
+.tm-boat figcaption {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+@media (min-width: 1024px) {
+  .tm-boat {
+    max-width: none;
+    /* clear of the header: the picture starts well below the bar */
+    margin-top: 1.25rem;
+  }
+}
+
+/* ---- a text link on a line of its own, 44 px to tap ---- */
+.tm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #eef3f6;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 115, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.tm-link svg {
+  flex: none;
+  color: var(--coral-2);
+}
+.tm-link:hover {
+  color: var(--coral-2);
+  text-decoration-color: var(--coral-2);
+}
+.tm-link__lead {
+  color: var(--text-3);
+}
+
+/* ---- the crew list: ruled rows on the page's ground, each as tall as its own content ---- */
+.tm-crew {
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.tm-member {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding: 1.75rem 0 1.5rem;
+  border-top: 1px solid var(--rule);
+  /* jumping to #eddie, #minnie or #luna lands the whole row under the header */
+  scroll-margin-top: 0.5rem;
+}
+.tm-member__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 8.2vw, 6.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #f3ede1;
+}
+.tm-member__role {
+  margin-top: 0.9rem;
+  max-width: 30ch;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--coral-2);
+}
+/* no photo yet: one quiet line, never a box */
+.tm-member__nophoto {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+/* a real hands-at-work photo, once there is one */
+.tm-member__photo {
+  margin-top: 1rem;
+  width: 10rem;
+}
+.tm-member__photo .photo {
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+}
+.tm-owns {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.tm-owns li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: #eef3f6;
+}
+/* the bullet is the Pod's fin */
+.tm-owns .mark {
+  font-size: 0.95rem;
+  color: var(--coral-2);
+}
+.tm-shows {
+  margin-top: 0.15rem;
+}
+.tm-member__try {
+  display: grid;
+  gap: 1.25rem 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* a tablet: the lists side by side under the name */
+@media (min-width: 640px) {
+  .tm-member {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tm-member__who,
+  .tm-member__try {
+    grid-column: 1 / -1;
+  }
+  .tm-member__try {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tm-member__try > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* a small laptop: the name on the left, "what I own" stacked above "where my work shows" */
+@media (min-width: 1024px) {
+  .tm-member {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 1.9rem 0 1.6rem;
+  }
+  .tm-member__who {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .tm-member__owns,
+  .tm-member__shows {
+    grid-column: 2;
+  }
+  .tm-member__owns {
+    padding-top: 0.5rem;
+  }
+  .tm-member__try {
+    grid-column: 2;
+  }
+}
+/* a full laptop: three columns, the two lists side by side */
+@media (min-width: 1280px) {
+  .tm-member {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+  .tm-member__who {
+    grid-row: auto;
+  }
+  .tm-member__owns,
+  .tm-member__shows {
+    grid-column: auto;
+    padding-top: 0.5rem;
+  }
+  /* the second try sits under the two lists, on their two columns */
+  .tm-member__try {
+    grid-column: 2 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+}
+
+/* ---- the loop: five steps on one line ---- */
+.tm-loop {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tm-step {
+  --node: 11px;
+  /* the mark sits level with the step's label, whatever else shares the label's line */
+  --head: 1.5rem;
+  --node-top: calc((var(--head) - var(--node)) / 2);
+  position: relative;
+  padding: 0 0 1.5rem 2.25rem;
+}
+.tm-step[data-last] {
+  padding-bottom: 0;
+}
+.tm-step__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: var(--head);
+}
+/* the mark of a step: the same small square the stamps carry */
+.tm-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--node-top);
+  width: var(--node);
+  height: var(--node);
+  border-radius: 2px;
+  background: #7f909b;
+}
+/* the line down to the next step: a hairline drawn as a 1 px wide strip */
+.tm-step::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: calc(var(--node-top) + var(--node) + 5px);
+  bottom: calc(5px - var(--node-top));
+  width: 1px;
+  background: #5d6d78;
+}
+.tm-step[data-last]::after {
+  display: none;
+}
+/* it failed: the mark is hollow and the line breaks up */
+.tm-step[data-line='lost']::before {
+  background: transparent;
+  outline: 1.5px solid #aab8c2;
+  outline-offset: -1.5px;
+}
+.tm-step[data-line='lost']::after {
+  background: repeating-linear-gradient(180deg, #7f909b 0 3px, transparent 3px 7px);
+}
+/* from the change onwards the line is coral */
+.tm-step[data-line='changed']::before {
+  background: var(--coral);
+}
+.tm-step[data-line='changed']::after {
+  left: 4.5px;
+  width: 2px;
+  background: var(--coral);
+}
+.tm-step[data-line='changed'] .tm-step__label {
+  color: var(--coral-2);
+}
+/* the result: the sentence the whole loop was for, set large on the page's ground */
+.tm-result {
+  margin-top: 0.4rem;
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+
+/* ---- who we talked to: the names, their words large, then what we changed, set in from the left ---- */
+/*
+  One column. Each talk is one piece in the page's code (who, told, changed); here its
+  parts are laid straight into the column, so the people we only know by name can sit
+  directly under the first name-and-detail lines, before the words and the change.
+*/
+.tm-talks {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.5rem;
+}
+.tm-visit {
+  display: contents;
+}
+.tm-visit > .tm-who {
+  order: 1;
+}
+.tm-contact {
+  order: 2;
+  margin-top: 1.1rem;
+}
+.tm-toldblock {
+  order: 3;
+  margin-top: 2.25rem;
+}
+/* what they told us: their point, set large; not a word-for-word quote, so no quote marks */
+.tm-told {
+  margin-top: 0.6rem;
+  max-width: 31ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+.tm-changed {
+  order: 4;
+  margin-top: 2rem;
+}
+/* "what we changed" is the one coral label of the section */
+.tm-changed .label {
+  color: var(--coral-2);
+}
+@media (min-width: 1024px) {
+  .tm-changed {
+    margin-top: 2.25rem;
+    margin-left: 41.6667%;
+    max-width: 34rem;
+  }
+}
+
+/* ---- the research blocks ---- */
+/* who wrote it: a plain line under the headline */
+.tm-by {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.tm-by b {
+  font-weight: 600;
+  color: #eef3f6;
+}
+/* who buys: the question on the left, the answer beside it */
+.tm-buyers {
+  display: grid;
+  gap: 0.6rem 3rem;
+  margin-top: 2rem;
+}
+.tm-pilot-head {
+  display: grid;
+  align-items: end;
+  gap: 1rem 3rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .tm-buyers,
+  .tm-pilot-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+/* the steps of the pilot: a ruled list across the full width, numbered in the display face */
+.tm-pilot {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  counter-reset: tm-pilot;
+  border-bottom: 1px solid var(--rule);
+}
+.tm-pilot li {
+  counter-increment: tm-pilot;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.9rem 0 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: #eef3f6;
+}
+.tm-pilot li::before {
+  content: counter(tm-pilot);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--coral-2);
+}
+/* a laptop: larger words; the numeral stays in its 48 px column, directly left of its step */
+@media (min-width: 1024px) {
+  .tm-pilot li {
+    padding: 0.85rem 0 0.95rem;
+    font-size: 1.25rem;
+  }
+  .tm-pilot li::before {
+    font-size: 2.5rem;
+  }
+}

@@ -2,7 +2,8 @@ import { create } from 'zustand'
 import type { PartId } from '../data/research'
 
 export type Clutter = 'low' | 'extreme'
-export type Section = 'hero' | 'crisis' | 'engineering' | 'pod' | 'sandbox' | 'matrix' | 'business'
+/** the sections of the Robot page (SECTIONS in data/research.ts) */
+export type Section = 'hero' | 'problem' | 'how' | 'pod' | 'sandbox' | 'proof' | 'cost'
 
 export interface Ping {
   id: number

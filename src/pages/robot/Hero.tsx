@@ -1,0 +1,111 @@
+import { HERO, HOW } from '../../data/robot'
+import { JOURNEY } from '../../data/journey'
+import { SITE } from '../../data/site'
+import { failureCounts, failureCounterText } from '../../data/derive'
+import { t } from '../../data/text'
+import { ClaimStamp, useHref } from '../../ui'
+import { scrollToSection } from '../../hooks/useScrollSync'
+import { useSiteStore, useLive3d } from '../../store/useSiteStore'
+import './hero.css'
+
+/*
+  THE HERO IS STILL C (the manager's file: page builders do not edit it).
+  docs/site-v2/shots/stills/c-cinematic.png is the picture Eddie picked (its headline has
+  since become the robot's name): the camera low
+  over the water, the warm low light behind the boat, haze and the light path on the
+  water, searchlights on, the headline top left, the facts strip along the bottom.
+  The scene itself is src/three/look.ts (look `c`), drawn by the page's 3D scene.
+
+  Two rules from Eddie: the "3D model, not a photo" tag sits next to the boat, near its
+  lower edge; and text keeps a contrast of at least 4.5 to 1 against the brightest water
+  at 1440x900, 1280x800 and 390x844, by darkening the scene behind the text, never by
+  changing the text (tools/check/contrast.cjs measures it).
+*/
+
+/** the four numbers of the failure counter; the sentence itself is read out by screen readers */
+function Counter() {
+  const c = failureCounts()
+  const cells: [number, string][] = [
+    [c.broke, t(JOURNEY.counter.broke)],
+    [c.fixed, t(JOURNEY.counter.fixed)],
+    [c.dropped, t(JOURNEY.counter.dropped)],
+    [c.open, t(JOURNEY.counter.open)],
+  ]
+  return (
+    <p className="hero-counter" aria-label={failureCounterText()}>
+      {cells.map(([n, label], i) => (
+        <span key={label} aria-hidden>
+          <b className={i === 0 ? 'text-[#ff8a73]' : undefined}>{n}</b>
+          {label}
+        </span>
+      ))}
+    </p>
+  )
+}
+
+export function Hero() {
+  const href = useHref()
+  const live3d = useLive3d()
+  const toggleExploded = useSiteStore((s) => s.toggleExploded)
+  const takeApart = () => {
+    scrollToSection('how')
+    if (live3d) window.setTimeout(() => toggleExploded(true), 900)
+  }
+  const caption = <span className="chip hero-caption">{t(HERO.picture.caption)}</span>
+
+  return (
+    <section id="hero" className="hero" data-live={live3d}>
+      {/* the scene is darkened behind the words, so they stay readable over the bright water */}
+      <div className="hero-shade" aria-hidden />
+
+      <div className="hero-copy">
+        <div className="hero-rise hero-tags">
+          {SITE.competitions.map((c) => (
+            <span key={c} className="chip">
+              {c}
+            </span>
+          ))}
+          <span className="chip" style={{ color: '#ffb4a6', borderColor: 'rgba(232,101,79,0.45)', background: 'rgba(40,24,22,0.86)' }}>
+            {t(SITE.kind)}
+          </span>
+          <span className="chip">{t(SITE.builtBy).replace('{names}', SITE.team.join(', '))}</span>
+        </div>
+        <h1 className="hero-title hero-rise">{t(HERO.headline)}</h1>
+        <p className="hero-sentence hero-rise">{t(HERO.sentence)}</p>
+        <div className="hero-rise hero-actions">
+          <a className="btn-primary" href={href('journey/')}>
+            {t(HERO.journeyLink)}
+          </a>
+          <button type="button" className="btn-secondary" onClick={takeApart}>
+            {t(HOW.takeApart)}
+          </button>
+        </div>
+      </div>
+
+      {/* Read mode (or no WebGL): the still picture of the model stands where the live boat floats */}
+      {!live3d && (
+        <figure className="hero-still">
+          <img src={href(HERO.picture.file)} alt={t(HERO.picture.alt)} width={HERO.picture.width} height={HERO.picture.height} draggable={false} />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      )}
+      {/* live: the tag sits by the boat's lower edge */}
+      {live3d && <div className="hero-tag">{caption}</div>}
+
+      {/* the counter and the three facts: one strip along the bottom, under the boat */}
+      <div className="hero-strip">
+        <div className="card hero-cell">
+          <Counter />
+        </div>
+        {HERO.facts.map((f) => (
+          <div key={f.claimId} className="card hero-cell">
+            <p>{t(f.text)}</p>
+            <span>
+              <ClaimStamp id={f.claimId} />
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

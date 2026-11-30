@@ -1,0 +1,1149 @@
+/*
+  The six sections under the Robot hero. The look is the site's design system
+  (src/index.css and src/ui/navy.css) plus Tailwind utilities in the components; this
+  file holds only what those cannot say. Every class starts with "rb-".
+
+  Six sections, six layouts:
+    problem   type set straight on the water, asymmetric, no card
+    how       words on the left, the parts list on a solid panel flush to the right edge
+    pod       one narrative column down the left, one framed control
+    sandbox   the instrument: two panels and the open water between them
+    proof     a band from edge to edge, the data as its picture
+    cost      a clear view of the boat over one very large line
+*/
+
+/* ------------------------------------------------------------------ */
+/* A darker ground behind bare words, where the scene behind is bright  */
+/* ------------------------------------------------------------------ */
+.rb-shade {
+  position: relative;
+}
+/*
+  Tablets and laptops: a radial fade behind the words. It is at full strength under the
+  whole block of text and feathers out to nothing over more than 200 px on every side, so
+  no edge of it can be seen anywhere.
+*/
+@media (min-width: 768px) {
+  .rb-shade::before {
+    content: '';
+    position: absolute;
+    inset: -26rem -17rem;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      rgba(10, 15, 19, 0.88) 0,
+      rgba(10, 15, 19, 0.88) 56%,
+      rgba(10, 15, 19, 0.74) 66%,
+      rgba(10, 15, 19, 0.5) 76%,
+      rgba(10, 15, 19, 0.26) 86%,
+      rgba(10, 15, 19, 0.08) 94%,
+      rgba(10, 15, 19, 0) 100%
+    );
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Phones: one even dark ground behind a section's heading and cards    */
+/* ------------------------------------------------------------------ */
+/*
+  Under 768 px the cards stack over the boat, and hull would show in the gaps between
+  them. So the heading and the whole stack of cards stand on one even ground, edge to
+  edge. The scene shows above it (between sections) and in the Field Test's tap patch.
+*/
+.rb-ground {
+  position: relative;
+}
+@media (max-width: 767px) {
+  .rb-ground::before {
+    content: '';
+    position: absolute;
+    inset: -5rem -1rem -1.75rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 15, 19, 0) 0, rgba(10, 15, 19, 0.93) 2.5rem, rgba(10, 15, 19, 0.93) calc(100% - 1.25rem), rgba(10, 15, 19, 0) 100%);
+  }
+  /* a ground under cards only (no heading above them): it starts and ends close to the cards */
+  .rb-ground--cards::before {
+    inset: -0.75rem -1rem -1.25rem;
+    background: linear-gradient(180deg, rgba(10, 15, 19, 0) 0, rgba(10, 15, 19, 0.93) 0.75rem, rgba(10, 15, 19, 0.93) calc(100% - 1rem), rgba(10, 15, 19, 0) 100%);
+  }
+  /* the ground above a clear patch ends just under its last card */
+  .rb-ground--top::before {
+    bottom: -0.75rem;
+    background: linear-gradient(180deg, rgba(10, 15, 19, 0) 0, rgba(10, 15, 19, 0.93) 2.5rem, rgba(10, 15, 19, 0.93) calc(100% - 0.75rem), rgba(10, 15, 19, 0) 100%);
+  }
+}
+
+/*
+  A panel that stands over the boat hides it: no shape shows through. (The design system's
+  card is 86% opaque; the few panels in these sections use 95%.)
+*/
+:is(#pod, #sandbox) .card {
+  background: rgba(20, 28, 34, 0.95);
+}
+/* Read mode has no scene behind the words */
+html[data-mode='read'] .rb-shade::before,
+html[data-mode='read'] .rb-side::before,
+html[data-mode='read'] .rb-problem::before,
+html[data-mode='read'] .rb-pod::before,
+html[data-mode='read'] .rb-ground::before {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* The problem: type on the water                                       */
+/* ------------------------------------------------------------------ */
+.rb-problem {
+  position: relative;
+}
+/*
+  Tablets and laptops: one scrim behind all the words, from edge to edge, with a clear
+  window top right where the boat hangs. It fades in and out at its top and bottom.
+*/
+@media (min-width: 768px) {
+  .rb-problem::before {
+    content: '';
+    position: absolute;
+    inset: -7rem -5rem -4rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 15, 19, 0) 0, rgba(10, 15, 19, 0.88) 5rem, rgba(10, 15, 19, 0.88) calc(100% - 5rem), rgba(10, 15, 19, 0) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 30rem 11rem at 73% 11.5rem, transparent 0, transparent 52%, #000 100%);
+    mask-image: radial-gradient(ellipse 30rem 11rem at 73% 11.5rem, transparent 0, transparent 52%, #000 100%);
+  }
+}
+.rb-problem__top {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2rem;
+}
+@media (min-width: 1024px) {
+  .rb-problem__top {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    column-gap: 5rem;
+    margin-top: 2.25rem;
+  }
+  /* what the reports said starts lower than the numbers, under the boat */
+  .rb-problem__said {
+    margin-top: 3.25rem;
+  }
+}
+/* a number standing on the water, with what it counts and its source beside it */
+.rb-figure {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.25rem;
+}
+.rb-figure__n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+.rb-figure p {
+  max-width: 30ch;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #eef3f6;
+}
+.rb-figure p.rb-figure__src {
+  margin-top: 0.35rem;
+  color: var(--text-3);
+}
+/* the record: the larger of the two */
+.rb-figure--record .rb-figure__n {
+  font-size: clamp(5.25rem, 11vw, 10rem);
+  color: #f3ede1;
+}
+/* the lives lost: smaller, in the alarm colour, stepped in from the left */
+.rb-figure--lives {
+  margin-top: 1.5rem;
+  margin-left: clamp(1.5rem, 9vw, 8.75rem);
+}
+.rb-figure--lives .rb-figure__n {
+  font-size: clamp(4rem, 7vw, 6.5rem);
+  color: #ff6b57;
+}
+@media (min-width: 640px) {
+  .rb-figure {
+    column-gap: 1.75rem;
+  }
+}
+.rb-problem__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f3ede1;
+}
+.rb-problem__note {
+  margin-top: 0.55rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.rb-problem__why {
+  max-width: 46ch;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #eef3f6;
+}
+/* the three floods: one dated list, all on show */
+.rb-problem__floods {
+  margin-top: 2.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #3a4852;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.rb-floods > li {
+  display: grid;
+  gap: 0.1rem 2rem;
+  padding: 0.7rem 0 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (min-width: 900px) {
+  .rb-floods > li {
+    grid-template-columns: 10rem 17rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+.rb-floods time {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: #ff8a73;
+}
+.rb-floods h4 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.rb-floods p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #d7dde3;
+}
+.rb-floods p.rb-floods__src {
+  color: var(--text-3);
+}
+.rb-problem__limit {
+  margin-top: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #c3ced6;
+}
+
+/* ------------------------------------------------------------------ */
+/* How it works: the words on the left, the list on a flush panel       */
+/* ------------------------------------------------------------------ */
+.rb-how {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+.rb-how__side {
+  padding: 7.25rem 1rem 0;
+  pointer-events: auto;
+}
+.rb-side {
+  position: relative;
+}
+/* one solid ground, square, from the list's first line to the end of the section */
+.rb-how__panel {
+  margin-top: 1.75rem;
+  padding: 1.1rem 1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(11, 16, 20, 0.96);
+  pointer-events: auto;
+}
+/* the date, said once for the whole list */
+.rb-how__asof {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #d7dde3;
+}
+.rb-how__asof time {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: #eef3f6;
+}
+.rb-how__cols {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #3a4852;
+}
+@media (min-width: 640px) {
+  .rb-how__side {
+    padding: 7.5rem 2rem 0;
+  }
+  .rb-how__panel {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+/* phones and tablets: the words stand on an even ground, edge to edge, down to the panel */
+@media (max-width: 1023px) {
+  .rb-side::before {
+    content: '';
+    position: absolute;
+    /* wider than the window on purpose: the section clips it at its edges */
+    inset: -5rem -2rem -1.75rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 15, 19, 0) 0, rgba(10, 15, 19, 0.93) 2.5rem);
+  }
+}
+@media (min-width: 1024px) {
+  /* three columns: the words, the boat's clear water, the panel to the window's right edge */
+  .rb-how {
+    display: grid;
+    grid-template-columns: minmax(0, 18.75rem) minmax(0, 1fr) 27.5rem;
+    column-gap: 2rem;
+    padding-left: 5rem;
+  }
+  .rb-how[data-live='false'] {
+    grid-template-columns: minmax(0, 18.75rem) minmax(0, 1fr);
+  }
+  .rb-how__side {
+    padding: 7.5rem 0 3rem;
+  }
+  .rb-side {
+    position: sticky;
+    top: 7.5rem;
+  }
+  /*
+    One scrim from the left edge of the window, behind the headline column. It is at full
+    strength (88%) to 80 px past the words' right edge, then feathers out over 240 px, so
+    the boat beside the words stays in the clear. It moves with the sticky column. Above
+    the headline and below the last line it fades to nothing over 144 px: no edge anywhere.
+  */
+  .rb-side::before {
+    content: '';
+    position: absolute;
+    top: -10rem;
+    bottom: -10rem;
+    left: -5rem;
+    width: calc(100% + 25rem);
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 15, 19, 0.9) 0,
+      rgba(10, 15, 19, 0.88) calc(100% - 15rem),
+      rgba(10, 15, 19, 0.66) calc(100% - 10rem),
+      rgba(10, 15, 19, 0.3) calc(100% - 5rem),
+      rgba(10, 15, 19, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9rem, #000 calc(100% - 9rem), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 9rem, #000 calc(100% - 9rem), transparent 100%);
+  }
+  .rb-how__panel {
+    grid-column: 3;
+    /* the panel's top edge sits just behind the fixed header when the section is jumped to; its first line is 32 px below that edge */
+    margin-top: 5.5rem;
+    padding: 2rem 2rem 3.5rem 1.75rem;
+    border: 0;
+    /* the panel's own edge against the water, not an accent */
+    outline: 1px solid rgba(255, 255, 255, 0.1);
+    outline-offset: -1px;
+  }
+  .rb-how[data-live='false'] .rb-how__panel {
+    grid-column: 2;
+  }
+}
+@media (min-width: 87.5rem) {
+  .rb-how {
+    grid-template-columns: 22.5rem minmax(0, 1fr) 33.5rem;
+  }
+  .rb-how[data-live='false'] {
+    grid-template-columns: 22.5rem minmax(0, 1fr);
+  }
+  .rb-how__panel {
+    padding-right: 5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* How it works: the list of parts                                      */
+/* ------------------------------------------------------------------ */
+.rb-part {
+  position: relative;
+  /* the row's tint, when chosen, reaches a little past the text on both sides */
+  margin: 0 -0.75rem;
+  padding: 0.8rem 0.75rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.rb-part:last-child {
+  border-bottom: 0;
+}
+/* the head of a row: the name, the stamp top right (the same place on every row), the claim under the name */
+.rb-part-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 0.75rem;
+  row-gap: 0.2rem;
+}
+.rb-part-head h3 {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+/* the row's number, 01 to 13: its place in the list */
+.rb-part-head .rb-num {
+  flex: none;
+  width: 1.9rem;
+}
+.rb-part-head .stamp {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: baseline;
+}
+.rb-part-meta {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.75rem;
+  padding-left: 1.9rem;
+}
+.rb-part-more {
+  margin-top: 0.5rem;
+  padding-left: 1.9rem;
+}
+/* phones: a row is its head only (name, claim, stamp) until it is opened */
+@media (max-width: 639px) {
+  /* closed, a row is its name with the stamp top right (64 px), and its claim on one line under both */
+  .rb-part-head h3 {
+    align-self: center;
+    font-size: 1rem;
+  }
+  .rb-part-head {
+    column-gap: 0.5rem;
+  }
+  .rb-part-head .rb-num {
+    width: 1.5rem;
+  }
+  .rb-part-head .stamp {
+    grid-row: 1;
+  }
+  .rb-part-meta {
+    grid-column: 1 / -1;
+    padding-left: 1.5rem;
+  }
+  .rb-part-chevron {
+    margin-left: 0.15rem;
+  }
+  /* 16 px type: a little more padding keeps the name 44 px tall to tap */
+  .rb-part .rb-part-btn {
+    margin: -0.75rem 0;
+    padding: 0.75rem 0;
+  }
+  .rb-part-more {
+    padding-left: 0;
+  }
+  /* closed: the text stays in the page for screen readers and for search, off screen */
+  .rb-part[data-open='false'] .rb-part-more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .rb-part-chevron {
+    display: inline-block;
+    vertical-align: -2px;
+    color: var(--text-3);
+    transition: transform 0.18s;
+  }
+  .rb-part[data-open='true'] .rb-part-chevron {
+    transform: rotate(180deg);
+  }
+}
+/* Read mode on a wide screen: no boat to leave room for, so the list runs in two columns */
+@media (min-width: 1024px) {
+  .rb-parts--wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+  }
+}
+.rb-part[data-click]:has(.rb-part-btn:hover) {
+  background: rgba(255, 255, 255, 0.045);
+}
+/* chosen: a full tint, no stripe */
+.rb-part[data-on='true'] {
+  background: rgba(232, 101, 79, 0.16);
+}
+/* the part's name is the button; its hit area is the whole row */
+.rb-part-btn {
+  /* 44 px tall to tap, without making the line taller */
+  margin: -0.7rem 0;
+  padding: 0.7rem 0;
+  min-width: 44px;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 4px;
+}
+.rb-part-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.rb-part .rb-fail {
+  position: relative;
+  z-index: 1;
+}
+/* "Pin 9 on the model" turns coral while that pin is lit */
+.rb-part[data-on='true'] .rb-pin-label {
+  color: #ffb4a6;
+}
+
+/* ------------------------------------------------------------------ */
+/* Links to the failure stories on the Journey page                     */
+/* ------------------------------------------------------------------ */
+.rb-fail {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.rb-fail li + li {
+  margin-top: 0.4rem;
+}
+/* how that failure was fixed, under its link */
+.rb-fix {
+  margin-top: 0.1rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.rb-fail li:has(.rb-fix) + li {
+  margin-top: 0.65rem;
+}
+.rb-fail--row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.35rem;
+}
+.rb-fail--row li + li {
+  margin-top: 0;
+}
+/* where a finger taps, a link that stands on its own is 44 px tall */
+@media (max-width: 1023px), (pointer: coarse) {
+  .rb-fail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .rb-fail li + li {
+    margin-top: 0;
+  }
+  .rb-fix {
+    margin-top: -0.35rem;
+  }
+  .rb-fail li:has(.rb-fix) + li {
+    margin-top: 0.3rem;
+  }
+  .rb-fail--row {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The Pod: one column of text down the left                            */
+/* ------------------------------------------------------------------ */
+.rb-pod {
+  position: relative;
+}
+/* tablets and laptops: one wide scrim down the left of the window, feathering out before the boat */
+@media (min-width: 768px) {
+  .rb-pod::before {
+    content: '';
+    position: absolute;
+    top: -12rem;
+    bottom: -9rem;
+    left: -5rem;
+    width: 60rem;
+    z-index: -1;
+    pointer-events: none;
+    /* 88% for the first 736 px (the words end at 656), then a feathered edge 224 px wide */
+    background: linear-gradient(90deg, rgba(10, 15, 19, 0.9) 0, rgba(10, 15, 19, 0.88) 46rem, rgba(10, 15, 19, 0.62) 51rem, rgba(10, 15, 19, 0.26) 56rem, rgba(10, 15, 19, 0) 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7rem, #000 calc(100% - 7rem), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 7rem, #000 calc(100% - 7rem), transparent 100%);
+  }
+}
+/* what firefighters told the team: large type under its label */
+.rb-pod__told {
+  margin-top: 1.75rem;
+}
+.rb-pod__told .label {
+  color: #ff8a73;
+}
+.rb-pod__told p {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.3125rem, 1.8vw, 1.5625rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #f3ede1;
+}
+/* the plan's heading, with the plan's date said once */
+.rb-pod__planhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  margin-top: 2rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #3a4852;
+}
+.rb-pod__planhead h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.rb-pod__planhead > span {
+  font-size: 0.875rem;
+  color: #d7dde3;
+}
+.rb-pod__planhead time {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+/* the plan: a ruled list; a line is tinted while the scene acts it out */
+.rb-plan > li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+  margin: 0 -0.6rem;
+  padding: 0.6rem 0.6rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #d7dde3;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.rb-plan > li[data-on='true'] {
+  background: rgba(232, 101, 79, 0.18);
+  color: #fff;
+}
+/* over the water a stamp's word is set in the body colour; its square keeps the stamp's colour */
+.rb-plan .stamp__word {
+  color: #eef3f6;
+}
+.rb-plan .stamp__word::before {
+  background: var(--tone);
+}
+.rb-plan__n {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #ff8a73;
+}
+@media (max-width: 559px) {
+  .rb-plan > li {
+    grid-template-columns: 1rem minmax(0, 1fr);
+  }
+  .rb-plan .stamp {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+.rb-pod__real {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #d7dde3;
+}
+/* the one framed thing in the section: the control of the animation */
+.rb-pod__control {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem 1.05rem;
+}
+/* the Pod's own outline, from its CAD model */
+.rb-pod__mark {
+  font-size: 2.75rem;
+  color: #e8654f;
+}
+@media (max-width: 479px) {
+  .rb-pod__mark {
+    display: none;
+  }
+}
+/* Read mode: the still picture of the Pod's CAD model */
+.rb-pod-still {
+  margin-top: 1.5rem;
+}
+.rb-pod-still img {
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.5));
+}
+.rb-pod-still figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+@media (min-width: 1024px) {
+  /* beside the words, where the live Pod would turn */
+  .rb-pod-still {
+    position: absolute;
+    left: calc(100% + 5rem);
+    top: 50%;
+    width: min(560px, calc(100vw - 100% - 15rem));
+    margin: 0;
+    transform: translateY(-50%);
+    text-align: center;
+  }
+  .rb-pod-still img {
+    max-width: none;
+  }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* The Field Test                                                       */
+/* ------------------------------------------------------------------ */
+/* the SIMULATION label, large, before anything else in the section */
+.sim-tag.rb-sim-big {
+  padding: 0.2rem 0.75rem;
+  border-color: rgba(255, 138, 115, 0.65);
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffb4a6;
+  background: rgba(232, 101, 79, 0.14);
+}
+/*
+  Phones and tablets: a clear patch of the scene between the controls and the readout,
+  with its label and no frame. It is a button, so a tap anywhere in it (or Enter from the
+  keyboard) sends a ping; a faint outline shows only on keyboard focus. On a laptop the
+  open water is the middle column, and clicks there go straight to the scene.
+*/
+.rb-window {
+  display: block;
+  width: 100%;
+  height: 13.75rem;
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  text-align: left;
+  pointer-events: auto;
+}
+.rb-window:focus-visible {
+  outline: 1px solid rgba(238, 243, 246, 0.45);
+  outline-offset: -1px;
+}
+.rb-window .label {
+  display: block;
+  height: 100%;
+  color: #eef3f6;
+  /* readable over the moving water */
+  text-shadow:
+    0 0 6px #0a0f13,
+    0 0 2px #0a0f13;
+}
+.rb-window--open {
+  height: auto;
+  padding: 0;
+  pointer-events: none;
+}
+.rb-madeup {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #eef3f6;
+}
+.rb-madeup .sim-tag {
+  margin-right: 0.35rem;
+}
+/* the shared sonar trace and heat grid, inside the readout panel: not a panel of their own */
+#sandbox .rb-monitor {
+  padding: 0 0 1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#sandbox .rb-monitor .sim-tag {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* The proof board: a band from edge to edge, the data as its picture   */
+/* ------------------------------------------------------------------ */
+/* a small row number in a list (the parts list) */
+.rb-num {
+  display: inline-block;
+  width: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+/*
+  The band is the section itself: one solid ground across the whole window, a hairline
+  above and below, no card. `--lead` is clear space above the ground: on a phone the
+  Field Test's last card ends there, so the ground starts just under it.
+*/
+.rb-band {
+  --lead: 0rem;
+  padding-top: var(--lead);
+}
+.rb-band__ground {
+  /* the fixed header is 97 px tall: the headline lands just under it when the section is jumped to */
+  padding: calc(7.5rem - var(--lead)) 1rem 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  /* solid: nothing of the scene shows through the board */
+  background: #0b1014;
+  pointer-events: auto;
+}
+.rb-band__in {
+  max-width: 80rem;
+}
+@media (max-width: 767px) {
+  .rb-band {
+    --lead: 5.25rem;
+  }
+}
+@media (min-width: 640px) {
+  .rb-band__ground {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .rb-band__ground {
+    padding-left: 5rem;
+    padding-right: 5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* the head: the headline, and the date said once for the whole board */
+.rb-band__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+}
+.rb-band__asof {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.rb-band__asof time {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: #eef3f6;
+}
+
+/* the picture: the sentence, then one cell per row of the board */
+.rb-bar {
+  margin-top: 2.5rem;
+}
+.rb-bar__none {
+  max-width: 44ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: #f3ede1;
+  text-wrap: balance;
+}
+.rb-bar__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 2rem;
+  margin: 1.75rem 0 0.7rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.rb-bar__caption h3 {
+  font-weight: 600;
+  color: #d7dde3;
+}
+/* the bar is this screen's focal point: taller cells than the shared default */
+.rb-bar .segbar__cells {
+  height: 44px;
+}
+.rb-bar .segbar__key em {
+  font-size: 1rem;
+}
+/* a phone: the key is one entry per line, so the six meanings read as a list */
+@media (max-width: 639px) {
+  .rb-bar .segbar__cells {
+    height: 34px;
+  }
+  .rb-bar .segbar__key {
+    display: grid;
+    gap: 0;
+  }
+  .rb-bar .segbar__entry {
+    display: grid;
+    grid-template-columns: 10px 1.4rem minmax(0, 1fr);
+    column-gap: 0.55rem;
+    min-height: 0;
+    padding: 0.4rem 0;
+  }
+  .rb-bar .segbar__entry em {
+    grid-column: 3;
+  }
+}
+
+/* the rows, grouped by stamp: two columns of groups on a laptop, one on a phone */
+.rb-groups {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.75rem;
+}
+@media (min-width: 1024px) {
+  .rb-groups {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 3rem 4.5rem;
+    margin-top: 3.25rem;
+  }
+}
+/* a group's stamp, count and date, said once for every row under it */
+.rb-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #3a4852;
+}
+.rb-group__head h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.rb-group__head h3 i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 0.6rem;
+  border-radius: 2px;
+  background: var(--tone);
+}
+.rb-group__head h3 b {
+  margin-left: 0.35rem;
+  font-weight: 700;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 479px) {
+  .rb-group__head h3 {
+    font-size: 1.25rem;
+  }
+}
+.rb-group__head time {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+/* a tight ruled list: the feature, then its evidence and what went wrong first */
+.rb-rows > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem 1.25rem;
+  padding: 0.75rem 0 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rb-rows > li:last-child {
+  border-bottom: 0;
+}
+@media (min-width: 640px) {
+  .rb-rows > li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+}
+.rb-rows h4 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.rb-rows > li > div > p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #d7dde3;
+}
+/* a date of its own, where a row's is not the group's */
+.rb-rows__own {
+  margin-bottom: 0.15rem;
+  line-height: 1.4;
+}
+.rb-rows__label {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.rb-rows .rb-fail {
+  margin-top: 0.15rem;
+}
+.rb-rows .rb-fix {
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cost: a clear view of the boat over one very large line              */
+/* ------------------------------------------------------------------ */
+/* the open water above the band: the boat floats there */
+.rb-cost {
+  padding-top: max(11rem, 30vh);
+}
+html[data-mode='read'] .rb-cost {
+  padding-top: 7.5rem;
+}
+.rb-cost__band {
+  padding: 2.25rem 1rem 2.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(11, 16, 20, 0.96);
+  pointer-events: auto;
+}
+.rb-cost__in {
+  max-width: 80rem;
+}
+.rb-cost h2 {
+  font-family: var(--font-display);
+  color: #f3ede1;
+}
+/* the one large line: the total, with its mark right after it */
+.rb-cost__total {
+  display: block;
+  font-size: clamp(2.5rem, 6.1vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.rb-cost__total .price-mark {
+  position: relative;
+  top: -0.35em;
+  letter-spacing: 0.1em;
+}
+.rb-cost__rest {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #d7dde3;
+}
+.rb-cost__foot {
+  display: grid;
+  gap: 0.75rem 4rem;
+  margin-top: 1.5rem;
+}
+.rb-cost__foot p {
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #d7dde3;
+}
+.rb-cost__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 1.0625rem;
+}
+.rb-cost__foot li:first-child a {
+  font-weight: 600;
+}
+@media (min-width: 640px) {
+  .rb-cost__band {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .rb-cost {
+    /* the open water between the proof band and this one: the boat floats in it, whole */
+    padding-top: max(17rem, 44.5vh);
+  }
+  .rb-cost__band {
+    padding: 2.75rem 5rem 3.25rem;
+  }
+  .rb-cost__foot {
+    grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: states change at once, nothing fades                 */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .rb-part,
+  .rb-part-chevron,
+  .rb-plan > li {
+    transition: none;
+  }
+}

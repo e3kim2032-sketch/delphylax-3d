@@ -1,0 +1,414 @@
+Skip to content
+1
+9
+2
+3
+7
+6
+5
+4
+8
+11
+11
+11
+13
+DELPHYLAX
+Robot
+Journey
+Materials
+Team
+Facts as of
+Nov 30, 2026
+Read mode
+off
+The robot
+The problem
+How it works
+The Pod
+Simulated field test
+Proof board
+Cost
+Conrad Challenge
+KSEF 2027
+Flood-rescue scout boat
+Built by Eddie, Minnie, Luna
+Delphylax
+
+Delphylax is a 94 cm robot boat we are building to search flooded streets, and almost every part of it failed once before it worked.
+
+See everything that broke
+Take it apart
+3D model, not a photo
+
+19
+THINGS BROKE
+14
+FIXED
+3
+DROPPED
+2
+STILL OPEN
+
+Both thrusters spin, run from a phone page over WiFi.
+
+WORKS ON THE BENCH
+Nov 30, 2026
+
+The heat camera shows a live picture on the phone.
+
+WORKS ON THE BENCH
+Nov 30, 2026
+
+It has not been in the water yet. Nothing is measured.
+
+PLANNED
+Nov 30, 2026
+Flood water hides what is in it.
+115
+
+115
+years: the heaviest daily rain since Seoul began keeping weather records (August 2022)
+
+Source: The Watchers (9 Aug 2022)
+
+3
+
+3
+lives lost when water trapped a family inside their semi-basement home
+
+Sources: NPR (9 Aug 2022), The Kyunghyang Shinmun (10 Aug 2022)
+
+The water rose faster than the family could escape, and no one outside could see what was happening inside.
+
+Paraphrased from news reports.
+
+Muddy water hides debris, open manholes and live electricity, and no one can tell what, or who, is under it.
+
+Three floods where rescuers could not see or reach people
+8 August 2022
+Seoul, semi-basement home
+
+Record rain flooded a semi-basement home. A family of three could not get out, and died.
+
+Sources: NPR, Kyunghyang Shinmun
+
+6 September 2022
+Pohang, apartment underground car park
+
+Residents went down to move their cars as a typhoon flooded the city, and were trapped. Seven people died; two were rescued alive.
+
+Source: Al Jazeera
+
+15 July 2023
+Cheongju, Osong road underpass
+
+A river bank gave way and the underpass filled in as little as two or three minutes, trapping vehicles including a bus. Fourteen people died.
+
+Sources: Al Jazeera, The Korea Times, Asia Economy
+
+Delphylax is built for flooded streets. It would not have fitted every one of these spaces, but the problem it works on is the same one.
+
+13 parts. What each one does, and where it stands today.
+
+Each part is followed by what we can prove about it today, with a stamp and a date.
+
+Take it apart
+Searchlights on
+
+The 3D model is a drawing of the plan. Where it and this list disagree, the list is right.
+
+Facts as of Nov 30, 2026
+
+Part · What it does
+Claim
+01
+Hulls
+PLANNED
+Claim: Floats
+Pin 1 on the model
+
+Two PVC pipes, 76 cm long, with 3D-printed nose and tail cones: about 94 cm from nose to tail. They are the floats.
+
+02
+Deck and electronics box
+PLANNED
+Claim: Electronics in the box
+Pin 3 on the model
+
+A flat deck joins the hulls. A box with cable glands sits on it for the electronics.
+
+The box and its cable glands are done. The electronics are not inside it yet.
+
+Cable gland holes too tight
+Cable glands hit the cabin shell
+03
+Thrusters
+WORKS ON THE BENCH
+Pin 9 on the model
+
+Two brushless underwater thrusters, meant to push the boat. Running one faster than the other is meant to steer it. Metal brackets hold each one by its base.
+
+04
+Controller and phone control
+WORKS ON THE BENCH
+Claim: Phone control
+Pin 4 on the model
+
+A small controller board runs the robot. Today it is controlled from a phone web page over WiFi.
+
+05
+Battery
+PLANNED
+Claim: Battery run time
+Pin 5 on the model
+
+A 3-cell lithium battery, 11.1 V.
+
+Run time has not been measured.
+
+06
+Heat camera
+WORKS ON THE BENCH
+Pin 11 on the model
+
+Shows warm things as a live picture on the phone. A heat camera cannot see under water.
+
+07
+Lights
+WORKS ON THE BENCH
+
+Two searchlights, and red and green light strips.
+
+08
+LiDAR
+WAITING
+
+A laser scanner, to map what is above the water.
+
+09
+Sonar
+WAITING
+
+Meant to find things under muddy water.
+
+10
+Leak sensor
+PLANNED
+
+Meant to stop the motors if water gets into the box.
+
+11
+GPS
+PLANNED
+
+Meant to tell where the boat is.
+
+12
+Normal camera
+PLANNED
+
+Meant to show the rescuer what the boat sees.
+
+13
+The Pod
+PLANNED
+Claim: Pod drop
+Pin 13 on the model
+
+A float the robot is meant to leave beside a person. See the next section.
+
+A float the robot can leave behind.
+What firefighters told us
+
+A person who is drowning panics and pushes down with far more strength than normal. Your robot needs a float.
+
+So we designed the Delphylax Pod
+Facts as of Nov 30, 2026
+1
+A dolphin-shaped float the robot drops next to a person.
+PLANNED
+2
+It glows when it touches water so rescuers can see it from far away.
+PLANNED
+3
+The robot then backs away, so a panicking person grabs the Pod and not the boat.
+PLANNED
+
+The Pod is real: about 372 mm long, 169 mm wide and 217 mm tall, with a dorsal fin, a tail and raised DELPHYLAX lettering. It is glued and sealed. Its release servo is not built.
+
+Drop the Pod
+Simulation
+SIMULATED
+Nov 30, 2026
+
+An animation of the real Pod model. Not a real drop.
+
+Try the search yourself.
+SIMULATION
+
+This is a simulation of how a sonar search could work. The real robot has no working sonar yet.
+
+WAITING
+Nov 30, 2026
+
+Click anywhere in the water to send a ping. Switch the debris and the filter to see how clutter would hide a target.
+
+Debris
+Light
+Heavy
+Filter
+On
+Off
+Send a ping
+Hide the target somewhere new
+
+Simulation Every reading in this panel is made up by the simulation. None is a measurement.
+
+Simulated readout
+Scanning
+Sonar
+Heat
+Heading
+178°
+Scanned
+0%
+Pings
+0002
+Target
+○ Searching
+Echo return
+0%
+Range
+--.- m
+Confidence
+0 %
+Lights on · Debris light · Filter on
+What is proven. What is not.
+
+One row per feature.
+
+Facts as of Nov 30, 2026
+
+No row is “Measured” yet: nothing has been tested in water.
+
+What each stamp means
+The 14 rows, by stamp
+0
+Measured
+We have a number from a test.
+4
+Works on the bench
+Seen working, not in water.
+7
+Planned
+Not built, not tested, or not in use right now.
+2
+Waiting
+The part is not here, or it is here and not working or not tested yet.
+1
+Removed
+Was on the robot, taken off.
+Works on the bench 4
+Nov 30, 2026
+Thrusters
+
+Both spin, run from a phone page over WiFi.
+
+What went wrong first
+The first thruster test stopped instantly
+
+Fixed in the settings and the code.
+
+Motors spun, propellers did not
+
+Fixed with the lock nuts.
+
+The thruster cannot be clamped
+
+Held it by its base with metal brackets instead.
+
+Heat camera
+
+It shows a live picture on the phone.
+
+What went wrong first
+ESP32 number 1 overheated
+
+Replaced by ESP32 number 2.
+
+The heat camera kept “disappearing”
+
+Direct wiring, code that retries, and the wires moved to screw terminals.
+
+Lights
+
+Both kinds light up on the bench.
+
+Phone control
+
+A phone web page over WiFi runs the thrusters, and code updates go over WiFi too. It does not drive itself. That is planned.
+
+Planned 7
+Nov 30, 2026
+Floats
+
+The hulls and deck are built. It has not been in water.
+
+Drives
+
+No water test yet. About 1.2 m/s at most is an estimate from the hull length, not a measurement. It is built for slow street floods and cannot work against a fast river current. The current it can hold against is untested.
+
+Normal camera
+
+Not started.
+
+GPS
+
+It worked on the bench on Nov 21–22. It is disconnected now.
+
+Leak sensor
+
+It is wired. Its motor cut-off worked on an earlier program on Nov 21 and is not in the current program.
+
+Pod drop
+
+The Pod is glued and sealed. Its release servo is not built.
+
+Water test
+
+None yet. Nothing is measured in water.
+
+Waiting 2
+Nov 30, 2026
+LiDAR
+
+It has arrived. It has not been tested.
+
+Sonar
+
+No working unit. Three tries so far.
+
+What went wrong first
+Sonar, first try: the fish finder
+Sonar, second try: the order that never came
+Sonar, third try: it would not charge
+Removed 1
+Nov 28, 2026
+Tilt cut-off
+
+The wiring mistake that damaged ESP32 number 2 killed the tilt sensor. It was removed for good on Nov 28. There is no tip-over safety stop.
+
+What went wrong first
+One wire in the wrong place
+The tip-over stop is gone
+One robot: 535,510 won. ESTIMATE
+Every part is on the receipt.
+
+That is our planning estimate of Nov 13, 2026, and it is being recounted: it counts some parts that are not on the robot and misses some that are.
+
+Read the receipt
+What it costs, what it replaces, what a station would pay
+
+Built by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.
+
+Facts as of Nov 30, 2026. Every proof stamp is dated: on the stamp, or once for its group.

@@ -78,9 +78,22 @@ export function Part({ base = [0, 0, 0], explode, children }: PartProps) {
 /* ------------------------------------------------------------------ */
 /** The numbered pins belong to the main site's exploded view; other scenes can turn them off. */
 export const PinsContext = createContext(true)
+/**
+ * Pins a scene chooses to leave off, by part id. Empty by default: every pin shows.
+ * The site hides the pins of parts it makes no claim about (docs/site-v2/facts-conflicts.md).
+ */
+export const HiddenPinsContext = createContext<ReadonlySet<PartId>>(new Set())
+/**
+ * Whether the two hose clamps around each thruster body are drawn. True by default. The
+ * site turns them off: the thruster body spins, so it cannot be clamped, and it is held by
+ * its base with brackets instead (BRIEF.md section 8).
+ */
+export const ThrusterClampsContext = createContext(true)
 
 function Pin(props: { id: PartId; at: [number, number, number] }) {
-  return useContext(PinsContext) ? <PinInner {...props} /> : null
+  const on = useContext(PinsContext)
+  const hidden = useContext(HiddenPinsContext)
+  return on && !hidden.has(props.id) ? <PinInner {...props} /> : null
 }
 
 function PinInner({ id, at }: { id: PartId; at: [number, number, number] }) {
@@ -300,6 +313,7 @@ function Hull({ side, m }: { side: 1 | -1; m: Mats }) {
 }
 
 function Thruster({ side, m }: { side: 1 | -1; m: Mats }) {
+  const clamps = useContext(ThrusterClampsContext)
   const prop = useRef<THREE.Group>(null)
   const ring = useRef<THREE.MeshBasicMaterial>(null)
   const x = side * HX
@@ -321,12 +335,13 @@ function Thruster({ side, m }: { side: 1 | -1; m: Mats }) {
         <boxGeometry args={[72 * S, 60 * S, 62 * S]} />
       </mesh>
       {/* hose clamps around the can */}
-      {[-30, 30].map((dy) => (
+      {clamps &&
+        [-30, 30].map((dy) => (
         <mesh key={dy} position={mm(x, ty + dy, tz)} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[27 * S, 27 * S, 8 * S, 24, 1, true]} />
           <meshStandardMaterial color="#c7ced6" metalness={0.9} roughness={0.3} side={THREE.DoubleSide} />
         </mesh>
-      ))}
+        ))}
       <mesh geometry={can} material={m.black} position={mm(x, ty, tz)} />
       <mesh geometry={shaft} material={m.steel} position={mm(x, ty + 66, tz)} />
       {/* status ring */}

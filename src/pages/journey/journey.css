@@ -1,0 +1,1005 @@
+/*
+  The Journey page, in the site's navy and coral design (src/index.css, src/ui/navy.css).
+  This file only holds what the shared design system does not: the two-column page with
+  the sticky 3D stage, the build dial, the rail of versions and the dated ledger of
+  failures. The 3D stage is the page's one framed element: the dial, the ledger and the
+  legend sit on the page's own ground, ruled with hairlines. Every class starts with jr-.
+*/
+
+/* ---- the page grid: one column on a phone, list left and boat right on a laptop ---- */
+.jr-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* the same edge as the header and the other pages: 80 to 1360 on a 1440 screen */
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6.25rem 1rem 3rem;
+}
+.jr-dial,
+.jr-stage {
+  margin-top: 1.5rem;
+}
+.jr-timeline,
+.jr-legend {
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .jr-page {
+    padding: 6.5rem 2rem 4rem;
+  }
+}
+@media (min-width: 1024px) {
+  .jr-page {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    column-gap: 2rem;
+    padding: 6.25rem 5rem 4rem;
+  }
+  .jr-head {
+    grid-area: 1 / 1;
+  }
+  .jr-dial {
+    grid-area: 2 / 1;
+  }
+  .jr-timeline {
+    grid-area: 3 / 1;
+  }
+  .jr-legend {
+    grid-area: 4 / 1;
+  }
+  .jr-stage {
+    grid-area: 1 / 2 / span 4;
+    margin-top: 0;
+  }
+  /* Read mode: no boat, so the list gets the width and the part is named in a narrow card */
+  .jr-page[data-live='false'] {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
+  }
+}
+
+/* ---- head: the counter sentence ---- */
+.jr-counter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f3ede1;
+}
+/* a line breaks between two sentences, never inside one */
+.jr-counter > span {
+  white-space: nowrap;
+}
+.jr-counter b {
+  font-weight: 700;
+}
+.jr-counter__first {
+  color: var(--coral-2);
+}
+.jr-head .segbar {
+  max-width: 40rem;
+  margin-top: 1.6rem;
+}
+/*
+  The headline counts three things (fixed, dropped, still open), so the bar reads as three
+  runs: Fixed and Replaced sit 2 px apart, and 8 px stand before Dropped and before Open.
+*/
+.jr-head .segbar__cells {
+  gap: 0;
+}
+.jr-head .segbar__run + .segbar__run {
+  margin-left: 8px;
+}
+.jr-head .segbar__run:nth-child(2) {
+  margin-left: 2px;
+}
+/* a phone: the four entries of the key as two rows of two, so none wraps alone */
+@media (max-width: 639px) {
+  .jr-head .segbar__key {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    column-gap: 2.5rem;
+  }
+}
+.jr-head .segbar + .page-lead {
+  margin-top: 1rem;
+}
+/* a small plain line of words: a caption, a group heading, a line's label */
+.jr-small {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #c3ced6;
+}
+.jr-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+
+/* ---- the build dial: a ruled band on the page's own ground ---- */
+.jr-dial {
+  padding: 1.1rem 0 1.2rem;
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+}
+.jr-dial__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.jr-today {
+  min-height: 44px;
+}
+.jr-readout {
+  margin-top: 0.25rem;
+}
+.jr-readout__day {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+  font-variant-numeric: tabular-nums;
+}
+.jr-readout__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #d7dde3;
+  font-variant-numeric: tabular-nums;
+}
+.jr-readout__line b {
+  font-weight: 600;
+  color: var(--coral-2);
+}
+.jr-readout__alive {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #d7dde3;
+}
+
+/* the marks stand above the line; the slider itself is the 44 px band at the bottom */
+.jr-track {
+  --thumb: 24px;
+  --mark-w: 6px;
+  --mark-h: 14px;
+  position: relative;
+  height: 92px;
+  margin-top: 0.5rem;
+}
+.jr-track__marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.jr-mark {
+  position: absolute;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--x));
+  bottom: calc(38px + var(--level) * 17px);
+  width: var(--mark-w);
+  height: var(--mark-h);
+  margin-left: calc(var(--mark-w) / -2);
+  border: 1.5px solid #6f808c;
+  border-radius: 1.5px;
+  background: #6f808c;
+}
+.jr-mark[data-by='true'] {
+  background: transparent;
+}
+.jr-mark[data-on='true'] {
+  border-color: var(--coral-2);
+  background: var(--coral-2);
+}
+.jr-mark[data-by='true'][data-on='true'] {
+  background: transparent;
+}
+.jr-track__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  height: 4px;
+  border-radius: 999px;
+  background: #2f3d47;
+  overflow: hidden;
+}
+.jr-track__line i {
+  display: block;
+  width: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
+  height: 100%;
+  background: var(--coral);
+}
+input[type='range'].jr-range {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.jr-range:active {
+  cursor: grabbing;
+}
+.jr-range::-webkit-slider-runnable-track {
+  height: 44px;
+  background: transparent;
+}
+input[type='range'].jr-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: 10px;
+  border-radius: 999px;
+  border: 2px solid #f3ede1;
+  background: var(--coral-2);
+  box-shadow: 0 0 0 5px rgba(232, 101, 79, 0.2);
+  transform: none;
+  transition: box-shadow 0.15s;
+}
+.jr-range::-moz-range-track {
+  height: 44px;
+  background: transparent;
+}
+.jr-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 999px;
+  border: 2px solid #f3ede1;
+  background: var(--coral-2);
+  box-shadow: 0 0 0 5px rgba(232, 101, 79, 0.2);
+}
+input[type='range'].jr-range:hover::-webkit-slider-thumb {
+  transform: none;
+  box-shadow: 0 0 0 7px rgba(232, 101, 79, 0.28);
+}
+/* keyboard focus is shown on the knob, not as a box around the whole band */
+input[type='range'].jr-range:focus-visible {
+  outline: none;
+}
+input[type='range'].jr-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px #0f1519,
+    0 0 0 5px #ff8a73;
+}
+.jr-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px #0f1519,
+    0 0 0 5px #ff8a73;
+}
+.jr-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: -0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+.jr-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.jr-key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.jr-mark--key {
+  position: static;
+  flex: none;
+  width: 6px;
+  height: 14px;
+  margin: 0;
+}
+.jr-leftout {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ---- the 3D stage ---- */
+.jr-stage {
+  min-width: 0;
+}
+.jr-stage__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: #0d1318;
+}
+/* on a phone the words come first and the boat has a 300 px window of its own under them: they never overlap */
+.jr-stage__canvas {
+  position: relative;
+  order: 1;
+  flex: none;
+  height: 300px;
+  overflow: hidden;
+  cursor: grab;
+}
+/* the lens is taller than the window it shows through, so the boat is not tiny in a short window */
+.jr-stage__lens {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -70px;
+  height: 440px;
+}
+.jr-stage__canvas:active {
+  cursor: grabbing;
+}
+/* a finger moving up or down scrolls the page; moving sideways turns the boat */
+.jr-stage__canvas :is(div, canvas) {
+  touch-action: pan-y !important;
+}
+.jr-stage__text {
+  position: relative;
+  z-index: 1;
+  order: 0;
+  min-height: 7.75rem;
+  padding: 0.85rem 1rem 1rem;
+  pointer-events: none;
+}
+/* on a phone, back to the row that was chosen: under the words */
+.jr-back {
+  min-height: 44px;
+  margin-top: 0.7rem;
+  pointer-events: auto;
+}
+.jr-stage__hint {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.jr-stage__part {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+.jr-stage__part--none {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.jr-stage__title {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #eef3f6;
+}
+/* "Where it happened:" before the failure's title */
+.jr-stage__where {
+  color: var(--text-3);
+}
+.jr-stage__why {
+  margin-top: 0.5rem;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+/* one plain caption: what the picture is, then how to turn it. On a phone it has a row of its own under the boat's window. */
+.jr-stage__foot {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0.6rem 1rem 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-3);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .jr-stage__panel {
+    position: sticky;
+    top: 5.75rem;
+    display: block;
+  }
+  /* on a laptop the words lie over the top of the tall stage, as on the approved still */
+  .jr-stage[data-live='true'] .jr-stage__panel {
+    height: calc(100vh - 8rem);
+    min-height: 26rem;
+  }
+  .jr-stage__canvas {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .jr-stage__lens {
+    inset: 0;
+    height: auto;
+  }
+  .jr-stage__canvas :is(div, canvas) {
+    touch-action: none !important;
+  }
+  .jr-stage__text {
+    min-height: 0;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .jr-stage[data-live='true'] .jr-stage__text {
+    position: absolute;
+    inset: 0 0 auto 0;
+    padding-bottom: 3rem;
+    background: linear-gradient(180deg, rgba(13, 19, 24, 0.86) 0%, rgba(13, 19, 24, 0.6) 55%, rgba(13, 19, 24, 0) 100%);
+  }
+  .jr-back {
+    display: none;
+  }
+  .jr-stage__part {
+    font-size: 2rem;
+  }
+  .jr-stage__hint,
+  .jr-stage__part--none {
+    font-size: 1.5rem;
+  }
+  /* on a laptop the caption lies over the foot of the stage, on a scrim of its own */
+  .jr-stage__foot {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1.25rem 1.1rem;
+    border-top: 0;
+    background: linear-gradient(0deg, rgba(13, 19, 24, 0.86) 0%, rgba(13, 19, 24, 0.6) 55%, rgba(13, 19, 24, 0) 100%);
+  }
+}
+
+/* ---- the timeline: one rail, a node per version and a tick per failure ---- */
+/*
+  --gutter is the date column at the left of the rail. It is 0 in a narrow column (a phone,
+  a small laptop): the rail then runs down the left edge and a row's date is its first
+  line. In a wide column it is 7.5rem and the dates stand in it, left of the rail.
+*/
+.jr-rail {
+  margin-top: 1.75rem;
+  container-type: inline-size;
+}
+.jr-version {
+  --gutter: 0rem;
+  --pad: 1.5rem;
+  /* how far a row's tint and hairline run past the column on each side */
+  --bleed: 0.75rem;
+  position: relative;
+  padding: 0 0 2.75rem calc(var(--gutter) + var(--pad));
+}
+.jr-version:last-child {
+  padding-bottom: 0;
+}
+@container (min-width: 560px) {
+  .jr-version {
+    --gutter: 8rem;
+    --pad: 2rem;
+  }
+}
+/* the rail */
+.jr-version::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--gutter) + 5px);
+  top: 6px;
+  bottom: -6px;
+  width: 2px;
+  background: #2a3740;
+}
+.jr-version:last-child::before {
+  bottom: 0;
+}
+/* the node */
+.jr-version::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #6f808c;
+  background: #0f1519;
+}
+.jr-version[data-kind='idea']::after {
+  border-style: dashed;
+}
+.jr-version[data-later='true']::after {
+  border-color: #3a4852;
+}
+/* the newest version started by the day on the dial */
+.jr-version[data-latest='true']::after {
+  border-color: var(--coral-2);
+  background: var(--coral-2);
+  box-shadow: 0 0 0 4px rgba(232, 101, 79, 0.22);
+}
+.jr-version__head {
+  transition: opacity 0.18s;
+}
+.jr-version__name {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+}
+/* the version's dates: a date is set in the measuring face, a sentence in the text face */
+.jr-version__when {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+.jr-version__when[data-kind='date'] {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #c3ced6;
+}
+/* a wide ledger: the version's dates stand in the date gutter, on the line of its name, where the failure dates stand */
+@container (min-width: 560px) {
+  .jr-version__when {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: calc(var(--gutter) - 0.75rem);
+    margin-top: 0;
+    line-height: 18px;
+  }
+}
+/* a real picture, when a version has one */
+.jr-photo {
+  margin-top: 0.75rem;
+}
+.jr-photo .photo {
+  width: 100%;
+  max-width: 20rem;
+}
+/* no picture yet: one quiet line at the end of the version's text, never a box */
+.jr-nophoto {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.jr-version__body {
+  margin-top: 0.6rem;
+}
+.jr-version__was {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #d7dde3;
+}
+.jr-ended {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  margin-top: 0.5rem;
+}
+.jr-ended dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #c3ced6;
+}
+.jr-ended dd {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #eef3f6;
+}
+/* not started yet on the day the dial stands on: dimmed, never removed */
+.jr-version[data-later='true'] > .jr-version__head {
+  opacity: 0.6;
+}
+/* why the Floodscout line ended: a stop on the rail */
+.jr-end::after {
+  border-radius: 2px;
+  border-color: var(--coral);
+  background: var(--coral);
+}
+.jr-end__title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #ffb4a6;
+}
+.jr-end .jr-version__was {
+  margin-top: 0.4rem;
+}
+@media (min-width: 640px) {
+  .jr-version__name {
+    font-size: 1.875rem;
+  }
+}
+
+/* ---- the ledger: a version's failures as ruled rows on the page's ground ---- */
+.jr-ledger {
+  margin-top: 1.4rem;
+}
+.jr-ledger__cap {
+  margin-bottom: 0.55rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #d7dde3;
+}
+/* the rows without a recorded day: the no-date text once, as the group's heading */
+.jr-undated__head {
+  margin-bottom: 0.45rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.jr-rows + .jr-undated {
+  margin-top: 1.5rem;
+}
+.jr-undated__note {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+/* the last hairline, under the last row */
+.jr-rows {
+  margin-inline: calc(-1 * (var(--gutter) + var(--pad) + var(--bleed))) calc(-1 * var(--bleed));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+/*
+  One row. It runs the full width of the ledger, through the date gutter, so its hairline
+  and (when chosen) its tint do too. No frame, no corner, no bar down a side.
+*/
+.jr-row {
+  position: relative;
+  padding: 0.55rem var(--bleed) 0.85rem calc(var(--gutter) + var(--pad) + var(--bleed));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.18s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jr-row:hover {
+    background: rgba(255, 255, 255, 0.035);
+  }
+}
+/* the chosen row: a tint behind the whole row, the title in coral; its part is ringed on the boat */
+.jr-row[data-on='true'],
+.jr-row[data-on='true']:hover {
+  background: rgba(232, 101, 79, 0.12);
+}
+/*
+  After the day on the dial: dimmed, never removed. Only the chosen row, or one under a
+  real mouse pointer, is at full strength (keyboard focus on a title chooses the row; a
+  focus ring by itself changes nothing). The tick is not faded with the rest: it turns grey.
+*/
+.jr-row[data-later='true'] > .jr-row__body {
+  opacity: 0.6;
+  transition: opacity 0.18s;
+}
+.jr-row[data-later='true'][data-on='true'] > .jr-row__body {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jr-row[data-later='true']:hover > .jr-row__body {
+    opacity: 1;
+  }
+}
+/* the tick on the rail, in the dial's own marks: solid for the day itself, hollow for a "by" day */
+.jr-row__tick {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--bleed) + var(--gutter) - 1px);
+  top: calc(0.55rem + 7px);
+  width: 14px;
+  height: 6px;
+  border: 1.5px solid var(--coral-2);
+  border-radius: 1.5px;
+  background: var(--coral-2);
+}
+.jr-row__tick[data-by='true'] {
+  background: #10171c;
+}
+.jr-row__tick[data-reached='false'] {
+  border-color: #6f808c;
+  background: #6f808c;
+}
+.jr-row__tick[data-by='true'][data-reached='false'] {
+  background: #10171c;
+}
+/* a narrow ledger: the date is the row's first line, with the outcome at its right */
+.jr-row__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+.jr-row__date {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: #c3ced6;
+  white-space: nowrap;
+}
+/* "by" is a word, so the text face; the date after it keeps the measuring face */
+.jr-row__by {
+  font-family: var(--font-body);
+  color: var(--text-3);
+}
+.jr-row__outcome {
+  grid-area: 1 / 2;
+  justify-self: end;
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+}
+.jr-row__outcome .stamp {
+  white-space: nowrap;
+}
+.jr-row__head {
+  grid-area: 2 / 1 / auto / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 0.75rem;
+}
+.jr-row__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: #f3ede1;
+}
+.jr-row[data-on='true'] .jr-row__title {
+  color: var(--coral-2);
+}
+/* the first line of a title sits at the same height whether the title wraps or not */
+.jr-row__title button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+}
+/* down when the row is closed, up when it is open */
+.jr-row__chev {
+  margin-top: 14px;
+  color: var(--text-3);
+}
+.jr-row[data-on='true'] .jr-row__chev {
+  color: var(--coral-2);
+}
+/*
+  The cause line. In a narrow row it is 44 px tall (the part's name is a button there) with
+  its words in the middle, and it is pulled up over the title's own 9 px of padding, so
+  12 px stand above its words and 12 px below them, with or without a part.
+*/
+.jr-row__meta {
+  grid-area: 3 / 1 / auto / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  min-height: 44px;
+  margin-top: -9px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.jr-row__cause {
+  color: #c3ced6;
+}
+/* the part of the boat: plain coral words beside the ring that marks it on the boat */
+.jr-row__part,
+.jr-row__show {
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--coral-2);
+}
+.jr-row__part {
+  display: none;
+}
+.jr-row__show {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 115, 0.45);
+  text-underline-offset: 4px;
+}
+.jr-ring {
+  flex: none;
+}
+/* closed: the one line that says how it ended; open (the chosen row): every line */
+.jr-lines {
+  grid-area: 4 / 1 / auto / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.1rem;
+  margin-top: 3px;
+}
+.jr-row__meta + .jr-lines {
+  margin-top: 0;
+}
+.jr-lines dt {
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #c3ced6;
+}
+.jr-lines dt:first-child {
+  margin-top: 0;
+}
+.jr-lines dd {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #eef3f6;
+}
+/* the rule we follow now, set apart in coral */
+.jr-lines dt:has(+ .jr-rule) {
+  color: var(--coral-2);
+}
+.jr-lines .jr-rule {
+  font-weight: 600;
+  color: var(--coral-2);
+}
+/* on a laptop the part is plain words; on a phone it is a button that brings the boat into view */
+@media (min-width: 1024px) {
+  .jr-row__part {
+    display: inline-flex;
+  }
+  .jr-row__show {
+    display: none;
+  }
+}
+.jr-row[data-live='false'] .jr-row__part {
+  display: inline-flex;
+}
+/* a wide ledger: the date stands in the gutter, left of the rail; the outcome leads the line under the title */
+@container (min-width: 560px) {
+  .jr-row__tick {
+    top: calc(0.55rem + 19px);
+  }
+  .jr-row__body {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.1rem;
+  }
+  /* one line, level with the title's first line: "by" and the date side by side */
+  .jr-row__date {
+    position: absolute;
+    left: var(--bleed);
+    top: calc(0.55rem + 14px);
+    max-width: calc(var(--gutter) - 0.75rem);
+    gap: 0.3em;
+    line-height: 18px;
+  }
+  .jr-row__head {
+    grid-area: 1 / 1 / auto / -1;
+  }
+  .jr-row__outcome {
+    grid-area: 2 / 1;
+    justify-self: start;
+    min-height: 24px;
+  }
+  .jr-row__meta {
+    grid-area: 2 / 2;
+    min-height: 24px;
+    margin-top: 0;
+  }
+  .jr-lines {
+    grid-area: 3 / 1 / auto / -1;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    margin-top: 0.45rem;
+  }
+  .jr-row__meta + .jr-lines {
+    margin-top: 0.45rem;
+  }
+  .jr-lines dt,
+  .jr-lines dt:first-child {
+    margin-top: 0.14rem;
+  }
+}
+
+/* ---- legend: ruled rows on the page's ground, set as the ledger sets them ---- */
+.jr-legend__sub {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #d7dde3;
+}
+.jr-legend__stamps {
+  margin-top: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.jr-legend__stamps > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.jr-legend__stamps dd {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #eef3f6;
+}
+.jr-legend__causes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.jr-legend__causes li {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #eef3f6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-row,
+  .jr-row[data-later='true'] > .jr-row__body,
+  .jr-version__head,
+  input[type='range'].jr-range::-webkit-slider-thumb {
+    transition: none;
+  }
+}

@@ -1,0 +1,459 @@
+Skip to content
+DELPHYLAX
+Robot
+Journey
+Materials
+Team
+Facts as of
+Nov 30, 2026
+The receipt.
+
+The parts on our list, what each one does, and where it is now.
+
+What one robot costs.
+
+535,510 won
+ESTIMATE
+
+about $380
+Skip to the total
+
+Parts
+16
+On the robot
+Part of the current build. That does not mean it has been tested, and the electronics are not in the box yet.
+1
+Spare
+We have it. It is not on the robot.
+2
+Dead
+Broken.
+0
+Returned
+Sent back.
+1
+Cancelled
+The order was cancelled.
+3
+Waiting
+Not here yet, or here and not working yet.
+29
+Not confirmed yet
+The build records do not say where this part is now.
+
+Showing all 52 lines
+
+How our prices are marked
+est.
+Estimate Our own planning number, not a price we paid.
+rcpt.
+Receipt What we paid.
+
+Each price is for the whole line, not for one piece. A line with no price on file says “no price yet”. Prices are in Korean won.
+
+This page works like a receipt, but every one of our own prices on it is still an estimate. We have not filed a shop receipt yet.
+
+Body
+9 lines
+64,200 est.
+2 × PVC pipe
+16,000 est.
+The two hulls. Each is a pipe, 114 mm wide, cut to 76 cm.
+ON THE ROBOT
+1 × Deck sheet
+15,000 est.
+The flat deck that joins the two hulls. 8 mm black foam PVC.
+ON THE ROBOT
+1 × Electronics box
+5,000 est.
+A food box on the deck, for the electronics.
+ON THE ROBOT
+The box is done. The electronics are not inside it yet.
+6 × Cable glands
+4,200 est.
+Fittings that let cables into the box.
+ON THE ROBOT
+The 12 mm holes were too tight and were widened to 14 mm.
+Failure story: Cable gland holes too tight
+1 × Spray foam
+6,000 est.
+Urethane foam for inside the pipes.
+NOT CONFIRMED YET
+1 × Epoxy
+6,000 est.
+Two-part glue for the nose and tail cones.
+NOT CONFIRMED YET
+1 × Silicone sealant
+4,000 est.
+Seals holes and seams.
+NOT CONFIRMED YET
+1 × Velcro strips
+3,000 est.
+Hold the cabin shell on the box.
+NOT CONFIRMED YET
+1 × Reflective tape
+5,000 est.
+Waterproof tape for the pipe bottoms.
+NOT CONFIRMED YET
+Power
+6 lines
+171,000 est.
+1 with no price yet
+2 × Underwater thruster
+100,000 est.
+Meant to push the boat. Running one faster than the other is meant to steer it.
+ON THE ROBOT
+Failure story: Motors spun, propellers did not
+Metal thruster brackets
+no price yet
+Hold each thruster by its base.
+ON THE ROBOT
+They replaced clamping around the thruster body, which spins.
+Failure story: The thruster cannot be clamped
+2 × Speed controller (ESC)
+30,000 est.
+One per thruster. Sets how fast it spins, forward or reverse.
+ON THE ROBOT
+1 × Battery
+30,000 est.
+A 3-cell lithium pack, 11.1 V. Powers the thrusters and the electronics.
+ON THE ROBOT
+Run time has not been measured.
+1 × Wires and fuse
+8,000 est.
+Carry power from the battery. The fuse cuts it if a wire shorts.
+NOT CONFIRMED YET
+1 × 5 V converter
+3,000 est.
+Steps the 12 V battery power down to 5 V.
+NOT CONFIRMED YET
+Control
+5 lines
+11,000 est.
+3 with no price yet
+1 × Controller, in use now
+no price yet
+The robot’s computer. Today it is controlled from a phone web page over WiFi.
+ON THE ROBOT
+1 × ESP32 number 1
+no price yet
+Was the robot’s computer.
+DEAD
+Overheated and died on Nov 22.
+Failure story: ESP32 number 1 overheated
+1 × ESP32 number 2
+no price yet
+Was the robot’s computer.
+NOT CONFIRMED YET
+Damaged on Nov 27 by a wire in the wrong place, and replaced.
+Failure story: One wire in the wrong place
+1 × ESP32 terminal board
+5,000 est.
+Screw terminals, so wires are held tight.
+ON THE ROBOT
+Failure story: The heat camera kept “disappearing”
+1 × Lever connectors
+6,000 est.
+Join wires without soldering.
+NOT CONFIRMED YET
+Lights and sound
+4 lines
+10,000 est.
+2 with no price yet
+2 × Searchlight
+5,000 est.
+Two LED searchlights.
+ON THE ROBOT
+Red and green light strips
+no price yet
+Coloured lights on the boat.
+ON THE ROBOT
+1 × Amplifier
+5,000 est.
+Drives the speaker.
+NOT CONFIRMED YET
+1 × Speaker
+no price yet
+Makes sound.
+WAITING
+It still whines with the battery connected.
+Failure story: The speaker whines
+Hardware
+3 lines
+18,200 est.
+1 × M4 bolt kit
+9,000 est.
+Stainless bolts, nuts and washers.
+NOT CONFIRMED YET
+6 × Hose clamp (pipe)
+6,000 est.
+Stainless clamps around the pipes.
+NOT CONFIRMED YET
+4 × Hose clamp (thruster)
+3,200 est.
+Bought to clamp around each thruster body.
+NOT CONFIRMED YET
+Not used: the thruster body spins. Brackets hold it instead.
+Failure story: The thruster cannot be clamped
+Sensors
+10 lines
+157,000 est.
+4 with no price yet
+1 × Heat camera
+35,000 est.
+Shows warm things as a live picture on the phone. It cannot see under water.
+ON THE ROBOT
+Failure story: The heat camera kept “disappearing”
+1 × Leak sensor
+1,000 est.
+Senses water inside the box.
+ON THE ROBOT
+Wired. Its motor cut-off is not in the current program.
+1 × LiDAR
+no price yet
+A laser scanner, to map what is above the water.
+WAITING
+Arrived. Not tested.
+1 × Fish finder (Lucky)
+100,000 est.
+Sonar, first try. It only shows depth on its own screen.
+NOT CONFIRMED YET
+Kept as a backup.
+Failure story: Sonar, first try: the fish finder
+1 × Sonar sensor (DFRobot SEN0599)
+no price yet
+Sonar, second try. Ordered to measure distance under water.
+CANCELLED
+Shipping was too slow.
+Failure story: Sonar, second try: the order that never came
+1 × Sonar (Deeper CHIRP+ 3)
+no price yet
+Sonar, third try.
+WAITING
+Arrived Nov 29. It would not charge.
+Failure story: Sonar, third try: it would not charge
+1 × Tilt sensor
+3,000 est.
+Was the tip-over stop.
+DEAD
+Killed by the wiring mistake that damaged ESP32 number 2. Removed for good on Nov 28.
+Failure story: The tip-over stop is gone
+1 × GPS
+15,000 est.
+Meant to tell where the boat is.
+NOT CONFIRMED YET
+Worked on the bench on Nov 21–22. Disconnected now.
+1 × Compass
+3,000 est.
+Would tell which way the boat points.
+SPARE
+Arrived without its pins. Not on the robot.
+Failure story: The compass came without pins
+1 × Microphone
+no price yet
+Picks up sound.
+NOT CONFIRMED YET
+Worked on the bench on Nov 21–22. Disconnected now.
+Pod and markers
+5 lines
+22,500 est.
+1 with no price yet
+1 × Delphylax Pod
+no price yet
+A dolphin-shaped float, about 372 mm long, for the robot to leave beside a person.
+NOT CONFIRMED YET
+Glued and sealed. Its release servo is not built.
+1 × Servo
+2,500 est.
+A small motor, bought to turn the marker disc.
+NOT CONFIRMED YET
+1 × Rescue ring
+10,000 est.
+A float ring, about 20 cm.
+NOT CONFIRMED YET
+10 × Glow markers
+5,000 est.
+Mini lights, about 5 mm, bought to mark a spot in the water.
+NOT CONFIRMED YET
+1 × Sinkers and line
+5,000 est.
+Weights and 3 m lines for the glow markers.
+NOT CONFIRMED YET
+Tools
+1 line
+8,000 est.
+1 × Charger
+8,000 est.
+Charges the battery. It stays on the bench.
+NOT CONFIRMED YET
+Printed parts
+9 lines
+73,610 est.
+Nose cones, one eachPlates 1 and 2
+18,000 est.
+The pointed front of each hull.
+ON THE ROBOT
+Tail cone, 2 saddles and 1 thruster mount eachPlates 3 and 4
+14,000 est.
+The back of each hull. Saddles hold the deck.
+NOT CONFIRMED YET
+The saddles and thruster mounts came with support pillars in the slots and were reprinted.
+Failure story: Support pillars stuck in the printed slots
+Marker rack, 4 tubesPlate 5
+4,000 est.
+Made to hold glow markers over the water.
+NOT CONFIRMED YET
+Marker discPlate 6
+1,500 est.
+Made to turn and drop one marker at a time.
+NOT CONFIRMED YET
+Fin, sensor bezel, sensor bracketPlate 7
+4,000 est.
+The fin, and the front frame for the sensors and lights.
+NOT CONFIRMED YET
+Sonar holderPlate 8
+1,000 est.
+Holds the fish finder at the front.
+NOT CONFIRMED YET
+Zip ties did not hold the fish finder in it. It was glued.
+Failure story: Zip ties did not hold the fish finder
+Marker shroudPlate 9
+2,500 est.
+A low cover for the marker tubes and servo.
+NOT CONFIRMED YET
+Cabin shell: front, middle, backPlates 10 to 12
+12,000 est.
+The cover over the box, with the dolphin fin.
+ON THE ROBOT
+Notched where two side cable glands hit it.
+Failure story: Cable glands hit the cabin shell
+4 saddles and 2 thruster mounts, one plateReprint
+16,610 est.
+The second try, printed with supports off.
+NOT CONFIRMED YET
+From the print shop checkout page, including 3,700 won shipping. The receipt is not on file yet.
+Failure story: Support pillars stuck in the printed slots
+What one robot costs.
+Bought parts
+461,900 won
+est.
+3D printing
++
+73,610 won
+est.
+One Delphylax, parts and printing
+=
+535,510 won
+ESTIMATE
+about $380
+
+Dollar figures use 1,400 won to 1 US dollar.
+
+This is our planning estimate of Nov 13, 2026. It is being recounted: it counts some parts that are not on the robot and misses some that are.
+
+Lines marked “On the robot” so far
+
+276,200 won
+ESTIMATE
+
+Lines counted: 16
+Of those, with no price yet: 3
+What it cost us to learn.
+
+7 lines on this receipt
+
+These are the dead, wrong and replaced parts. We show a count, not money, because our prices are still estimates.
+
+ESP32 number 1
+DEAD
+ESP32 number 1 overheated
+ESP32 number 2
+NOT CONFIRMED YET
+One wire in the wrong place
+Tilt sensor
+DEAD
+The tip-over stop is gone
+Fish finder (Lucky)
+NOT CONFIRMED YET
+Sonar, first try: the fish finder
+Sonar sensor (DFRobot SEN0599)
+CANCELLED
+Sonar, second try: the order that never came
+Compass
+SPARE
+The compass came without pins
+Hose clamp (thruster)
+NOT CONFIRMED YET
+The thruster cannot be clamped
+What it costs, what it replaces, what a station would pay.
+
+Every figure of ours in this block is worked out from our planning estimate of Nov 13, 2026, which is being recounted.
+
+Cost
+One Delphylax, parts and printing
+
+about $380
+535,510 won
+ESTIMATE
+
+EMILY, a robotic lifeguard
+
+about $10,000
+published price, 2016
+Source: Military.com, 2016
+
+Our estimate is about 1/26 of that price.
+ESTIMATE
+
+$10,000 ÷ $380 ≈ 26
+
+EMILY is a finished product, used by navies and lifeguards. This compares price, not ability.
+
+What else exists
+Robot	What it is	How it gets in the water	What it costs
+Delphylax	A flood-rescue scout boat. A prototype that has not been in water.	Not tried yet.	535,510 won, about $380ESTIMATE
+EMILY, a robotic lifeguard	A finished product, used by navies and lifeguards.	Thrown in.	about $10,000published price, 2016
+Source: Military.com, 2016
+
+Tethered ROV	A finished underwater robot on a cable, for example Blueye or Deep Trekker.	Needs a tether and an operator.	Price not sourced here.
+What a station would pay
+
+Three ideas, each worked out from the build cost. Every price here is an estimate, not a quote.
+
+Sell boats to fire stations
+
+about $760
+ESTIMATE
+per boat
+
+2 × the build cost, to cover assembly, testing and spares.
+
+One boat per rescue truck, bought by the fire headquarters that equips the station.
+
+Yearly parts and service plan
+
+about $76
+ESTIMATE
+a year per boat
+
+20% of the build cost each year.
+
+Wear parts, and a check before each monsoon season.
+
+Operator training
+
+about $190
+ESTIMATE
+per station
+
+50% of the build cost for one session.
+
+A hands-on session so a crew can launch, steer and recover the boat.
+
+It fits three UN Sustainable Development Goal targets: SDG 11, target 11.5; SDG 13, target 13.1; SDG 9, target 9.1
+
+See also: the Nov 13 planning estimate
+
+Built by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.
+
+Facts as of Nov 30, 2026. Every proof stamp is dated: on the stamp, or once for its group.

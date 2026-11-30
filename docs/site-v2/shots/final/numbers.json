@@ -1,0 +1,98 @@
+[
+  {
+    "page": "robot",
+    "size": "1440x900",
+    "screens": 8.81,
+    "scrollWidth": 1440,
+    "words": 1481,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 19,
+    "h1": "Delphylax",
+    "errors": []
+  },
+  {
+    "page": "robot",
+    "size": "390x844",
+    "screens": 12.31,
+    "scrollWidth": 390,
+    "words": 1475,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 24,
+    "h1": "Delphylax",
+    "errors": []
+  },
+  {
+    "page": "journey",
+    "size": "1440x900",
+    "screens": 6.52,
+    "scrollWidth": 1440,
+    "words": 825,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 33,
+    "h1": "19 things broke. 14 fixed. 3 dropped. 2 still open.",
+    "errors": []
+  },
+  {
+    "page": "journey",
+    "size": "390x844",
+    "screens": 9.64,
+    "scrollWidth": 390,
+    "words": 825,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 33,
+    "h1": "19 things broke. 14 fixed. 3 dropped. 2 still open.",
+    "errors": []
+  },
+  {
+    "page": "materials",
+    "size": "1440x900",
+    "screens": 6.86,
+    "scrollWidth": 1440,
+    "words": 2003,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 7,
+    "h1": "The receipt.",
+    "errors": []
+  },
+  {
+    "page": "materials",
+    "size": "390x844",
+    "screens": 8.18,
+    "scrollWidth": 390,
+    "words": 889,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 17,
+    "h1": "The receipt.",
+    "errors": []
+  },
+  {
+    "page": "team",
+    "size": "1440x900",
+    "screens": 4.39,
+    "scrollWidth": 1440,
+    "words": 559,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 0,
+    "h1": "Three students.\nOne boat.",
+    "errors": []
+  },
+  {
+    "page": "team",
+    "size": "390x844",
+    "screens": 6.6,
+    "scrollWidth": 390,
+    "words": 559,
+    "smallestText": 16,
+    "smallTaps": [],
+    "interactive": 0,
+    "h1": "Three students.\nOne boat.",
+    "errors": []
+  }
+]

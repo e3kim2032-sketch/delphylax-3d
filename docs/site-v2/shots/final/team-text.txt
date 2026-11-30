@@ -1,0 +1,138 @@
+Skip to content
+DELPHYLAX
+Robot
+Journey
+Materials
+Team
+Facts as of
+Nov 30, 2026
+Three students.
+One boat.
+
+We are building a flood-rescue scout boat for the Conrad Challenge and KSEF 2027.
+
+3D model, not a photo
+Eddie
+
+Project lead. Design, build and electronics.
+
+Hands-at-work photo coming
+
+What I own
+The hulls and the build
+The thrusters
+The wiring and the controller
+Where my work shows
+How it works
+Every failure, on Journey
+The receipt, on Materials
+Minnie
+
+Communications director and policy researcher.
+
+Hands-at-work photo coming
+
+What I own
+Policy and adoption research
+Communications
+Where my work shows
+Who would buy it, and how a pilot would run
+Luna
+
+Researcher and FVI (Flood Vulnerability Index) program developer.
+
+Hands-at-work photo coming
+
+What I own
+The Flood Vulnerability Index program
+Fire station interviews
+Where my work shows
+Where to search first
+One loop, start to finish: the heat camera.
+We tried
+
+Plugged the heat camera’s wires into socket holes on the controller board.
+
+It failed
+
+The camera kept “disappearing” for days.
+
+We found why
+Nov 29, 2026
+Wiring
+
+The wires sat loosely in the socket holes and lost contact when moved.
+
+We changed it
+
+Direct wiring, code that retries, and the wires moved to screw terminals.
+
+Second try
+
+The heat camera shows a live picture on the phone.
+
+WORKS ON THE BENCH
+Nov 30, 2026
+On Journey: The heat camera kept “disappearing”
+A fire station visit is why the robot carries a float.
+Fire Department
+
+Incheon Headquarters + Jemulpo Fire Station
+
+What firefighters told us
+
+A person who is drowning panics and pushes down with far more strength than normal. Your robot needs a float.
+
+What we changed
+
+We designed the Delphylax Pod, a float for the robot to leave beside a person.
+
+PLANNED
+Nov 30, 2026
+
+The Pod is glued and sealed. Its release servo is not built.
+
+See the Pod
+Incheon Research Institute
+
+A researcher for the Climate Change Index
+
+Where to search first: the Flood Vulnerability Index.
+
+By Luna
+
+PLANNED
+Nov 30, 2026
+
+In development.
+
+A Flood Vulnerability Index is a score that ranks places by how badly a flood would hurt the people who live there. Luna is developing the team’s FVI program.
+
+Published indexes combine three kinds of information: exposure (how likely water is to reach a place), susceptibility (how easily the people and buildings there are harmed), and resilience (how well the place can cope and recover).
+
+The program is meant to rank neighbourhoods by score. In a flood, the highest-scoring neighbourhoods would be searched first, so a single Delphylax goes where people are most at risk.
+
+Source: Balica, Wright & van der Meulen (2012), Natural Hazards 64: 73–105
+Who would buy it, and how a pilot would run.
+
+By Minnie
+
+Who buys rescue equipment
+
+In Korea, rescue equipment is bought by the metropolitan and provincial fire headquarters that run the 119 fire and rescue stations. They buy through the Public Procurement Service’s online shopping mall or by competitive bidding.
+
+Source: The Kyunghyang Shinmun (7 Oct 2026)
+What a pilot would look like
+PLANNED
+Nov 30, 2026
+
+This is a proposal. No station has run it yet.
+
+Lend one Delphylax to a single fire station for a monsoon season.
+Train the crew to launch, steer and recover it.
+Log every launch: where it went, what it found, and what went wrong.
+Review the log with the station and decide together whether it has earned a place on the truck.
+
+Built by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.
+
+Facts as of Nov 30, 2026. Every proof stamp is dated: on the stamp, or once for its group.

@@ -40,4 +40,5 @@ line here, written as the rule to follow.
 - No FAQ section. An answer that is still true goes on the page it belongs to.
 - A count shown to the reader must add up on the page. The failure counter reads "N things broke. N fixed. N dropped. N still open.", computed from `failures.ts`.
 - ESTIMATE and RECEIPT are for our own numbers only. A number someone else published (EMILY's price) is marked "published price" with its year and source link, never "estimate".
-- The site's look is Frame B, the lab logbook. The build must match `docs/site-v2/frames/frame-b-logbook.html`; do not drift back to the navy-and-coral glass look.
+- The Robot page's headline is the robot's name, "Delphylax". "Second try works." is no longer the headline.
+- Eddie wants the original navy and coral 3D interactive design kept. New content goes inside it. Never restyle the site. (This replaces the earlier Frame B rule: Frame B, the lab logbook, was withdrawn on Nov 30, 2026.)
