@@ -11,11 +11,12 @@ export const SITE = {
   kind: tx('Flood-rescue scout boat'),
   team: ['Eddie', 'Minnie', 'Luna'] as const,
   competitions: ['Conrad Challenge', 'KSEF 2027'] as const,
-  footer: tx('Built by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.'),
+  /** Eddie, Dec 1, 2026: the credit reads "Built by Eddie". The team of three is still named, as the team. */
+  footer: tx('Built by Eddie. A project by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.'),
   /** "{date}" is replaced by `asOf` */
   footerAsOf: tx('Facts as of {date}. Every proof stamp is dated: on the stamp, or once for its group.'),
-  /** the chip in the Robot hero that says who built it; "{names}" is the team */
-  builtBy: tx('Built by {names}'),
+  /** the chip in the Robot hero that says who built it */
+  builtBy: tx('Built by Eddie'),
   /** the chip in the header: "Facts as of Nov 30, 2026" */
   factsAsOf: tx('Facts as of'),
   /** words the shared frame needs */

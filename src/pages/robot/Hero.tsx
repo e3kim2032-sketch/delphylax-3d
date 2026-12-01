@@ -68,7 +68,7 @@ export function Hero() {
           <span className="chip" style={{ color: '#ffb4a6', borderColor: 'rgba(232,101,79,0.45)', background: 'rgba(40,24,22,0.86)' }}>
             {t(SITE.kind)}
           </span>
-          <span className="chip">{t(SITE.builtBy).replace('{names}', SITE.team.join(', '))}</span>
+          <span className="chip">{t(SITE.builtBy)}</span>
         </div>
         <h1 className="hero-title hero-rise">{t(HERO.headline)}</h1>
         <p className="hero-sentence hero-rise">{t(HERO.sentence)}</p>
