@@ -33,6 +33,7 @@ line here, written as the rule to follow.
 - Ask before any action that cannot be undone.
 - Every claim on the site carries a proof stamp with a date, and every stamp comes from the one status data file.
 - Never present an estimate as a real price: every price is marked "estimate" or "receipt".
+- A receipt line's status says where the part is now, never whether it was bought: Eddie bought the parts (Dec 4, 2026: "i bought all of them"). A line with no status reads "Place not recorded", not "Not confirmed yet". When Eddie gives a status in passing ("all on the robot except the marker parts"), apply it only to lines whose own notes do not say otherwise, date the change in the line's note, and ask about the rest.
 - Version pictures come only from real photos or real CAD files that Eddie supplies. Never draw or model a version from a description.
 - The robot has no tip-over safety stop (the tilt sensor was removed on Nov 28, 2026). Do not claim one anywhere.
 - The boat picture is the 3D model render with the caption "3D model, not a photo". Replace it with a real photo once the robot is assembled.

@@ -60,7 +60,8 @@ export const PART_STATUSES: Record<PartStatus, { label: Text; meaning: Text }> =
 }
 export const PART_STATUS_ORDER: PartStatus[] = ['ON', 'SPARE', 'DEAD', 'RETURNED', 'CANCELLED', 'WAITING']
 /** a receipt line whose place the build records do not give */
-export const PART_STATUS_UNCONFIRMED = { label: tx('Not confirmed yet'), meaning: tx('The build records do not say where this part is now.') }
+/* "Not confirmed yet" read as "not bought" (Eddie, Dec 4, 2026): the parts were bought; what is missing is where each one is now */
+export const PART_STATUS_UNCONFIRMED = { label: tx('Place not recorded'), meaning: tx('The build records do not say where this part is now.') }
 
 /** Our own prices are one of these two, and nothing else. */
 export type PriceKind = 'estimate' | 'receipt'

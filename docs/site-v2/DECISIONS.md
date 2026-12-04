@@ -523,3 +523,19 @@ creatively". Built:
 - The knight at the window's edge holds a hanging banner, like the motto under a crest,
   that reads "Where to?". Its button is named "Where to? Menu" for screen readers, and the
   header keeps the plain word. Pointed at, the knight now waves as well as smiles.
+
+Dec 4, later: Eddie asked what "Not confirmed yet" meant on the receipt, since he bought
+all the parts. It meant "the records do not say where this part is now", and it read as
+"not bought". He then said "all on the robot except the marker parts". Done:
+
+- The label is now "Place not recorded".
+- 16 lines are "On the robot" and the 6 marker-dropper lines are "Spare" (marker rack,
+  marker disc, marker shroud, servo, glow markers, sinkers), each with a note saying Eddie
+  confirmed it on Dec 4. The site-wide "Facts as of Nov 30" date was not moved: it means
+  every stamp and number was checked on that day, and only these lines were checked on Dec 4.
+- 7 lines had notes (from the brief) that already said they were off the robot or
+  unplugged. Asked about them, Eddie answered "Yes, as noted": ESP32 number 2 is "Dead";
+  the fish finder, its printed holder, the GPS, the microphone, the thruster hose clamps
+  and the charger are "Spare". Each note says what he confirmed and when.
+- The receipt now counts 32 on the robot, 13 spare, 3 dead, 1 cancelled, 3 waiting and
+  none without a place: 52 lines.

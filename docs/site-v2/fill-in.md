@@ -243,10 +243,19 @@ Your README says three things the site does not say yet. Tell Claude which are r
 the date for each, and the receipt and the failure list will be updated:
 
 - The marker dropper was removed (marker rack, marker disc, marker shroud, servo, glow
-  markers, sinkers). When? Was it dropped for good or set aside?
+  markers, sinkers). ANSWERED Dec 4: not on the robot. The six lines are "Spare" on the
+  receipt. Still open: when it came off, and whether it is gone for good.
 - The fish-finder sonar holder is "backup only".
 - The Pod supports were replaced by a "hang release" (Dec 4). Is `Pod_hang_release_Dec4.png`
   a picture you want on the site, and is the hang release built or planned?
 
 The knight's still pictures (`public/knight/knight.webp`, `knight-sit.webp`) are made from
 the 3D model with `tools/knight.html`. If the model changes, they must be made again.
+
+
+### Seven receipt lines without a place (asked and ANSWERED on Dec 4, 2026)
+
+Eddie agreed to mark them as their notes say: ESP32 number 2 is "Dead"; the fish finder,
+the printed sonar holder, the GPS, the microphone, the thruster hose clamps and the charger
+are "Spare" (we have it, it is not on the robot). Every receipt line now has a status.
+If the GPS or the microphone is in fact still mounted on the boat, tell Claude.
