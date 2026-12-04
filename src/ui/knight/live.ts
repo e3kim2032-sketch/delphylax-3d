@@ -166,8 +166,8 @@ export function mountKnight(host: HTMLElement, opts: { still?: boolean; pose?: P
     // pointed at
     const over = button ? button.matches(':hover') || button.matches(':focus-visible') : Math.hypot(ptr.x - (r.left + r.width / 2), ptr.y - (r.top + r.height / 2)) < r.width * 0.42 && !idle
     pose.happy = damp(pose.happy, over && braceFrom < 0 ? 1 : 0, 9, dt)
-    // one that is not a button waves when the pointer comes close
-    if (!button) pose.wave = damp(pose.wave, over ? 1 : 0, 9, dt)
+    // pointed at (or, for one that is not a button, when the pointer comes close), it waves
+    pose.wave = damp(pose.wave, over && braceFrom < 0 ? 1 : 0, 9, dt)
 
     // the blow
     if (braceFrom >= 0) {

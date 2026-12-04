@@ -28,6 +28,9 @@ export const LABELS = {
     paused: tx('Paused'),
     soundOn: tx('Sound on'),
     soundOff: tx('Sound off'),
+    /** sound is on, but a browser keeps it silent until the reader's first click, tap or key press */
+    soundWaitClick: tx('Click anywhere for sound'),
+    soundWaitTap: tx('Tap anywhere for sound'),
     withSound: tx('Play with sound'),
     again: tx('Watch again'),
     rows: tx('See every row and its evidence'),

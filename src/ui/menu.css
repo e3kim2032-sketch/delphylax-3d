@@ -243,6 +243,25 @@ header .menu-button {
   html[data-menu='open'] .menu-dolphin {
     visibility: hidden;
   }
+  /* the knight's banner, hanging under it from a coral rod: a crest's motto, and the menu's label */
+  .menu-dolphin__flag {
+    position: absolute;
+    top: calc(100% + 0.15rem);
+    left: 50%;
+    translate: -50% 0;
+    transform-origin: 50% 0;
+    writing-mode: vertical-rl;
+    padding: 0.6rem 0.34rem 1.15rem;
+    border-top: 3px solid #e8654f;
+    background: #f6f0e4;
+    color: #0f1519;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.15;
+    white-space: nowrap;
+    /* a swallow-tail at the foot */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
+  }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   /* it bobs like something floating, and rears a little when pointed at */
@@ -253,6 +272,26 @@ header .menu-button {
   .menu-dolphin:hover .crest {
     animation-play-state: paused;
     transform: translateY(-6px) scale(1.1);
+  }
+  /* the banner rides up and down with the knight, and stirs as in a light wind */
+  .menu-dolphin__flag {
+    animation:
+      dolphin-bob 4.2s ease-in-out infinite,
+      flag-sway 5.6s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .menu-dolphin:hover .menu-dolphin__flag {
+    animation-play-state: paused;
+    transform: translateY(-2px);
+  }
+  @keyframes flag-sway {
+    0%,
+    100% {
+      rotate: -2.2deg;
+    }
+    50% {
+      rotate: 2.6deg;
+    }
   }
   /* straight up and down, like something floating: no rocking from side to side */
   @keyframes dolphin-bob {

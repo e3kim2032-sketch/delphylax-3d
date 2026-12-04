@@ -426,10 +426,32 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
 /* ------------------------------------------------------------------ */
 /* The film                                                             */
 /* ------------------------------------------------------------------ */
+/** what a browser counts as the reader acting on the page */
+const ACTS = ['pointerdown', 'keydown', 'touchend'] as const
+const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches
+const SOUND_KEY = 'dlx-sound'
+/** sound is wanted unless the reader has turned it off before */
+function soundWanted(): boolean {
+  try {
+    return window.localStorage.getItem(SOUND_KEY) !== '0'
+  } catch {
+    return true
+  }
+}
+function rememberSound(on: boolean) {
+  try {
+    window.localStorage.setItem(SOUND_KEY, on ? '1' : '0')
+  } catch {
+    /* private mode: the choice lasts for this visit only */
+  }
+}
+
 export function Film() {
   const [at, setAt] = useState({ c: 0, b: 0 })
   const [playing, setPlaying] = useState(false)
-  const [sound, setSound] = useState(false)
+  // SOUND IS ON BY DEFAULT. A browser keeps a page silent until the reader's first click, tap or key
+  // press, so until then it is 'wait' (and the corner says so). Turned off, it stays off on later visits.
+  const [sound, setSound] = useState<'on' | 'off' | 'wait'>(() => (soundWanted() ? 'wait' : 'off'))
   const [rows, setRows] = useState(false)
   const clock = useRef({ time: 0, playing: false, held: false, lastPing: -10, c: -1, b: -1, top: '' })
   const fills = useRef<(HTMLElement | null)[]>([])
@@ -451,12 +473,44 @@ export function Film() {
     c.playing = !c.playing
     setPlaying(c.playing)
   }
+  /** stops waiting for the reader's first act, once the sound button has been used */
+  const waiting = useRef<(() => void) | null>(null)
   const toggleSound = () => {
+    waiting.current?.()
     if (music.isOn()) {
       music.stop()
-      setSound(false)
-    } else setSound(music.start())
+      setSound('off')
+      rememberSound(false)
+    } else {
+      setSound(music.start() ? 'on' : 'off')
+      rememberSound(true)
+    }
   }
+
+  // start the sound as soon as the browser allows it: at once if the reader has already acted on this
+  // page, otherwise at their first click, tap or key press (the sound button handles its own click)
+  useEffect(() => {
+    if (!soundWanted()) return
+    const begin = () => {
+      if (!music.isOn()) setSound(music.start() ? 'on' : 'off')
+    }
+    const active = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive
+    if (active) {
+      begin()
+      return
+    }
+    const onAct = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.('.film-sound')) return
+      // some keys are not an act a browser counts (Escape, or a key held with Ctrl or Cmd)
+      if (e instanceof KeyboardEvent && (e.key === 'Escape' || e.ctrlKey || e.metaKey || e.altKey)) return
+      off()
+      begin()
+    }
+    const off = () => ACTS.forEach((name) => window.removeEventListener(name, onAct, true))
+    ACTS.forEach((name) => window.addEventListener(name, onAct, true))
+    waiting.current = off
+    return off
+  }, [])
 
   // the page is a film while this is mounted: no scrolling, and the camera knows
   useEffect(() => {
@@ -693,8 +747,8 @@ export function Film() {
           <button type="button" className="film-play" onClick={toggle} aria-label={t(playing ? L.pause : L.play)} data-playing={playing}>
             <i aria-hidden />
           </button>
-          <button type="button" className="film-sound" onClick={toggleSound} aria-pressed={sound}>
-            {t(sound ? L.soundOn : L.soundOff)}
+          <button type="button" className="film-sound" onClick={toggleSound} aria-pressed={sound !== 'off'} data-sound={sound}>
+            {t(sound === 'on' ? L.soundOn : sound === 'off' ? L.soundOff : COARSE ? L.soundWaitTap : L.soundWaitClick)}
           </button>
           {ch.id === 'rain' && at.b === 0 && <span className="film-hint">{t(L.scrub)}</span>}
         </div>

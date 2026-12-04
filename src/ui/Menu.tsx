@@ -223,8 +223,12 @@ export function MenuButton({ onOpenChange }: { onOpenChange?: (open: boolean) =>
       </button>
       {createPortal(
         // the dolphin at the edge of the window: it opens the menu too (wide screens only)
-        <button type="button" ref={dolphin} className="menu-dolphin" aria-label={t(SITE.ui.menu)} aria-haspopup="dialog" aria-expanded={open} onClick={(e) => openFrom(e.currentTarget)}>
+        <button type="button" ref={dolphin} className="menu-dolphin" aria-label={`${t(SITE.ui.guide)} ${t(SITE.ui.menu)}`} aria-haspopup="dialog" aria-expanded={open} onClick={(e) => openFrom(e.currentTarget)}>
           <Crest />
+          {/* its banner: what the knight is for, in its own words (the header has the plain word) */}
+          <span className="menu-dolphin__flag" aria-hidden>
+            {t(SITE.ui.guide)}
+          </span>
         </button>,
         document.body,
       )}

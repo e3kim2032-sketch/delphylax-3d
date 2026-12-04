@@ -349,6 +349,17 @@ html[data-film='on'] .hud-sections {
   text-decoration-color: var(--coral);
   text-decoration-thickness: 2px;
 }
+/* waiting for the reader's first click: the words breathe a little, so they are noticed */
+@media (prefers-reduced-motion: no-preference) {
+  .film-sound[data-sound='wait'] {
+    animation: film-sound-wait 2.4s ease-in-out infinite;
+  }
+  @keyframes film-sound-wait {
+    50% {
+      text-decoration-color: rgba(255, 138, 115, 0.25);
+    }
+  }
+}
 .film-hint {
   display: inline-flex;
   align-items: center;

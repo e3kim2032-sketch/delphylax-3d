@@ -511,3 +511,15 @@ kinda sad at first and happier after the robot comes out". Built:
 Not done, waiting for Eddie: the collection's README says the marker dropper was removed,
 the fish-finder holder is backup only and the Pod supports were replaced by a hang release
 on Dec 4. The receipt still shows those lines as "Not confirmed yet". No status was changed.
+
+After the look-2 version went live (commit 7a5ace5, Dec 4), Eddie asked for two changes:
+"turn music on as default" and "label the small kid as the menu, not literally but
+creatively". Built:
+
+- Sound is on by default. Browsers do not let a page make sound before the reader's first
+  click, tap or key press (scrolling with a wheel does not count), so until then the
+  film's corner reads "Click anywhere for sound" (or "Tap anywhere" on a touch screen) and
+  the music starts at that first act. Turning it off is remembered on that device.
+- The knight at the window's edge holds a hanging banner, like the motto under a crest,
+  that reads "Where to?". Its button is named "Where to? Menu" for screen readers, and the
+  header keeps the plain word. Pointed at, the knight now waves as well as smiles.

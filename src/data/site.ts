@@ -28,6 +28,8 @@ export const SITE = {
     sources: tx('Sources'),
     newTab: tx('opens in a new tab'),
     menu: tx('Menu'),
+    /** on the banner the knight at the window's edge holds: it is the way to the other pages (not a fact) */
+    guide: tx('Where to?'),
     close: tx('Close'),
     more: tx('Read more'),
     less: tx('Show less'),
