@@ -6,6 +6,7 @@ import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import '../index.css'
 import './navy.css'
+import { usePageMotion } from '../motion/usePageMotion'
 
 /**
  * The shell of Journey, Materials and Team, in the site's navy and coral design: skip
@@ -23,6 +24,7 @@ export function Page({ id, children, actions, bare = false }: { id: PageId; chil
     const hash = window.location.hash
     if (hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)))) window.location.replace(hash)
   }, [])
+  usePageMotion()
   return (
     <PageContext.Provider value={{ id, root: rootFor(id) }}>
       <a className="skip-link" href="#main">

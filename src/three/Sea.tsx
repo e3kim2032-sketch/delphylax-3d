@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { sceneRefs } from '../components/canvas/sceneRefs'
+import { beam } from './beam'
 import type { Look } from './look'
 
 /**
@@ -51,6 +52,9 @@ uniform vec3 uFogCol;
 uniform float uFogDensity;
 uniform float uGlow;
 uniform float uGlowTight;
+uniform vec2 uBeam;
+uniform vec2 uBeamFrom;
+uniform float uBeamPow;
 varying vec3 vWorld;
 varying vec3 vNormalW;
 varying float vWave;
@@ -78,6 +82,31 @@ void main(){
   float spec = pow(max(dot(R, L), 0.0), uSpecPow);
   col += mix(vec3(1.0, 0.9, 0.95), uSunCol, 0.2 + 0.8*uSunPath) * spec * uSpec;
   col += uSky * 0.08 * smoothstep(0.08, 0.14, vWave);
+  // the boat's searchlights: a pool of warm light where they are aimed, longer the further out it falls,
+  // and a faint path back to the lamps. The ripples break it into glitter.
+  if (uBeamPow > 0.001) {
+    vec2 bdir = uBeam - uBeamFrom;
+    float reach = max(length(bdir), 0.001);
+    bdir /= reach;
+    vec2 bside = vec2(-bdir.y, bdir.x);
+    vec2 bd = q - uBeam;
+    float al = dot(bd, bdir) / (0.5 + 0.2 * reach);
+    float ac = dot(bd, bside) / (0.3 + 0.07 * reach);
+    float pool = exp(-0.5 * (al * al + ac * ac));
+    float tt = dot(q - uBeamFrom, bdir) / reach;
+    // the path from the lamps to the pool is drawn thin and bright: a blade of light laid on the water
+    float pw = dot(q - uBeamFrom, bside) / (0.035 + 0.15 * clamp(tt, 0.0, 1.0));
+    float path = exp(-pw * pw) * smoothstep(0.04, 0.22, tt) * (1.0 - smoothstep(0.78, 1.04, tt));
+    float gn = noise(q * 11.0 + vec2(uTime * 0.9, -uTime * 0.7));
+    float glit = 0.3 + 1.5 * gn * gn;
+    float lit = (pool * 0.62 + path * 0.24) * glit * uBeamPow * (fromBelow ? 0.3 : 1.0);
+    col += vec3(1.0, 0.86, 0.6) * lit;
+    // the shield: slow rings on the water around the boat, moving outward and fading with distance
+    float rd = length(q);
+    float ring = smoothstep(0.9, 1.0, sin(rd * 7.5 - uTime * 1.25));
+    ring *= smoothstep(1.0, 1.5, rd) * (1.0 - smoothstep(2.4, 4.4, rd));
+    col += vec3(1.0, 0.52, 0.42) * ring * 0.11 * uBeamPow * (fromBelow ? 0.0 : 1.0);
+  }
   // distance haze, so the water melts into the horizon
   float dist = length(cameraPosition - vWorld);
   float f = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
@@ -108,16 +137,26 @@ function WaterSurface({ look }: { look: Look }) {
       uFogDensity: { value: look.fog.density * (look.haze > 0 ? 1.2 : 0.55) },
       uGlow: { value: look.dome.glow },
       uGlowTight: { value: look.dome.glowTight },
+      uBeam: { value: new THREE.Vector2() },
+      uBeamFrom: { value: new THREE.Vector2() },
+      uBeamPow: { value: 0 },
     }),
     [look],
   )
+  const mat = useRef<THREE.ShaderMaterial>(null)
   useFrame(({ clock }) => {
-    uniforms.uTime.value = clock.elapsedTime
+    // written to the material's own uniforms, so the values reach the shader whichever copy it holds
+    const u = mat.current?.uniforms ?? uniforms
+    u.uTime.value = clock.elapsedTime
+    // the pool of light from the boat's searchlights (src/three/beam.ts); 0 where no boat aims them
+    u.uBeam.value.set(beam.x, beam.z)
+    u.uBeamFrom.value.set(beam.ox, beam.oz)
+    u.uBeamPow.value = beam.ready ? beam.power : 0
   })
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} renderOrder={5}>
       <planeGeometry args={[140, 140, 140, 140]} />
-      <shaderMaterial uniforms={uniforms} vertexShader={waterVert} fragmentShader={waterFrag} transparent side={THREE.DoubleSide} depthWrite={false} />
+      <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={waterVert} fragmentShader={waterFrag} transparent side={THREE.DoubleSide} depthWrite={false} />
     </mesh>
   )
 }
@@ -154,7 +193,7 @@ void main(){
 `
 
 function Dome({ look }: { look: Look }) {
-  const u = useMemo(
+  const u0 = useMemo(
     () => ({
       uTop: { value: new THREE.Color(look.dome.top) },
       uMid: { value: new THREE.Color(look.dome.mid) },
@@ -182,7 +221,10 @@ function Dome({ look }: { look: Look }) {
     }),
     [look],
   )
+  const mat = useRef<THREE.ShaderMaterial>(null)
   useFrame(({ clock }) => {
+    // the material keeps its own copy of the uniform list, so the numbers are written there
+    const u = mat.current?.uniforms ?? u0
     const d = sceneRefs.depth01
     u.uDepth.value = d
     u.uTime.value = clock.elapsedTime
@@ -195,7 +237,7 @@ function Dome({ look }: { look: Look }) {
   return (
     <mesh scale={[60, 60, 60]}>
       <sphereGeometry args={[1, 48, 32]} />
-      <shaderMaterial uniforms={u} vertexShader={domeVert} fragmentShader={domeFrag} side={THREE.BackSide} depthWrite={false} fog={false} />
+      <shaderMaterial ref={mat} uniforms={u0} vertexShader={domeVert} fragmentShader={domeFrag} side={THREE.BackSide} depthWrite={false} fog={false} />
     </mesh>
   )
 }
@@ -252,7 +294,9 @@ function Haze({ look }: { look: Look }) {
   )
   useFrame(({ clock }) => {
     const above = 1 - Math.min(1, sceneRefs.depth01 * 3)
-    uniforms.forEach((u, i) => {
+    uniforms.forEach((own, i) => {
+      // the material keeps its own copy of the uniform list, so the numbers are written there
+      const u = mats.current[i]?.uniforms ?? own
       u.uTime.value = clock.elapsedTime
       u.uAmt.value = look.haze * (0.2 - i * 0.022) * above
     })
@@ -331,14 +375,17 @@ function Specks({ count = 1400 }: { count?: number }) {
     g.setAttribute('aPhase', new THREE.BufferAttribute(phase, 1))
     return g
   }, [count])
-  const u = useMemo(() => ({ uTime: { value: 0 }, uDepth: { value: 0 }, uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) } }), [gl])
+  const u0 = useMemo(() => ({ uTime: { value: 0 }, uDepth: { value: 0 }, uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) } }), [gl])
+  const mat = useRef<THREE.ShaderMaterial>(null)
   useFrame(({ clock }) => {
+    // the material keeps its own copy of the uniform list, so the numbers are written there
+    const u = mat.current?.uniforms ?? u0
     u.uTime.value = clock.elapsedTime
     u.uDepth.value = sceneRefs.depth01
   })
   return (
     <points geometry={geo} frustumCulled={false}>
-      <shaderMaterial uniforms={u} vertexShader={partVert} fragmentShader={partFrag} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      <shaderMaterial ref={mat} uniforms={u0} vertexShader={partVert} fragmentShader={partFrag} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   )
 }

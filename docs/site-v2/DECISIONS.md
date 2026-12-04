@@ -322,3 +322,192 @@ backbone stays on the page. The page title and the no-JavaScript summary follow.
 of the words "second try" (the sonar's second try, "My second try" on Team, the last step
 of the heat-camera loop) are different things and stay.
 
+
+
+## Look 2 and motion (Eddie, Dec 4, 2026)
+
+Eddie said the site "looks too AI". Asked which part, he picked the overall look (dark navy
+page, one glowing coral colour, rounded pills, the Space Grotesk + Inter + JetBrains Mono
+fonts) and allowed the fonts to change. The navy, the coral and the 3D boat stay.
+
+He then gave three references and a brief:
+
+- garden-skills (github.com/ConardLi/garden-skills): its design rules were read and followed;
+  the skill itself was not installed.
+- Kiss Branding (kissbranding.co.uk): flat full-bleed colour, one large serif, one thing per
+  screen, a full-screen wheel menu, real physical pictures.
+- Lusion: the 3D is the page, and it answers the pointer.
+- His brief: one damped motion loop for the page and the 3D, the name split so it parts on
+  scroll, parallax, a ribbon that runs with the scroll, a cursor ring and magnetic links.
+  The brief's "iridescent" surface was left out: the boat is PVC pipe and printed plastic,
+  and the model must not show it as something else.
+
+What was built from that (on `site-v2`, not yet live when this was written):
+
+- Fonts: Gloock for headlines, Atkinson Hyperlegible Next for text, Atkinson Hyperlegible
+  Mono for figures in columns. The pitch keeps its own.
+- Robot hero: the name very large, no pills and no cards, the facts as ruled lines on the
+  darkened water. Contrast is still at least 4.5 to 1 at the three sizes (lowest 5.24).
+- Motion: `src/motion/engine.ts` (the one loop), an opening coral sheet once per visit, the
+  camera gliding in, searchlights that follow the pointer and light the water, the name
+  parting on scroll, a coral ribbon, headline reveals, a cursor ring, magnetic links, a coral
+  wipe between pages, and the wheel menu.
+- A bug found on the way: the sky, the mist and the floating specks never received time or
+  depth, so they stood still. Fixed in `src/three/Sea.tsx`.
+
+Later the same day Eddie said: faces are allowed on the Team page, and "do all the stuff,
+then I will decide, just like Kiss". Built from that:
+
+- The wheel menu (`src/ui/Menu.tsx`) replaces the row of tabs.
+- Team is a run of full-window scenes on navy, coral and paper: one scene per member with
+  the name very large and a photo frame, the heat-camera loop as a sideways scroll, what the
+  fire station told us as one large statement, and Luna's and Minnie's blocks with their
+  explanations folded away.
+- Robot: the three floods and the proof rows are folded under one line each, and a part's
+  row is its name and stamp until it is chosen. Materials: every receipt group is folded to
+  its heading row. Nothing was cut: `src/ui/Fold.tsx` keeps the same words inside.
+
+Still missing: real photos. Every member's frame says "Photo coming".
+
+Later again, after looking at it, Eddie said Team is good but Materials and Robot should
+feel "like an animation almost, not a website", asked for real pictures of the materials,
+and asked for the name to show as a guardian of the water: a shield and a sword. Built:
+
+- Materials: the receipt prints itself. The parts list is a strip of till paper; a print
+  head inks each line as the page scrolls, with a line counter, a barcode of the build (one
+  cell per line, coloured by status as it prints) and tallies that count up to the site's
+  own numbers. The running figure is a count of lines, not money, because the planning
+  estimate is not the sum of the lines. Materials still loads no three.js.
+- Photos of parts: none exist yet. A photo placed in `public/photos/materials/<id>.jpg`
+  appears, taped beside its line (`virtual:photos` in vite.config.ts). The list of file
+  names is in fill-in.md.
+- Robot: on a wide screen "How it works" is a film. The boat comes apart as the section
+  scrolls and one part at a time is ringed, with its name, stamp and evidence beside it;
+  the full list is folded underneath. The Problem headline comes out of blur as a light
+  sweeps it. The cost is one coral band.
+- The name: a shield crest with the Pod's fin (menu, opening sheet), slow rings on the
+  water around the boat, and the searchlight's path drawn as a blade of light. Nothing is
+  printed about what the name means: Eddie has not given that wording.
+
+Then Eddie pointed at kissbranding.co.uk/works/ and a screen recording of its cupid mark
+shooting an arrow that floods the screen red: "the first blinding lights change to the flood
+raining, then the menu like a dolphin". He also asked whether photos could be searched for
+online, then said to leave pictures empty for now and do the animations first. Built:
+
+- The opening is rain and a rising flood (`Intro.tsx`, `src/motion/Rain.tsx`); light rain
+  keeps falling over the hero.
+- The dolphin logo sits at the window's edge on wide screens. Clicking it (or Menu) plays the
+  shot: the dolphin lunges, a coral streak crosses the window and opens into a coral flood,
+  which clears to show the menu.
+- The menu has a picture of each page behind the wheel (captured from the pages themselves,
+  `public/menu/`, redo them with the capture script when a page changes a lot) and one figure
+  from the data beside it.
+- No stock or web photos were added.
+
+Eddie then said he could not tell what had changed on coming into the site, and gave the
+order: "rain, seoul, then menu". He asked for the Robot page to be "a constant animation
+with concise texts", and asked where the crest had gone. Built:
+
+- The entrance: rain with the crest and the name, then "115" and its sentence about
+  Seoul's record rain of August 2022 (the Problem section's own words and source), then the
+  flood rises and uncovers the menu. It plays on every entry and reload; a click, a key or a
+  scroll skips to the flood.
+- The crest now carries the dolphin logo, and is the mark at the window's edge, in the menu
+  and in the opening.
+- Robot: rain falls over the whole page (not under water), the team's own sentence about
+  muddy water joined the folded flood list, and the Pod's measurements are folded.
+
+Eddie then said, more than once and finally in capitals, that the Robot page must be an
+INTERACTIVE VIDEO: constant animation, moved through by scrolling, with music; and that the
+entrance must not be a timed animation ("it has to keep raining as I scroll, then move on to
+the start"). He asked for the crest to defend itself when the menu opens, and for the spear
+to be "inspired by a flood". Built:
+
+- `src/pages/robot/film/`: the Robot page as a film of eight chapters (Rain, The robot, The
+  problem, How it works, The Pod, Simulated field test, Proof board, Cost). The film is as
+  tall as it is long (96 px a second) and its stage sticks to the window, so the scroll
+  position is the moment on screen. It drives the same scene controls the scrolled page used
+  (camera, exploded view, Pod drop, simulated ping). Play scrolls the page for the reader;
+  the bar jumps to a chapter; a link such as `#pod` opens it there.
+- The timed opening (`Intro.tsx`) is gone. Rain, Seoul and the flood are the film's first
+  chapter, and the flood rises exactly as far as it has been scrolled.
+- Sound (`src/motion/music.ts`), synthesised in the browser: no recording is used.
+- The text page (the sections, the folds, the proof board) is unchanged and is what Read
+  mode, reduced motion and no-WebGL show.
+- The menu opens with a surge of flood water striking the crest: spray, rings, the crest
+  knocked back, then coral flooding out from the shield.
+- The contrast check (`tools/check/contrast.cjs`) measures the film's titles: `AT=<seconds>`
+  picks the moment. At the four hero moments the lowest was 7.9 to 1.
+
+After seeing the film, Eddie said: two crests is one too many; the crest should be modern
+and should be a knight (his earlier "knife" was "knight"); the Robot page should "go up and
+down, not side to side"; he did not know what the bar along the bottom was; he wanted 3D
+models on Journey; and the animation should use Lemo-Opuscar. Asked about the bar, he chose
+small dots at the side. Built:
+
+- The crest: a knight's helmet with a dolphin-fin plume, one on screen, bobbing straight up
+  and down. When the menu opens the knight raises a shield against the flood surge.
+- The film: chapter ticks down the right side, play and sound in the corner, titles that
+  travel up with the scroll, straight rain, almost no sideways camera drift.
+- From Lemo-Opuscar (read from the local copy, nothing downloaded): beats are held for a
+  reading time worked out from their text (about 15 letters a second); in the parts chapter
+  a leader line grows from each label to its part, the camera keeps travelling round the
+  boat and comes closer, a light rides with the camera, and the boat coming apart and each
+  label have a sound. A waterline sheet between chapters was tried and removed: the camera
+  crossing the water's surface is already the film's transition.
+- Journey: a switch between the boat and the Pod, the Pod drawn from its real CAD file.
+  No other CAD files exist, so no old version has a 3D model.
+
+Eddie's next notes: the knight should be holding the shield and look fairly realistic, the
+knight is "our character, so make it GOOD", the film was too sensitive to scrolling, and
+he does have CAD files for the old versions. Built:
+
+- The knight (`src/ui/Crest.tsx`): a character in plate armour with a shield, shaded steel,
+  a fin plume, a lit eye slit, and small idle movement. Its own shield takes the flood's
+  blow when the menu opens. This is an exception to "no illustrations of people", made at
+  Eddie's request: the helm is closed and it stands for no team member.
+- Scrolling: every beat of the film is a fixed stretch of the page (760 px; 480 px for a
+  part label) instead of a stretch in proportion to its seconds, and the wheel is slowed.
+- CAD files: any GLB, glTF, STL or OBJ in `public/models/versions/`, named after a
+  version's id, appears on Journey's 3D stage and on that version's card. Tested with the
+  Pod's file and a test solid served only to the test browser; no file was added.
+
+Later on Dec 4 Eddie sent his whole CAD collection (`Delphylax_all_CAD.zip`) and three more
+notes: "make the knight like 3d too and like kinda cute", "put the knight throughout the
+thing like playing on the boat and stuff ... super cute", and "a contrast in music too,
+kinda sad at first and happier after the robot comes out". Built:
+
+- The CAD collection holds the printed parts of the current boat, not whole old versions.
+  Its 20 part files are in `public/models/cad/` (rewritten as compact STL, otherwise
+  unchanged) and listed in `src/data/cad.ts` in the collection's own sets and dates.
+  Journey has a section that lists them; each name puts that part on the 3D stage. The
+  saddle and thruster-mount files and the sonar holder link to their failure stories, and
+  those two failure rows offer the part in 3D. The parts are drawn in plain grey: an STL
+  has no colour and the page does not guess one.
+- Two version pictures from the collection: Floodscout V4 (Eddie's photo of the printed
+  hull with his epoxy notes) and Mudsight (his labelled concept picture, captioned as a
+  concept picture whose labels show what was planned, not what was built or tested).
+- The knight is now a 3D model built in code (`src/ui/knight/`): small and round, a closed
+  helm with two lights for eyes, the fin plume, the coral cape and shield. As the crest it
+  blinks, follows the pointer, smiles when pointed at, and takes the menu's flood on its
+  shield. Its still pictures (`public/knight/`) are renders of the same model: they are
+  what shows first, and all that shows with reduced motion, in Read mode or without WebGL.
+- The knight at play: it lives on the cabin's roof of the 3D boat in the film and on the
+  Journey stage (it patrols, waves, hops, peers into the water, rides the roof up when the
+  boat is taken apart, hops at each sonar ping, cheers when the Pod drops), sits on the
+  boat's picture on Team and on the top of the receipt on Materials. This means that on
+  those screens there are two knights at once: the small crest at the window's edge and
+  the one at play. The earlier rule "never two at once" was Claude's wording of Eddie's
+  "I don't like how there is two crests"; it now reads "never two crests". Asked whether
+  the crest should hide while the other knight is on screen, Eddie chose "Keep both".
+- three.js itself now has its own chunk (`three`), so the crest's knight does not fetch
+  the React 3D packages on Materials and Team. It is fetched after the page's words have
+  painted, and only on a screen wide enough to show the crest.
+- Music: two moods. Sad in the rain chapter (D minor, slow, few falling bells, loud rain);
+  hopeful from the boat's chapter on (D major, quicker, rising bells, a plucked pattern,
+  the rain further off). The old chord fades when the mood turns, so the two keys never
+  ring together. Claude cannot hear it: Eddie has to judge the sound.
+
+Not done, waiting for Eddie: the collection's README says the marker dropper was removed,
+the fish-finder holder is backup only and the Pod supports were replaced by a hang release
+on Dec 4. The receipt still shows those lines as "Not confirmed yet". No status was changed.

@@ -5,6 +5,8 @@ import { useSiteStore } from '../../store/useSiteStore'
 import { SECTIONS, MAX_DEPTH_M } from '../../data/research'
 import { sceneRefs } from './sceneRefs'
 import { SITE_LOOK } from '../../three/look'
+import { motion } from '../../motion/engine'
+import { film } from '../../three/film'
 
 interface Waypoint {
   pos: THREE.Vector3
@@ -44,8 +46,16 @@ const REDUCED = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers
 
 export function CameraRig() {
   const target = useMemo(() => new THREE.Vector3(), [])
-  const lookCur = useMemo(() => new THREE.Vector3(0, 0, 0), [])
-  const posCur = useMemo(() => WAYPOINTS.hero.pos.clone(), [])
+  const lookCur = useMemo(() => WAYPOINTS.hero.look.clone(), [])
+  // the opening: the camera starts further back and higher, and glides in to the hero view
+  // (once per visit, only from the top of the page, never with reduced motion)
+  const intro = useMemo(() => !REDUCED && !document.documentElement.classList.contains('no-intro') && window.scrollY < 40, [])
+  const age = useRef(0)
+  const posCur = useMemo(() => {
+    const p = WAYPOINTS.hero.pos.clone()
+    if (intro) p.sub(WAYPOINTS.hero.look).multiplyScalar(1.75).add(WAYPOINTS.hero.look).setY(p.y + 1.25)
+    return p
+  }, [intro])
   const tmpPos = useMemo(() => new THREE.Vector3(), [])
   const tmpLook = useMemo(() => new THREE.Vector3(), [])
   const fovRef = useRef(40)
@@ -60,7 +70,9 @@ export function CameraRig() {
     const back = portrait ? 1.75 : size.width < 1100 ? 1.2 : 1
     const i = Math.min(ORDER.length - 2, Math.max(0, Math.floor(p)))
     // a tall section holds its own view for a while before the camera moves on to the next
-    const hold = HOLD[ORDER[i]] ?? 0
+    // on a wide screen "How it works" plays as a film, part by part: the boat stays framed almost to its end
+    // as a film, the page's own clock decides when the camera travels: no holds here
+    const hold = film.on ? 0 : ORDER[i] === 'how' && !REDUCED && size.width >= 1024 ? 0.93 : (HOLD[ORDER[i]] ?? 0)
     const f = THREE.MathUtils.smoothstep(Math.max(0, (p - i - hold) / (1 - hold)), 0, 1)
     const a = WAYPOINTS[ORDER[i]]
     const b = WAYPOINTS[ORDER[i + 1]]
@@ -75,6 +87,21 @@ export function CameraRig() {
     if (back !== 1) tmpPos.sub(tmpLook).multiplyScalar(back).add(tmpLook)
     // taken apart, the boat is wider and taller: step back so every part and pin stays in the clear
     if (sceneRefs.exploded > 0.001) tmpPos.sub(tmpLook).multiplyScalar(1 + 0.4 * sceneRefs.exploded).add(tmpLook)
+    // in the film every shot creeps in: the camera closes on what it is looking at by a few percent
+    if (film.on && !REDUCED) {
+      // while the boat is apart the camera keeps travelling round it, closer in, so each part is seen from its own side
+      if (ORDER[i] === 'how') {
+        const wgt = THREE.MathUtils.smoothstep(film.push, 0, 0.1) * (1 - f)
+        const ang = (film.push - 0.5) * 1.5 * wgt
+        tmpPos.sub(tmpLook)
+        const cx = tmpPos.x * Math.cos(ang) - tmpPos.z * Math.sin(ang)
+        const cz = tmpPos.x * Math.sin(ang) + tmpPos.z * Math.cos(ang)
+        tmpPos.set(cx, tmpPos.y, cz).multiplyScalar(1 - 0.22 * wgt).add(tmpLook)
+      }
+      tmpPos.sub(tmpLook).multiplyScalar(1 - 0.085 * film.push).add(tmpLook)
+      // and sinks a little through the shot, as the page scrolls down
+      tmpPos.y += (0.5 - film.push) * 0.2 * (1 - 0.6 * inHero)
+    }
     let fov = THREE.MathUtils.lerp(a.fov, b.fov, f)
     if (portrait && inHero > 0) {
       // a phone's hero: the camera stays above the water, further back with a wider lens, and
@@ -87,16 +114,21 @@ export function CameraRig() {
     // mouse parallax + idle orbit
     // with reduced motion the camera only follows the scroll: no drift, no pointer sway
     const t = REDUCED ? 0 : clock.elapsedTime
-    const px = REDUCED ? 0 : st.pointer.x
-    const py = REDUCED ? 0 : st.pointer.y
-    const orbit = Math.sin(t * 0.12) * 0.25
+    // the pointer comes from the page's one motion loop, so the scene and the page sway together
+    const px = REDUCED ? 0 : motion.on ? motion.px : st.pointer.x
+    const py = REDUCED ? 0 : motion.on ? motion.py : st.pointer.y
+    // the film never holds still: its idle drift is wider
+    // the film moves up and down, not side to side: its sideways drift is small
+    const orbit = Math.sin(t * 0.12) * (film.on ? 0.12 : 0.25)
     tmpPos.x += px * 0.55 + orbit
     // the hero camera sits just above the water: sway it less there, so it never dips under
     const sway = 1 - 0.7 * inHero
     tmpPos.y += (-py * 0.35 + Math.sin(t * 0.2) * 0.08) * sway
     tmpPos.z += Math.cos(t * 0.12) * 0.15
 
-    const k = 1 - Math.exp(-dt * 2.4)
+    age.current += dt
+    // the opening glide is slower than the camera's usual follow
+    const k = 1 - Math.exp(-dt * (intro && age.current < 3.2 ? 1.15 : 2.4))
     posCur.lerp(tmpPos, k)
     lookCur.lerp(tmpLook, k)
     fovRef.current = THREE.MathUtils.lerp(fovRef.current, fov, k)

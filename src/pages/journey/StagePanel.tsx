@@ -1,11 +1,15 @@
 import { lazy, Suspense, useEffect, useState, type Ref } from 'react'
 import { failure } from '../../data/derive'
 import { JOURNEY } from '../../data/journey'
-import { HERO } from '../../data/robot'
+import { HERO, POD } from '../../data/robot'
 import { t } from '../../data/text'
 import { useLive3d, useSiteStore } from '../../store/useSiteStore'
 import { LABELS } from './labels'
-import { partName, partOf, useJourney } from './state'
+import models from 'virtual:models'
+import { CAD_SETS, cadPart } from '../../data/cad'
+import { VERSIONS } from '../../data/versions'
+import { fill } from './fill'
+import { cadOf, partName, partOf, useJourney } from './state'
 
 /*
   The 3D boat beside the failure list. The chosen failure's part is ringed on the boat;
@@ -72,7 +76,7 @@ function afterPaint(done: () => void): () => void {
 }
 
 export function StagePanel({ panelRef }: { panelRef: Ref<HTMLElement> }) {
-  const { chosen } = useJourney()
+  const { chosen, model, showModel } = useJourney()
   const live3d = useLive3d()
   // the stage mounts only after the text has painted, so words always come first
   const [ready, setReady] = useState(false)
@@ -88,6 +92,14 @@ export function StagePanel({ panelRef }: { panelRef: Ref<HTMLElement> }) {
 
   const f = chosen ? failure(chosen) : null
   const part = f ? partOf(f.id) : null
+  // the old versions Eddie has supplied a CAD file for
+  const cads = VERSIONS.flatMap((v) => {
+    const file = cadOf(v.id, models)
+    return file ? [{ file, name: t(v.name) }] : []
+  })
+  const shown = cads.find((c) => c.file === model)
+  // one of the printed parts, from its own file
+  const part3d = cadPart(model)
 
   return (
     <aside ref={panelRef} id="boat" className="jr-stage" data-live={live3d} data-state={f ? (part ? 'part' : 'none') : 'idle'} aria-labelledby="boat-label">
@@ -98,7 +110,7 @@ export function StagePanel({ panelRef }: { panelRef: Ref<HTMLElement> }) {
             <div className="jr-stage__lens">
               {ready && (
                 <Suspense fallback={null}>
-                  <BoatStage part={part} />
+                  <BoatStage part={part} model={model} />
                 </Suspense>
               )}
             </div>
@@ -106,15 +118,15 @@ export function StagePanel({ panelRef }: { panelRef: Ref<HTMLElement> }) {
         )}
         <div className="jr-stage__text">
           {/* the panel leads with the part's name; "where it happened" is said in the line under it */}
-          <h2 id="boat-label" className={!f ? 'jr-stage__hint' : part ? 'jr-stage__part' : 'jr-stage__part jr-stage__part--none'}>
-            {!f ? t(JOURNEY.stage.hint) : part ? partName(part) : t(JOURNEY.stage.none)}
+          <h2 id="boat-label" className={part3d ? 'jr-stage__part' : !f ? 'jr-stage__hint' : part ? 'jr-stage__part' : 'jr-stage__part jr-stage__part--none'}>
+            {part3d ? t(part3d.name) : !f ? t(JOURNEY.stage.hint) : part ? partName(part) : t(JOURNEY.stage.none)}
           </h2>
           {f && (
             <p className="jr-stage__title">
               <span className="jr-stage__where">{t(JOURNEY.stage.label)}:</span> {t(f.title)}
             </p>
           )}
-          {f && !part && <p className="jr-stage__why">{t(JOURNEY.stage.noneWhy)}</p>}
+          {f && !part && !part3d && <p className="jr-stage__why">{t(JOURNEY.stage.noneWhy)}</p>}
           {!live3d && <p className="jr-stage__why">{t(JOURNEY.stage.readMode)}</p>}
           {f && (
             <a className="btn-secondary btn-sm jr-back" href={`#f-${f.id}`}>
@@ -124,8 +136,30 @@ export function StagePanel({ panelRef }: { panelRef: Ref<HTMLElement> }) {
         </div>
         {live3d && (
           <div className="jr-stage__foot">
-            <span>{t(HERO.picture.caption)}</span>
-            <span>{t(JOURNEY.stage.drag)}</span>
+            {/* the two 3D models there are: the boat (a drawing of the plan) and the Pod (its real CAD file) */}
+            <span className="jr-stage__models" role="group" aria-label={t(LABELS.models)}>
+              <button type="button" aria-pressed={model === 'boat'} onClick={() => showModel('boat')}>
+                {t(LABELS.modelBoat)}
+              </button>
+              <button type="button" aria-pressed={model === 'pod'} onClick={() => showModel('pod')}>
+                {t(LABELS.modelPod)}
+              </button>
+              {cads.map((c) => (
+                <button type="button" key={c.file} aria-pressed={model === c.file} onClick={() => showModel(c.file)}>
+                  {c.name}
+                </button>
+              ))}
+            </span>
+            <span>
+              {part3d
+                ? fill(LABELS.partCaption, { set: t(CAD_SETS[part3d.set].label), dates: t(CAD_SETS[part3d.set].dates) })
+                : shown
+                  ? fill(LABELS.cadCaption, { name: shown.name })
+                  : model === 'pod'
+                    ? t(POD.modelCaption)
+                    : t(HERO.picture.caption)}
+            </span>
+            <span>{model === 'boat' ? t(JOURNEY.stage.drag) : t(LABELS.dragModel)}</span>
           </div>
         )}
       </div>

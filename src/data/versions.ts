@@ -21,7 +21,8 @@ export interface Version {
   /** what ended it; null when the notes do not say */
   endedBy: Text | null
   kind: 'built' | 'idea' | 'current' | null
-  picture: { file: string; alt: Text; kind: 'photo' | 'cad' } | null
+  /** `caption` is printed under the picture: say what kind of picture it is when it is not a plain photo */
+  picture: { file: string; alt: Text; kind: 'photo' | 'cad'; caption?: Text } | null
 }
 
 export const VERSIONS: Version[] = [
@@ -56,7 +57,14 @@ export const VERSIONS: Version[] = [
     was: tx('A printed hull with wheel-legs and small motors, with one coat of epoxy.'),
     endedBy: null,
     kind: 'built',
-    picture: null,
+    /* Eddie's own photo of the printed hull, with his epoxy notes written on it (supplied Dec 4, 2026).
+       Cropped to the hull: the shelf, the desk and the books around it are not shown. */
+    picture: {
+      file: 'photos/versions/floodscout-v4.webp',
+      kind: 'photo',
+      alt: tx('The side of the printed Floodscout V4 hull, close up. Notes are written over the photo: a line 45 mm from the bottom, blue below it for two coats of epoxy, no epoxy above it, and the two axle holes circled to keep open.'),
+      caption: tx('Photo of the printed hull, with our own epoxy notes written on it.'),
+    },
   },
   {
     id: 'floodscout-v7',
@@ -111,7 +119,13 @@ export const VERSIONS: Version[] = [
     was: tx('A street-flood rescue boat on PVC pipe hulls. Brushless thrusters were added next.'),
     endedBy: tx('Renamed Delphylax on Nov 4.'),
     kind: 'built',
-    picture: null,
+    /* Eddie's own labelled concept picture of Mudsight (supplied Dec 4, 2026). It shows the plan as it was then. */
+    picture: {
+      file: 'photos/versions/mudsight.webp',
+      kind: 'cad',
+      alt: tx('A labelled concept picture titled Floodscout Mudsight: a coral and white twin-hull boat with pointed nose cones, a fin mast, a rescue ring on the deck and two thrusters under the hulls.'),
+      caption: tx('Our concept picture from the time, not a photo. Its labels show what was planned then, not what was built or tested.'),
+    },
   },
   {
     id: 'delphylax',

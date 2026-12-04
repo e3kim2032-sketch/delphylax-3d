@@ -3,7 +3,7 @@ import { PROOF_STAMPS, PROOF_STAMP_ORDER, type Claim, type ProofStamp } from '..
 import { SITE } from '../../data/site'
 import { AS_OF_LABEL, fmtDate, measuredCount, proofBoard } from '../../data/derive'
 import { t } from '../../data/text'
-import { SegmentBar, Stamp, type Segment } from '../../ui'
+import { Fold, SegmentBar, Stamp, type Segment } from '../../ui'
 import { FailureLinks } from './FailureLinks'
 import { LABELS } from './labels'
 import './sections.css'
@@ -94,46 +94,48 @@ export function ProofBoard() {
           </div>
 
           {/* the rows, grouped by stamp: a group says its stamp and its date once */}
-          <div className="rb-groups">
-            {groups
-              .filter((g) => g.rows.length > 0)
-              .map((g) => {
-                const date = groupDate(g.rows)
-                return (
-                  <section key={g.stamp} className={`rb-group tone--${tone(g.stamp)}`} aria-labelledby={`proof-${tone(g.stamp)}`}>
-                    <div className="rb-group__head">
-                      <h3 id={`proof-${tone(g.stamp)}`}>
-                        <i aria-hidden />
-                        {t(PROOF_STAMPS[g.stamp].label)} <b>{g.rows.length}</b>
-                      </h3>
-                      <time dateTime={date}>{fmtDate(date)}</time>
-                    </div>
-                    <ul className="rb-rows">
-                      {g.rows.map((c) => (
-                        <li key={c.id}>
-                          <h4>{t(c.feature)}</h4>
-                          <div className="min-w-0">
-                            {/* only a row whose date is not the group's prints a date of its own */}
-                            {c.date !== date && (
-                              <div className="rb-rows__own">
-                                <Stamp kind="proof" value={c.stamp} date={c.date} plain />
-                              </div>
-                            )}
-                            <p>{t(c.evidence)}</p>
-                            {c.failureIds.length > 0 && (
-                              <>
-                                <div className="rb-rows__label">{t(PROOF.failureLink)}</div>
-                                <FailureLinks ids={c.failureIds} withFix />
-                              </>
-                            )}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )
-              })}
-          </div>
+          <Fold label={t(LABELS.proof.open).replace('{n}', String(rows.length))}>
+            <div className="rb-groups">
+              {groups
+                .filter((g) => g.rows.length > 0)
+                .map((g) => {
+                  const date = groupDate(g.rows)
+                  return (
+                    <section key={g.stamp} className={`rb-group tone--${tone(g.stamp)}`} aria-labelledby={`proof-${tone(g.stamp)}`}>
+                      <div className="rb-group__head">
+                        <h3 id={`proof-${tone(g.stamp)}`}>
+                          <i aria-hidden />
+                          {t(PROOF_STAMPS[g.stamp].label)} <b>{g.rows.length}</b>
+                        </h3>
+                        <time dateTime={date}>{fmtDate(date)}</time>
+                      </div>
+                      <ul className="rb-rows">
+                        {g.rows.map((c) => (
+                          <li key={c.id}>
+                            <h4>{t(c.feature)}</h4>
+                            <div className="min-w-0">
+                              {/* only a row whose date is not the group's prints a date of its own */}
+                              {c.date !== date && (
+                                <div className="rb-rows__own">
+                                  <Stamp kind="proof" value={c.stamp} date={c.date} plain />
+                                </div>
+                              )}
+                              <p>{t(c.evidence)}</p>
+                              {c.failureIds.length > 0 && (
+                                <>
+                                  <div className="rb-rows__label">{t(PROOF.failureLink)}</div>
+                                  <FailureLinks ids={c.failureIds} withFix />
+                                </>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )
+                })}
+            </div>
+          </Fold>
         </div>
       </div>
     </section>

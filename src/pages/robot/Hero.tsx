@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { HERO, HOW } from '../../data/robot'
 import { JOURNEY } from '../../data/journey'
 import { SITE } from '../../data/site'
@@ -14,6 +15,7 @@ import './hero.css'
   since become the robot's name): the camera low
   over the water, the warm low light behind the boat, haze and the light path on the
   water, searchlights on, the headline top left, the facts strip along the bottom.
+  Since Dec 2026 (look 2) the type is a large serif and nothing is boxed: no pills, no cards.
   The scene itself is src/three/look.ts (look `c`), drawn by the page's 3D scene.
 
   Two rules from Eddie: the "3D model, not a photo" tag sits next to the boat, near its
@@ -22,7 +24,10 @@ import './hero.css'
   changing the text (tools/check/contrast.cjs measures it).
 */
 
-/** the four numbers of the failure counter; the sentence itself is read out by screen readers */
+/**
+ * The failure counter, set as one sentence in the headline face. Screen readers get the
+ * sentence from derive.ts; the visible words are the same numbers and labels.
+ */
 function Counter() {
   const c = failureCounts()
   const cells: [number, string][] = [
@@ -33,10 +38,9 @@ function Counter() {
   ]
   return (
     <p className="hero-counter" aria-label={failureCounterText()}>
-      {cells.map(([n, label], i) => (
+      {cells.map(([n, label]) => (
         <span key={label} aria-hidden>
-          <b className={i === 0 ? 'text-[#ff8a73]' : undefined}>{n}</b>
-          {label}
+          {n} {label}.{' '}
         </span>
       ))}
     </p>
@@ -51,7 +55,12 @@ export function Hero() {
     scrollToSection('how')
     if (live3d) window.setTimeout(() => toggleExploded(true), 900)
   }
-  const caption = <span className="chip hero-caption">{t(HERO.picture.caption)}</span>
+  const caption = <span className="hero-caption">{t(HERO.picture.caption)}</span>
+  const name = t(HERO.headline)
+  // the name is set as two halves, so they can part as the hero scrolls away (src/motion/engine.ts).
+  // The split is only for the motion: it is one word on screen and one word read aloud.
+  const cut = name === 'Delphylax' ? 6 : Math.ceil(name.length / 2)
+  const halves = [name.slice(0, cut), name.slice(cut)]
 
   return (
     <section id="hero" className="hero" data-live={live3d}>
@@ -59,24 +68,31 @@ export function Hero() {
       <div className="hero-shade" aria-hidden />
 
       <div className="hero-copy">
-        <div className="hero-rise hero-tags">
+        <p className="hero-tags hero-rise">
           {SITE.competitions.map((c) => (
-            <span key={c} className="chip">
-              {c}
+            <span key={c}>{c}</span>
+          ))}
+          <span>{t(SITE.kind)}</span>
+          <span>{t(SITE.builtBy)}</span>
+        </p>
+        {/* each letter rises out of the baseline; the two halves, "Delphy" and "lax", part sideways on scroll; read aloud it is one word */}
+        <h1 className="hero-title" aria-label={name}>
+          {halves.map((part, k) => (
+            <span key={k} data-part={k === 0 ? 'a' : 'b'} aria-hidden>
+              {[...part].map((ch, i) => (
+                <span key={i} className="hero-letter" style={{ '--i': (k === 0 ? 0 : halves[0].length) + i } as CSSProperties}>
+                  <span>{ch}</span>
+                </span>
+              ))}
             </span>
           ))}
-          <span className="chip" style={{ color: '#ffb4a6', borderColor: 'rgba(232,101,79,0.45)', background: 'rgba(40,24,22,0.86)' }}>
-            {t(SITE.kind)}
-          </span>
-          <span className="chip">{t(SITE.builtBy)}</span>
-        </div>
-        <h1 className="hero-title hero-rise">{t(HERO.headline)}</h1>
+        </h1>
         <p className="hero-sentence hero-rise">{t(HERO.sentence)}</p>
         <div className="hero-rise hero-actions">
-          <a className="btn-primary" href={href('journey/')}>
+          <a className="hero-link" href={href('journey/')}>
             {t(HERO.journeyLink)}
           </a>
-          <button type="button" className="btn-secondary" onClick={takeApart}>
+          <button type="button" className="hero-link" onClick={takeApart}>
             {t(HOW.takeApart)}
           </button>
         </div>
@@ -92,17 +108,15 @@ export function Hero() {
       {/* live: the tag sits by the boat's lower edge */}
       {live3d && <div className="hero-tag">{caption}</div>}
 
-      {/* the counter and the three facts: one strip along the bottom, under the boat */}
-      <div className="hero-strip">
-        <div className="card hero-cell">
+      {/* the counter and the three facts: words on the darkened water along the bottom, no boxes */}
+      <div className="hero-strip hero-rise">
+        <div className="hero-cell">
           <Counter />
         </div>
         {HERO.facts.map((f) => (
-          <div key={f.claimId} className="card hero-cell">
+          <div key={f.claimId} className="hero-cell">
             <p>{t(f.text)}</p>
-            <span>
-              <ClaimStamp id={f.claimId} />
-            </span>
+            <ClaimStamp id={f.claimId} plain />
           </div>
         ))}
       </div>

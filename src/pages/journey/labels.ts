@@ -18,4 +18,25 @@ export const LABELS = {
   showPart: tx('Show on the boat'),
   /** on a phone, in the boat's panel: back to the row of the failure that was chosen */
   backToCard: tx('Back to the failure'),
+  /** the switch between the two 3D models on the stage */
+  models: tx('Which 3D model to show'),
+  modelBoat: tx('The boat'),
+  modelPod: tx('The Pod'),
+  /** under a version's own 3D model; "{name}" is the version */
+  cadCaption: tx('{name}, from its CAD file'),
+  /** under one of the printed parts on the stage (its name is the stage's heading) */
+  partCaption: tx('From its CAD file. {set}, {dates}.'),
+  /** how to turn a model that is not the boat */
+  dragModel: tx('Drag to turn it'),
+  /** the section that lists the part files; "{n}" is how many there are */
+  partsHead: tx('The parts, from their CAD files'),
+  partsLead: tx('{n} part files. Pick one to turn it around.'),
+  partsLeadRead: tx('{n} part files.'),
+  partsWhere: tx('Each is the part as it was drawn. Whether it is on the robot today is on the Materials page.'),
+  /** beside a part that has a failure story */
+  partStory: tx('What went wrong'),
+  /** on a failure whose part has a CAD file */
+  partIn3d: tx('See the part in 3D'),
+  /** on a version that has a CAD file: puts it on the 3D stage */
+  seeIn3d: tx('See it in 3D'),
 } as const

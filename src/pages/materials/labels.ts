@@ -18,6 +18,9 @@ export const L = {
   showingAll: tx('Showing all {total} lines'),
   showingSome: tx('Showing {n} of {total} lines: {label}'),
   countLine: tx('{label}: {n}'),
+  /** the print counter: the big number is the line being printed, this is the rest of it */
+  lineOf: tx('Line {n} of {total}'),
+  ofTotal: tx('of {total} lines'),
   /** on a folded group card: how many lines it holds, and how many of them have no price ("3 with no price yet") */
   lineCount: tx('{n} lines'),
   lineCountOne: tx('{n} line'),

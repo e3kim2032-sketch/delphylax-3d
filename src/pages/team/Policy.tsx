@@ -1,40 +1,35 @@
 import { POLICY, TEAM } from '../../data/team'
 import { t } from '../../data/text'
-import { SourceLinks } from '../../ui'
+import { Fold, SourceLinks } from '../../ui'
 import { ClaimLine } from './ClaimLine'
+import { Scene } from './Scene'
 
 /**
- * Minnie's block: who buys rescue equipment as one short text, then the steps of a pilot
- * as a numbered, ruled list across the full width, headed by the stamp that says where
- * the pilot stands. Who wrote it is a plain line under the headline, not a tag above it.
+ * Minnie's block: the question as the scene's statement, the four steps of a pilot (a
+ * sequence, so numbered) with their stamp, and who buys rescue equipment folded under it.
  */
 export function Policy() {
   return (
-    <section id="policy" className="sec">
-      <h2 className="sec-title text-balance">{t(POLICY.headline)}</h2>
-      <p className="tm-by">
+    <Scene id="policy" ground="navy" className="tm-block">
+      <p className="tm-small">
         {t(TEAM.by)} <b>{POLICY.by}</b>
       </p>
-
-      <div className="tm-buyers">
-        <h3 className="font-display text-xl font-700 leading-snug text-[#f3ede1]">{t(POLICY.buyersLabel)}</h3>
-        <div>
-          <p className="text-lg leading-relaxed text-[#eef3f6]">{t(POLICY.buyers)}</p>
-          <div className="mt-4">
-            <SourceLinks sources={[POLICY.source]} />
-          </div>
-        </div>
-      </div>
-
-      <div className="tm-pilot-head">
-        <h3 className="font-display text-xl font-700 leading-snug text-[#f3ede1]">{t(POLICY.pilotLabel)}</h3>
-        <ClaimLine id={POLICY.claimId} size="big" />
-      </div>
+      <h2 className="tm-say">{t(POLICY.headline)}</h2>
+      <h3 className="tm-small tm-pilot__label">{t(POLICY.pilotLabel)}</h3>
       <ol className="tm-pilot">
         {POLICY.pilot.map((step) => (
           <li key={t(step)}>{t(step)}</li>
         ))}
       </ol>
-    </section>
+      <ClaimLine id={POLICY.claimId} />
+      <Fold label={t(POLICY.buyersLabel)}>
+        <div className="tm-prose">
+          <p>{t(POLICY.buyers)}</p>
+          <p>
+            <SourceLinks sources={[POLICY.source]} />
+          </p>
+        </div>
+      </Fold>
+    </Scene>
   )
 }

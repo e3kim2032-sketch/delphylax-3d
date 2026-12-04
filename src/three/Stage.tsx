@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import { BoatParts, PinsContext, ThrusterClampsContext, mm, LIDAR_AT, BOAT_S } from '../components/canvas/DelphylaxModel'
-import { Pod } from '../components/canvas/Pod'
+import { Pod, POD_CORAL, POD_ORIENT, usePodGeometry } from '../components/canvas/Pod'
 import type { PartId } from '../data/research'
 import { Sea, CastShadows } from './Sea'
 import type { Look, V3 } from './look'
@@ -176,6 +176,103 @@ export function FloatingBoat({ yaw = -Math.PI / 2, still = false, boatRef, root 
       <Pod boat={boat} control={DOCKED} url={`${root}${POD_FILE}`} />
     </>
   )
+}
+
+/* ------------------------------------------------------------------ */
+/* The Pod on its own: the real CAD file, large, floating                */
+/* ------------------------------------------------------------------ */
+/**
+ * The Delphylax Pod alone on the water, drawn from its own CAD file
+ * (public/models/delphylax_pod.glb) and nothing else. It is shown about as long as the
+ * boat is, so its fin, tail and lettering can be seen; the page says which model this is.
+ */
+export function PodAlone({ still = false, root = './' }: { still?: boolean; root?: string }) {
+  const g = useRef<THREE.Group>(null)
+  const geo = usePodGeometry(`${root}${POD_FILE}`)
+  const skin = useMemo(() => new THREE.MeshPhysicalMaterial({ color: POD_CORAL, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3, envMapIntensity: 0.9 }), [])
+  useFrame(({ clock }) => {
+    const grp = g.current
+    if (!grp) return
+    const t = still ? 0 : clock.elapsedTime
+    grp.position.y = 0.46 + Math.sin(t * 0.9) * 0.03
+    grp.rotation.set(Math.sin(t * 0.55 + 1) * 0.02, -Math.PI / 2, Math.sin(t * 0.7) * 0.03)
+  })
+  return <group ref={g}>{geo && <mesh geometry={geo} material={skin} rotation={POD_ORIENT} scale={BOAT_S * 2.5} castShadow receiveShadow />}</group>
+}
+
+/* ------------------------------------------------------------------ */
+/* Any CAD file on its own (the old versions)                            */
+/* ------------------------------------------------------------------ */
+/**
+ * One of Eddie's own CAD files, drawn as it is: GLB or glTF (with its own materials), or
+ * STL or OBJ (which carry no colour, so they are drawn in one plain light grey: the page
+ * never guesses what colour a version was). The model is centred and scaled to fit the
+ * stage, whatever units its file used, and set on the water. CAD programs write
+ * their files Z-up (Eddie's GLB of the Pod is too), so every file is turned to stand upright.
+ */
+export function CadAlone({ url, still = false }: { url: string; still?: boolean }) {
+  const g = useRef<THREE.Group>(null)
+  const [model, setModel] = useState<THREE.Object3D | null>(null)
+  useEffect(() => {
+    let alive = true
+    const kind = (url.split('.').pop() || '').toLowerCase()
+    const grey = new THREE.MeshStandardMaterial({ color: '#cfd8de', roughness: 0.55, metalness: 0.05 })
+    const load = async (): Promise<THREE.Object3D> => {
+      if (kind === 'stl') {
+        const { STLLoader } = await import('three/examples/jsm/loaders/STLLoader.js')
+        const geo = await new STLLoader().loadAsync(url)
+        geo.computeVertexNormals()
+        const mesh = new THREE.Mesh(geo, grey)
+        mesh.rotation.x = -Math.PI / 2
+        return mesh
+      }
+      if (kind === 'obj') {
+        const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js')
+        const obj = await new OBJLoader().loadAsync(url)
+        obj.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).material = grey
+        })
+        obj.rotation.x = -Math.PI / 2
+        return obj
+      }
+      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+      const scene = (await new GLTFLoader().loadAsync(url)).scene
+      // Eddie's CAD program writes its GLB files Z-up, as it did the Pod's: stand them upright like the others
+      scene.rotation.x = -Math.PI / 2
+      return scene
+    }
+    load()
+      .then((obj) => {
+        if (!alive) return
+        // centre it, stand it on the water, and scale it to fit the stage's window: about the
+        // boat's length across from any side, and never taller than the window shows
+        const holder = new THREE.Group()
+        holder.add(obj)
+        const box = new THREE.Box3().setFromObject(holder)
+        const size = box.getSize(new THREE.Vector3())
+        const mid = box.getCenter(new THREE.Vector3())
+        const k = Math.min(2.1 / Math.max(Math.hypot(size.x, size.z), 1e-6), 1.55 / Math.max(size.y, 1e-6))
+        obj.position.sub(mid)
+        holder.scale.setScalar(k)
+        holder.position.y = (size.y * k) / 2 - 0.04
+        holder.traverse((o) => {
+          o.castShadow = true
+          o.receiveShadow = true
+        })
+        setModel(holder)
+      })
+      .catch((err) => console.warn('A version\'s CAD file did not load:', url, err))
+    return () => {
+      alive = false
+    }
+  }, [url])
+  useFrame(({ clock }) => {
+    if (!g.current) return
+    const t = still ? 0 : clock.elapsedTime
+    g.current.position.y = Math.sin(t * 0.9) * 0.02
+    g.current.rotation.y = still ? 0 : Math.sin(t * 0.25) * 0.1
+  })
+  return <group ref={g}>{model && <primitive object={model} />}</group>
 }
 
 /* ------------------------------------------------------------------ */

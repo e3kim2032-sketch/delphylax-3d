@@ -1,0 +1,67 @@
+/* What src/motion/engine.ts moves. Without the engine (reduced motion) all of it stands still. */
+
+/* ---- the ribbon: a flat coral band, the page's own facts in the headline face ---- */
+.ribbon {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.9rem 0 1.1rem;
+  background: var(--coral);
+  color: #0f1519;
+  pointer-events: none;
+}
+.ribbon__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.ribbon__run {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.42em;
+  padding-right: 0.42em;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 8.4vw, 7.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ribbon__run .mark {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: 0.12em;
+}
+
+/* ---- the two halves of the name ---- */
+[data-part] {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---- the cursor ring: it follows the pointer and opens over anything clickable ---- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #ff8a73;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    background-color 0.25s,
+    border-color 0.25s;
+  will-change: transform;
+}
+.cursor-ring[data-on='1'] {
+  opacity: 0.9;
+}
+.cursor-ring[data-over='1'] {
+  border-color: #f3ede1;
+  background: rgba(255, 138, 115, 0.16);
+}

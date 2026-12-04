@@ -27,6 +27,10 @@ export const SITE = {
     source: tx('Source'),
     sources: tx('Sources'),
     newTab: tx('opens in a new tab'),
+    menu: tx('Menu'),
+    close: tx('Close'),
+    more: tx('Read more'),
+    less: tx('Show less'),
   },
 } as const
 

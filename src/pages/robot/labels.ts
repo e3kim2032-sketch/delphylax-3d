@@ -20,9 +20,34 @@ export const LABELS = {
   part: tx('Part'),
   does: tx('What it does'),
 
+  /** the words of the film's player; none is a fact */
+  film: {
+    rain: tx('Rain'),
+    play: tx('Play'),
+    pause: tx('Pause'),
+    paused: tx('Paused'),
+    soundOn: tx('Sound on'),
+    soundOff: tx('Sound off'),
+    withSound: tx('Play with sound'),
+    again: tx('Watch again'),
+    rows: tx('See every row and its evidence'),
+    close: tx('Close'),
+    chapters: tx('Chapters of the film'),
+    scrub: tx('Scroll to move through the film'),
+  },
+
+  how: {
+    /** the film's counter: "03 of 13" */
+    of: tx('of'),
+    /** the line that opens the full parts list under the film; "{n}" is the number of parts */
+    all: tx('See all {n} parts as a list'),
+  },
+
   proof: {
     /** above the six tallies: they count the rows of the board, nothing else on the page; "{n}" is the number of rows */
     tally: tx('The {n} rows, by stamp'),
+    /** the line that opens the rows; "{n}" is the number of rows */
+    open: tx('See all {n} rows and their evidence'),
   },
 
   pod: {

@@ -4,6 +4,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useSiteStore, type Section } from '../store/useSiteStore'
 import { SECTIONS } from '../data/research'
+import { startMotion } from '../motion/engine'
+import { film } from '../three/film'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -39,7 +41,9 @@ export function useScrollSync() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const lenis = new Lenis({
       lerp: reduce ? 1 : 0.085,
-      wheelMultiplier: 1,
+      // a turn of the wheel moves the page a little less than the browser's own step: the Robot film
+      // is moved through by scrolling, and it must not race past a line
+      wheelMultiplier: 0.72,
       smoothWheel: !reduce,
     })
     lenisInstance = lenis
@@ -47,9 +51,13 @@ export function useScrollSync() {
     const tick = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
+    // the page's own motion runs on the same frame, from the same smooth scroll (never with reduced motion)
+    const stopMotion = reduce ? null : startMotion(() => ({ y: lenis.scroll, v: lenis.velocity }))
 
     const ids = SECTIONS.map((s) => s.id)
     const compute = () => {
+      // as a film, the page's clock sets the scene (src/pages/robot/film/Film.tsx): nothing to work out here
+      if (film.on) return
       const els = ids.map((id) => document.getElementById(id))
       const y = lenis.scroll
       const vh = window.innerHeight
@@ -64,6 +72,9 @@ export function useScrollSync() {
       const progress = sp / (ids.length - 1)
       const depth = SECTIONS[i].depth + (SECTIONS[next].depth - SECTIONS[i].depth) * frac
       setScroll(progress, depth, ids[i])
+      // the header floats on the scene only at the very top of the page
+      const top = y < 30 ? '1' : '0'
+      if (document.documentElement.dataset.top !== top) document.documentElement.dataset.top = top
     }
     lenis.on('scroll', compute)
     compute()
@@ -84,6 +95,7 @@ export function useScrollSync() {
     return () => {
       window.clearTimeout(jump)
       window.removeEventListener('resize', onResize)
+      stopMotion?.()
       gsap.ticker.remove(tick)
       lenis.destroy()
       lenisInstance = null

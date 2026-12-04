@@ -1147,3 +1147,227 @@ html[data-mode='read'] .rb-cost {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Look 2: less on screen at once                                       */
+/* ------------------------------------------------------------------ */
+/* with the live boat, a part's row is its name and stamp until it is chosen (a click rings it on the boat) */
+@media (min-width: 640px) {
+  .rb-how[data-live='true'] .rb-part[data-click='true'] .rb-part-more {
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      margin-top 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s;
+  }
+  .rb-how[data-live='true'] .rb-part[data-click='true'][data-on='true'] .rb-part-more,
+  .rb-how[data-live='true'] .rb-part[data-click='true']:focus-within .rb-part-more {
+    max-height: 18rem;
+    margin-top: 0.5rem;
+    opacity: 1;
+  }
+}
+/* the folded lists keep the section's own measure */
+.rb-problem .fold,
+.rb-band .fold {
+  margin-top: 2rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Look 2: "How it works" as a film (wide screens, live boat)            */
+/* ------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  /* tall enough to scroll through thirteen parts; the words and the caption stay on screen */
+  .rb-how[data-film='true'] {
+    min-height: calc(100svh + 13 * 44vh);
+  }
+  .rb-how[data-film='true'] .rb-how__panel {
+    position: sticky;
+    top: 6.75rem;
+    align-self: start;
+    max-height: calc(100svh - 7.5rem);
+    margin: 6.75rem 0 2rem;
+    padding: 0 5rem 0 0;
+    border: 0;
+    background: none;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .rb-how[data-film='true'] .rb-how__panel::-webkit-scrollbar {
+    display: none;
+  }
+  /* the caption stands on a soft dark ground that fades out towards the boat */
+  .rb-film {
+    position: relative;
+    padding: 1.5rem 0 1.25rem 1.5rem;
+  }
+  .rb-film::before {
+    content: '';
+    position: absolute;
+    inset: -3rem -5rem -3rem -6rem;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 62% 45%, rgba(10, 15, 19, 0.9) 0%, rgba(10, 15, 19, 0.74) 46%, rgba(10, 15, 19, 0) 76%);
+  }
+  .rb-film__n {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    color: #c9d3da;
+  }
+  .rb-film__n b {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #ff8a73;
+  }
+  .rb-film__n span {
+    font-size: 1.0625rem;
+  }
+  .rb-film__card {
+    display: grid;
+    justify-items: start;
+    gap: 0.55rem;
+    min-height: 16.5rem;
+    margin-top: 0.6rem;
+    align-content: start;
+  }
+  .rb-film__name {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #f3ede1;
+  }
+  .rb-film__does {
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: #eef3f6;
+  }
+  .rb-film__ev {
+    font-size: 1rem;
+    line-height: 1.45;
+    color: #c3ced6;
+  }
+  /* thirteen ticks: where the film is */
+  .rb-film__ticks {
+    display: flex;
+    gap: 4px;
+    margin-top: 1rem;
+  }
+  .rb-film__ticks i {
+    flex: 1;
+    height: 3px;
+    background: rgba(243, 237, 225, 0.2);
+    transition: background-color 0.3s;
+  }
+  .rb-film__ticks i[data-on='true'] {
+    background: #ff8a73;
+  }
+  .rb-how[data-film='true'] .fold {
+    margin: 0.75rem 0 0 1.5rem;
+  }
+  .rb-how[data-film='true'] .fold__in {
+    background: rgba(11, 16, 20, 0.96);
+    padding-inline: 1rem;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* each new part rises into the caption */
+  .rb-film__card > * {
+    animation: rb-film-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .rb-film__card > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .rb-film__card > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .rb-film__card > :nth-child(n + 4) {
+    animation-delay: 0.15s;
+  }
+  @keyframes rb-film-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.1rem);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Look 2: the Problem's headline comes out of the murk                  */
+/* "Flood water hides what is in it": the words start hidden, and a      */
+/* searchlight sweep finds them. They end sharp and stay sharp.          */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .rb-problem h2 {
+    position: relative;
+  }
+  .rb-problem h2.rv {
+    clip-path: none;
+    transform: none;
+    filter: blur(16px);
+    opacity: 0.14;
+  }
+  .rb-problem h2.rv.rv-in {
+    clip-path: none;
+    filter: blur(0);
+    opacity: 1;
+    transition:
+      filter 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+      opacity 1.4s ease-out 0.25s;
+  }
+  .rb-problem h2.rv::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 34%;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 241, 194, 0) 0%, rgba(255, 241, 194, 0.5) 50%, rgba(255, 241, 194, 0) 100%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transform: translateX(-130%);
+  }
+  .rb-problem h2.rv.rv-in::after {
+    animation: rb-sweep 1.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+  }
+  @keyframes rb-sweep {
+    0% {
+      opacity: 0;
+      transform: translateX(-130%);
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(330%);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Look 2: the cost is one flat coral band, the total very large         */
+/* ------------------------------------------------------------------ */
+.rb-cost .rb-cost__band {
+  background: #e8654f;
+}
+.rb-cost .rb-cost__band :is(h2, p, a, span, small, li) {
+  color: #0f1519;
+  text-decoration-color: currentColor;
+}
+.rb-cost .rb-cost__total {
+  font-size: clamp(2.8rem, 7.4vw, 7rem);
+  line-height: 0.98;
+}

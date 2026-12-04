@@ -2,8 +2,9 @@ import { tx, type Text } from './text'
 import type { Source } from './problem'
 
 /**
- * Team page content. First names only: no last names, school, ages, emails or faces.
- * Photos are hands and hardware only; `photo: null` draws a "photo coming" slot.
+ * Team page content. First names only: no last names, school, ages or emails.
+ * Since Dec 4, 2026 a member's photo may show their face, on this page only, and only a
+ * real photo Eddie supplies; `photo: null` draws a "photo coming" slot.
  *
  * `owns` and `secondTry` are filled only from what the team has already said. Where a
  * member has not answered yet (docs/site-v2/fill-in.md), the field is null or short,
@@ -19,7 +20,7 @@ export interface Member {
   shows: { label: Text; href: string }[]
   /** one thing that went wrong in their part, and what they changed */
   secondTry: { wrong: Text; changed: Text; failureId: string | null } | null
-  /** hands-only work photo: public/photos/team/<id>-hands.jpg */
+  /** the member's photo: public/photos/team/<id>.jpg */
   photo: { file: string; alt: Text } | null
 }
 
@@ -32,7 +33,7 @@ export const TEAM = {
   wentWrong: tx('What went wrong'),
   changed: tx('What I changed'),
   by: tx('By'),
-  photoSlot: tx('Hands-at-work photo coming'),
+  photoSlot: tx('Photo coming'),
 } as const
 
 export const MEMBERS: Member[] = [

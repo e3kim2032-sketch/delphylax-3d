@@ -89,6 +89,22 @@ export const HiddenPinsContext = createContext<ReadonlySet<PartId>>(new Set())
  * its base with brackets instead (BRIEF.md section 8).
  */
 export const ThrusterClampsContext = createContext(true)
+/**
+ * Opt-in: a page may hand the boat an aim point for its searchlights (src/three/beam.ts).
+ * The boat then turns its lamps towards that point and reports where the lamps are.
+ * Without it (the default, and the pitch) the lamps point straight ahead as before.
+ */
+export interface SearchlightAim {
+  x: number
+  z: number
+  ox: number
+  oz: number
+  fx: number
+  fz: number
+  power: number
+  ready: boolean
+}
+export const SearchlightAimContext = createContext<SearchlightAim | null>(null)
 
 function Pin(props: { id: PartId; at: [number, number, number] }) {
   const on = useContext(PinsContext)
@@ -368,6 +384,9 @@ export const LIDAR_AT: [number, number, number] = [0, -98, 198]
 /** how far the electronics lift out of the box in the exploded view (scene units) */
 const LIFT = 0.93
 
+/** midway between the two searchlights, in the cabin's own coordinates */
+const LAMPS_AT = mm(0, -195, 141)
+
 function DeckAndCabin({ m }: { m: Mats }) {
   const deck = useMemo(deckGeometry, [])
   const shell = useMemo(shellGeometry, [])
@@ -375,6 +394,9 @@ function DeckAndCabin({ m }: { m: Mats }) {
   const lightsMat = useRef<THREE.MeshBasicMaterial>(null)
   const spotL = useRef<THREE.SpotLight>(null)
   const spotR = useRef<THREE.SpotLight>(null)
+  const aim = useContext(SearchlightAimContext)
+  const aimA = useMemo(() => new THREE.Vector3(), [])
+  const aimB = useMemo(() => new THREE.Vector3(), [])
   const target = useMemo(() => {
     const o = new THREE.Object3D()
     o.position.set(0, -0.3, -4)
@@ -387,6 +409,28 @@ function DeckAndCabin({ m }: { m: Mats }) {
       c.lerp(on ? new THREE.Color('#fff4c2') : new THREE.Color('#3a3a30'), 1 - Math.exp(-dt * 6))
     }
     for (const s of [spotL.current, spotR.current]) if (s) s.intensity = THREE.MathUtils.lerp(s.intensity, on * 14, 1 - Math.exp(-dt * 6))
+    const p = target.parent
+    if (aim && p) {
+      // where the lamps are and which way the bow faces, in the world
+      p.localToWorld(aimA.set(...LAMPS_AT))
+      p.localToWorld(aimB.set(0, -0.3, -4))
+      const fx = aimB.x - aimA.x
+      const fz = aimB.z - aimA.z
+      const fl = Math.hypot(fx, fz) || 1
+      aim.ox = aimA.x
+      aim.oz = aimA.z
+      aim.fx = fx / fl
+      aim.fz = fz / fl
+      if (!aim.ready) {
+        aim.x = aimB.x
+        aim.z = aimB.z
+        aim.ready = true
+      }
+      aim.power = (spotL.current?.intensity ?? 0) / 14
+      // turn the lamps towards the aim point
+      p.worldToLocal(aimB.set(aim.x, 0.02, aim.z))
+      target.position.lerp(aimB, 1 - Math.exp(-dt * 8))
+    }
   })
   return (
     <>

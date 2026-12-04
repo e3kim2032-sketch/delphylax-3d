@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { HOW, type HowPart } from '../../data/robot'
 import { PROOF_BOARD } from '../../data/status'
@@ -6,7 +6,7 @@ import { PARTS_LEGEND, type PartId } from '../../data/research'
 import { SITE } from '../../data/site'
 import { AS_OF_LABEL, claim } from '../../data/derive'
 import { t } from '../../data/text'
-import { Stamp } from '../../ui'
+import { Fold, Stamp } from '../../ui'
 import { useSiteStore, useLive3d } from '../../store/useSiteStore'
 import { SectionHead } from './SectionHead'
 import { FailureLinks } from './FailureLinks'
@@ -139,9 +139,93 @@ function PartRow({ part, index, live3d, narrow }: { part: HowPart; index: number
  * The list says its date once, at its top. In Read mode there is no model, so the
  * switches go and the list reads as plain rows in two columns.
  */
+const REDUCED = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+function useWide() {
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const on = () => setWide(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return wide
+}
+
+/**
+ * THE FILM. On a wide screen with the live boat, this section plays as you scroll: the
+ * boat comes apart, and then one part at a time is ringed on the model while its name,
+ * its stamp and what it does stand beside it. `index` is the part on screen.
+ * The words are the same ones the list has; the full list is one line below, folded.
+ */
+function Film({ index }: { index: number }) {
+  const part = HOW.parts[index]
+  const c = claim(part.claimId)
+  const count = HOW.parts.length
+  return (
+    <div className="rb-film">
+      <p className="rb-film__n">
+        <b>{String(index + 1).padStart(2, '0')}</b>
+        <span>
+          {t(LABELS.how.of)} {count}
+        </span>
+      </p>
+      {/* the key restarts the rise for each new part */}
+      <div className="rb-film__card" key={part.id}>
+        <h3 className="rb-film__name">{t(part.name)}</h3>
+        <Stamp kind="proof" value={c.stamp} date={c.date} plain />
+        <p className="rb-film__does">{t(part.does)}</p>
+        <p className="rb-film__ev">{t(c.evidence)}</p>
+        <FailureLinks ids={c.failureIds} className="rb-fail--row" />
+      </div>
+      <div className="rb-film__ticks" aria-hidden>
+        {HOW.parts.map((p, i) => (
+          <i key={p.id} data-on={i <= index} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function HowItWorks() {
   const live3d = useLive3d()
   const narrow = useNarrow()
+  const wide = useWide()
+  const film = live3d && wide && !REDUCED
+  const root = useRef<HTMLElement>(null)
+  const [index, setIndex] = useState(0)
+  // the film: where the page is in this section decides which part is on screen
+  useEffect(() => {
+    const el = root.current
+    if (!film || !el) return
+    let last = -1
+    let inside = false
+    const onScroll = () => {
+      const r = el.getBoundingClientRect()
+      const span = r.height - window.innerHeight
+      if (span <= 0) return
+      const p = -r.top / span
+      const st = useSiteStore.getState()
+      const now = p > 0.01 && p < 1
+      // entering the section takes the boat apart, once; the reader's own button still works after that
+      if (now && !inside && st.section === 'how') st.toggleExploded(true)
+      inside = now
+      if (!now) {
+        last = -1
+        return
+      }
+      const count = HOW.parts.length
+      const i = Math.min(count - 1, Math.max(0, Math.floor(((p - 0.06) / 0.9) * count)))
+      if (i === last) return
+      last = i
+      setIndex(i)
+      st.selectPart(pinOf(HOW.parts[i])?.id ?? null)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [film])
+
   const explodedOn = useSiteStore((s) => s.explodedOn)
   const toggleExploded = useSiteStore((s) => s.toggleExploded)
   const lights = useSiteStore((s) => s.lights)
@@ -154,7 +238,7 @@ export function HowItWorks() {
   }
 
   return (
-    <section id="how" className="rb-how" data-live={live3d}>
+    <section id="how" ref={root} className="rb-how" data-live={live3d} data-film={film}>
       <div className="rb-how__side">
         <div className="rb-side">
           <SectionHead text={t(HOW.headline).replace('{n}', String(HOW.parts.length))} accent="first" className="lg:!text-[2rem] xl:!text-[2.4rem]" />
@@ -176,20 +260,44 @@ export function HowItWorks() {
       </div>
 
       <div className="rb-how__panel">
-        <p className="rb-how__asof">
-          {t(SITE.factsAsOf)} <time dateTime={SITE.asOf}>{AS_OF_LABEL}</time>
-        </p>
-        <div className="rb-how__cols">
-          <span className="label">
-            {t(LABELS.part)} · {t(LABELS.does)}
-          </span>
-          <span className="label">{t(HOW.proofLabel)}</span>
-        </div>
-        <ol className={live3d ? undefined : 'rb-parts--wide'}>
-          {HOW.parts.map((part, i) => (
-            <PartRow key={part.id} part={part} index={i} live3d={live3d} narrow={narrow} />
-          ))}
-        </ol>
+        {film ? (
+          <>
+            <Film index={index} />
+            <Fold label={t(LABELS.how.all).replace('{n}', String(HOW.parts.length))}>
+            <p className="rb-how__asof">
+              {t(SITE.factsAsOf)} <time dateTime={SITE.asOf}>{AS_OF_LABEL}</time>
+            </p>
+            <div className="rb-how__cols">
+              <span className="label">
+                {t(LABELS.part)} · {t(LABELS.does)}
+              </span>
+              <span className="label">{t(HOW.proofLabel)}</span>
+            </div>
+            <ol className={live3d ? undefined : 'rb-parts--wide'}>
+              {HOW.parts.map((part, i) => (
+                <PartRow key={part.id} part={part} index={i} live3d={live3d} narrow={narrow} />
+              ))}
+            </ol>
+            </Fold>
+          </>
+        ) : (
+          <>
+            <p className="rb-how__asof">
+              {t(SITE.factsAsOf)} <time dateTime={SITE.asOf}>{AS_OF_LABEL}</time>
+            </p>
+            <div className="rb-how__cols">
+              <span className="label">
+                {t(LABELS.part)} · {t(LABELS.does)}
+              </span>
+              <span className="label">{t(HOW.proofLabel)}</span>
+            </div>
+            <ol className={live3d ? undefined : 'rb-parts--wide'}>
+              {HOW.parts.map((part, i) => (
+                <PartRow key={part.id} part={part} index={i} live3d={live3d} narrow={narrow} />
+              ))}
+            </ol>
+          </>
+        )}
       </div>
     </section>
   )

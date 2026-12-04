@@ -7,10 +7,15 @@ import { Fvi } from './Fvi'
 import { Policy } from './Policy'
 import './team-navy.css'
 
-/** The Team page: head, the crew list, one real loop, who we talked to, Luna's block, Minnie's block. The end mark is in the shared footer. No 3D, no cards. */
+/**
+ * The Team page, as a run of full-window scenes (look 2): the head, one scene per member,
+ * one real loop that scrolls sideways, what the fire station told us, Luna's block,
+ * Minnie's block. Each scene is one flat colour with one statement; the detail is folded
+ * away until the reader opens it. No 3D.
+ */
 export function TeamPage() {
   return (
-    <Page id="team">
+    <Page id="team" bare>
       <Hero />
       <Members />
       <Loop />

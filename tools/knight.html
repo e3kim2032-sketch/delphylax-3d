@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Delphylax: the knight (development tool)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; font: 14px system-ui; }
+      body[data-on='navy'] { background: #0d1318; }
+      body[data-on='coral'] { background: #e8654f; }
+      body[data-on='paper'] { background: #f6f0e4; }
+      #stage { display: flex; gap: 40px; align-items: center; padding: 40px; }
+      /* the same geometry as .crest in src/ui/navy.css: a box 1em wide, the picture wider than the box */
+      .crest { position: relative; display: inline-block; width: 1em; aspect-ratio: 1.72 / 2.36; flex: none; }
+      .crest canvas { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; }
+      .crest[data-box] { outline: 1px dashed rgba(128, 128, 128, 0.6); }
+    </style>
+  </head>
+  <body>
+    <!-- Development only: the 3D knight on its own, to look at and to save its still
+         picture (public/knight/knight.webp). It is not part of the built site.
+           /tools/knight.html                 three sizes, alive, on navy
+           /tools/knight.html?on=coral        on coral, paper, or nothing (transparent)
+           /tools/knight.html?still=1&size=520   one still, at rest, on nothing -->
+    <div id="stage"></div>
+    <script type="module" src="/src/tools/knight.ts"></script>
+  </body>
+</html>

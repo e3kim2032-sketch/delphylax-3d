@@ -1,0 +1,310 @@
+/*
+  The menu: the four pages on a wheel in the headline face, over a full-window picture of
+  the page in the middle of the wheel, with the dolphin beside it and one figure from that
+  page at the right.
+*/
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 11px) / 100% 1.5px no-repeat;
+}
+header .menu-button {
+  color: #fff;
+  background-image: linear-gradient(var(--coral), var(--coral));
+  background-size: 100% 2px;
+}
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: 0 1rem 1.25rem;
+  background: #0f1519;
+  color: #f3ede1;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+/* the pictures: all four stacked, the current one faded up and drifting slowly */
+.menu__bgs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.menu__bgs i {
+  position: absolute;
+  /* larger than the window, so the soft edge of the blur is out of sight */
+  inset: -3rem;
+  background: center / cover no-repeat;
+  /* out of focus: the picture is the place, the words are what you read */
+  filter: blur(9px) saturate(0.92);
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 0.7s ease,
+    transform 6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu__bgs i[data-on='true'] {
+  opacity: 1;
+  transform: scale(1);
+}
+/* dark towards the wheel and the foot, so the words always read */
+.menu__bgs::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 15, 19, 0.82) 0%, rgba(10, 15, 19, 0.46) 48%, rgba(10, 15, 19, 0.34) 100%),
+    linear-gradient(0deg, rgba(10, 15, 19, 0.85) 0%, rgba(10, 15, 19, 0) 34%);
+}
+.menu__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.menu__mark {
+  font-size: clamp(4.25rem, 9vw, 8.5rem);
+}
+.menu__wheel {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  cursor: grab;
+  /* the list fades out towards the top and the foot of the sheet */
+  mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 76%, transparent 100%);
+}
+.menu__list {
+  will-change: transform;
+}
+.menu__list a {
+  display: block;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 10.5vw, 7.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #f3ede1;
+  opacity: 0.3;
+  user-select: none;
+  will-change: transform, opacity;
+}
+/* the keyboard's place is shown by a coral rule under the word, not a box around it */
+.menu__list a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: #ff8a73;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.12em;
+}
+/* one figure from the page in the middle of the wheel */
+.menu__figure {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  max-width: 34rem;
+}
+.menu__figure b {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: #ff8a73;
+}
+.menu__figure p {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #e7edf1;
+}
+.menu__meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #c9d3da;
+}
+/* reduced motion: the four pages as a plain list, the page you are on in full ink */
+.menu[data-still='true'] .menu__wheel {
+  display: flex;
+  align-items: center;
+  mask-image: none;
+  -webkit-mask-image: none;
+  cursor: auto;
+}
+.menu[data-still='true'] .menu__list a[aria-current='page'] {
+  opacity: 1;
+}
+@media (min-width: 640px) {
+  .menu {
+    padding: 0 1.5rem 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .menu {
+    grid-template-columns: auto 1fr minmax(0, 24rem);
+    grid-template-rows: auto 1fr auto;
+    padding: 0 5rem 2rem;
+  }
+  /* wide: the figure stands at the right of the wheel, as large as a headline */
+  .menu__figure {
+    grid-column: 3;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .menu__figure b {
+    font-size: clamp(6rem, 11vw, 10rem);
+  }
+  .menu__figure p {
+    font-size: 1.125rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the sheet rises from the foot of the window */
+  .menu {
+    animation: menu-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .menu__list,
+  .menu__mark,
+  .menu__meta {
+    animation: menu-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+  /* a new figure rises in each time the wheel settles on another page */
+  .menu__figure > * {
+    animation: menu-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .menu__figure > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  @keyframes menu-in {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes menu-rise {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+  }
+}
+
+/* ---- the dolphin at the edge of the window, and the shot that opens the menu ---- */
+.menu-dolphin {
+  display: none;
+}
+.menu-shot {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: #e8654f;
+  clip-path: inset(50% 100% 50% 0);
+}
+@media (min-width: 1024px) {
+  .menu-dolphin {
+    position: fixed;
+    left: 0.45rem;
+    top: 50%;
+    z-index: 40;
+    display: block;
+    font-size: 4.1rem;
+    line-height: 0;
+    cursor: pointer;
+    transform: translate(0, -50%);
+    transition: filter 0.3s;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  }
+  html[data-menu='open'] .menu-dolphin {
+    visibility: hidden;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* it bobs like something floating, and rears a little when pointed at */
+  .menu-dolphin .crest {
+    animation: dolphin-bob 4.2s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .menu-dolphin:hover .crest {
+    animation-play-state: paused;
+    transform: translateY(-6px) scale(1.1);
+  }
+  /* straight up and down, like something floating: no rocking from side to side */
+  @keyframes dolphin-bob {
+    0%,
+    100% {
+      transform: translateY(-5px);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+  /* opened by the shot, the menu is simply there under the coral as it clears */
+  .menu {
+    animation: none;
+  }
+}
+
+/* ---- the flood and the shield: what rushes at the crest when the menu opens ---- */
+.menu-surge,
+.menu-ring,
+.menu-drop {
+  position: fixed;
+  z-index: 91;
+  pointer-events: none;
+}
+/*
+  The surge: a long tongue of flood water, thick and foaming at its head (the left end,
+  which strikes the shield) and thinning to nothing behind. Its colours are the scene's
+  own water and the blue of the boat's light strip.
+*/
+.menu-surge {
+  height: 46px;
+  transform-origin: 0 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(90deg, #f1f9ff 0%, #bfe2f6 7%, #6fb4dd 22%, #2f78a8 52%, rgba(29, 79, 115, 0) 100%);
+  /* a rounded, curling head, then a body that narrows in two uneven steps like running water */
+  clip-path: polygon(0 52%, 1.5% 30%, 5% 12%, 11% 3%, 20% 8%, 32% 20%, 48% 16%, 66% 30%, 84% 38%, 100% 47%, 100% 53%, 84% 60%, 66% 68%, 48% 82%, 32% 78%, 20% 92%, 11% 97%, 5% 88%, 1.5% 72%);
+  filter: drop-shadow(0 0 14px rgba(143, 195, 230, 0.7));
+}
+/* where it breaks: rings spreading on water */
+.menu-ring {
+  width: 78px;
+  height: 78px;
+  border: 2.5px solid #dff1fb;
+  border-radius: 50%;
+  box-shadow:
+    0 0 22px 4px rgba(143, 195, 230, 0.65),
+    inset 0 0 16px rgba(143, 195, 230, 0.5);
+}
+/* spray */
+.menu-drop {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #cfe9f8 38%, #6fb4dd 100%);
+}

@@ -6,7 +6,8 @@ import { PhotoSlot } from '../../ui'
 import { FailureGroups } from './FailureGroups'
 import { fill } from './fill'
 import { LABELS } from './labels'
-import { useJourney } from './state'
+import models from 'virtual:models'
+import { cadOf, useJourney } from './state'
 
 /** a date line that is a sentence ("Renamed Nov 4, 2026. Build started Nov 5.") or has no number in it ("Date not recorded") is words, not a date */
 const isSentence = (label: string): boolean => /\.\s|\.$/.test(label) || !/\d/.test(label)
@@ -21,7 +22,8 @@ const isSentence = (label: string): boolean => /\.\s|\.$/.test(label) || !/\d/.t
  * started by that day.
  */
 export function VersionCard({ version: v, latest }: { version: Version; latest: boolean }) {
-  const { day } = useJourney()
+  const { day, model, showModel } = useJourney()
+  const cad = cadOf(v.id, models)
   const later = v.from !== null && v.from > day
   return (
     <section id={`v-${v.id}`} className="jr-version" data-kind={v.kind ?? undefined} data-later={later} data-latest={latest}>
@@ -40,11 +42,18 @@ export function VersionCard({ version: v, latest }: { version: Version; latest: 
             </dl>
           )}
           {v.picture ? (
-            <div className="jr-photo">
+            <figure className="jr-photo">
               <PhotoSlot picture={v.picture} slot={JOURNEY.photoSlot} />
-            </div>
-          ) : (
+              {v.picture.caption && <figcaption>{t(v.picture.caption)}</figcaption>}
+            </figure>
+          ) : cad ? null : (
             <p className="jr-nophoto">{t(JOURNEY.photoSlot)}</p>
+          )}
+          {/* Eddie's own CAD file for this version, when there is one: it goes on the 3D stage */}
+          {cad && (
+            <button type="button" className="jr-cad" aria-pressed={model === cad} onClick={() => showModel(cad)}>
+              {t(LABELS.seeIn3d)}
+            </button>
           )}
         </div>
       </div>

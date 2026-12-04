@@ -1,6 +1,6 @@
 import { PROBLEM } from '../../data/problem'
 import { t } from '../../data/text'
-import { SourceLinks } from '../../ui'
+import { Fold, SourceLinks } from '../../ui'
 import { SectionShell } from '../../components/ui/primitives'
 import { SectionHead } from './SectionHead'
 import { LABELS } from './labels'
@@ -57,26 +57,28 @@ export function Problem() {
           <div className="rb-problem__said">
             <p className="rb-problem__text">{t(PROBLEM.text)}</p>
             <p className="rb-problem__note">{t(PROBLEM.textNote)}</p>
-            <p className="rb-problem__why">{t(PROBLEM.why)}</p>
           </div>
         </div>
 
-        <h3 className="rb-problem__floods">{t(PROBLEM.floodsLabel)}</h3>
-        <ol className="rb-floods">
-          {PROBLEM.floods.map((flood) => (
-            <li key={t(flood.date)}>
-              <time>{t(flood.date)}</time>
-              <h4>{t(flood.place)}</h4>
-              <div>
-                <p>{t(flood.what)}</p>
-                <p className="rb-floods__src">
-                  <SourceLinks sources={flood.sources} />
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="rb-problem__limit">{t(PROBLEM.limit)}</p>
+        {/* the three floods are kept, folded under their own heading: less on screen at once */}
+        <Fold label={t(PROBLEM.floodsLabel)}>
+          <p className="rb-problem__why">{t(PROBLEM.why)}</p>
+          <ol className="rb-floods">
+            {PROBLEM.floods.map((flood) => (
+              <li key={t(flood.date)}>
+                <time>{t(flood.date)}</time>
+                <h4>{t(flood.place)}</h4>
+                <div>
+                  <p>{t(flood.what)}</p>
+                  <p className="rb-floods__src">
+                    <SourceLinks sources={flood.sources} />
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="rb-problem__limit">{t(PROBLEM.limit)}</p>
+        </Fold>
       </div>
     </SectionShell>
   )

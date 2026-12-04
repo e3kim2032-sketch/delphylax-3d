@@ -157,3 +157,96 @@ live picture), `lights.jpg`, `pod.jpg` (the real Pod, glued and sealed).
 5. **Interviews:** the old Team page listed "Fire station interviews" under your name. Is that right? Which visit, and when?
 6. **Photo:** `public/photos/team/luna-hands.jpg`, hands at work only.
 7. **Where your work shows:** which parts of the site should link to you? (My guess: the FVI block and the problem section.)
+
+
+### Photos of the parts, for the Materials page (asked for on Dec 4, 2026)
+
+Real photos only: your own photo of the actual part, on your desk or on the robot. Not a
+picture from a shop page (those are someone else's). Put each one in
+`public/photos/materials/`, named after the part's id below, as `.jpg`, `.png` or `.webp`.
+A photo shows up beside its line on the receipt as soon as the file is there (restart the
+dev server once). A part with no photo simply shows none.
+
+- `pvc-pipe.jpg`
+- `deck-sheet.jpg`
+- `cabin-box.jpg`
+- `cable-glands.jpg`
+- `spray-foam.jpg`
+- `epoxy.jpg`
+- `sealant.jpg`
+- `velcro.jpg`
+- `reflective-tape.jpg`
+- `thrusters.jpg`
+- `thruster-brackets.jpg`
+- `escs.jpg`
+- `battery.jpg`
+- `wires-fuse.jpg`
+- `converter.jpg`
+- `controller.jpg`
+- `esp32-1.jpg`
+- `esp32-2.jpg`
+- `terminal-board.jpg`
+- `wago.jpg`
+- `heat-camera.jpg`
+- `leak-sensor.jpg`
+- `lidar.jpg`
+- `fish-finder.jpg`
+- `sen0599.jpg`
+- `deeper.jpg`
+- `tilt-sensor.jpg`
+- `gps.jpg`
+- `compass.jpg`
+- `microphone.jpg`
+- `searchlights.jpg`
+- `light-strips.jpg`
+- `amplifier.jpg`
+- `speaker.jpg`
+- `pod.jpg`
+- `servo.jpg`
+- `rescue-ring.jpg`
+- `glow-markers.jpg`
+- `sinkers.jpg`
+- `bolt-kit.jpg`
+- `pipe-clamps.jpg`
+- `thruster-clamps.jpg`
+- `charger.jpg`
+- `print-nose.jpg`
+- `print-tail.jpg`
+- `print-rack.jpg`
+- `print-disc.jpg`
+- `print-fin.jpg`
+- `print-holder.jpg`
+- `print-shroud.jpg`
+- `print-shell.jpg`
+- `print-reprint.jpg`
+
+Team photos go in `public/photos/team/` as `eddie.jpg`, `minnie.jpg`, `luna.jpg`; tell
+Claude when they are there, because each one needs a line of alt text in `team.ts`.
+
+
+### CAD files of the old versions (asked for on Dec 4, 2026)
+
+Put each file in `public/models/versions/`, named after the version, as `.glb`, `.stl` or
+`.obj` (export from your CAD program; STEP and F3D files cannot be drawn in a browser):
+
+- `floodscout-v1`, `floodscout-v2`, `floodscout-v4`, `floodscout-v7`, `floodscout-rebuild`,
+  `folding-scout`, `floodscout-kit`, `mudsight`, `delphylax`
+
+For example `public/models/versions/floodscout-v1.stl`. Restart the dev server once, and the
+model appears on the Journey page's 3D stage and on that version's card. STL and OBJ files
+have no colour, so they are drawn in plain light grey.
+
+
+### From the CAD collection's README (asked on Dec 4, 2026)
+
+Your README says three things the site does not say yet. Tell Claude which are right, and
+the date for each, and the receipt and the failure list will be updated:
+
+- The marker dropper was removed (marker rack, marker disc, marker shroud, servo, glow
+  markers, sinkers). When? Was it dropped for good or set aside?
+- The fish-finder sonar holder is "backup only".
+- The Pod supports were replaced by a "hang release" (Dec 4). Is `Pod_hang_release_Dec4.png`
+  a picture you want on the site, and is the hang release built or planned?
+
+The knight's still pictures (`public/knight/knight.webp`, `knight-sit.webp`) are made from
+the 3D model with `tools/knight.html`. If the model changes, they must be made again.

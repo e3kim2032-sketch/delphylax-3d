@@ -6,6 +6,7 @@ import { Page, ReadModeButton } from '../../ui'
 import { Counter } from './Counter'
 import { Dial } from './Dial'
 import { Legend } from './Legend'
+import { Parts } from './Parts'
 import { StagePanel } from './StagePanel'
 import { Timeline } from './Timeline'
 import { JourneyContext, type JourneyState } from './state'
@@ -68,7 +69,25 @@ export function JourneyPage() {
     stage.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }, [])
 
-  const state = useMemo<JourneyState>(() => ({ chosen, choose, showOnBoat, day: addDays(DIAL.start, index) }), [chosen, choose, showOnBoat, index])
+  // what is on the 3D stage: the boat, the Pod, or a version's own CAD file. Choosing a failure brings the boat back.
+  const [model, setModel] = useState('boat')
+  const [seenChosen, setSeenChosen] = useState(chosen)
+  if (seenChosen !== chosen) {
+    setSeenChosen(chosen)
+    if (chosen && model !== 'boat') setModel('boat')
+  }
+  const showModel = useCallback((next: string) => {
+    setModel(next)
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    stage.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }, [])
+
+  // dev only: lets a test put any file on the stage (tools and checks; nothing on the page uses it)
+  useEffect(() => {
+    if (import.meta.env.DEV) (window as unknown as { __journey?: unknown }).__journey = { showModel }
+  }, [showModel])
+
+  const state = useMemo<JourneyState>(() => ({ chosen, choose, showOnBoat, day: addDays(DIAL.start, index), model, showModel }), [chosen, choose, showOnBoat, index, model, showModel])
 
   return (
     <Page id="journey" bare actions={<ReadModeButton />}>
@@ -78,6 +97,7 @@ export function JourneyPage() {
           <Dial index={index} onChange={setIndex} />
           <StagePanel panelRef={stage} />
           <Timeline />
+          <Parts />
           <Legend />
         </div>
       </JourneyContext.Provider>

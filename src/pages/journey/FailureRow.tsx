@@ -1,3 +1,4 @@
+import { cadModel, cadOfFailure } from '../../data/cad'
 import { Fragment } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { fmtDate } from '../../data/derive'
@@ -42,10 +43,11 @@ function RingGlyph() {
  * with no recorded day is never dimmed.
  */
 export function FailureRow({ failure: f }: { failure: Failure }) {
-  const { chosen, choose, showOnBoat, day } = useJourney()
+  const { chosen, choose, showOnBoat, showModel, day } = useJourney()
   const live3d = useLive3d()
   const on = chosen === f.id
   const part = partOf(f.id)
+  const cads = cadOfFailure(f.id)
   const later = f.date !== null && f.date > day
   const all: { key: string; label: Text; value: Text | null }[] = [
     { key: 'tried', label: JOURNEY.lines.tried, value: f.tried },
@@ -123,6 +125,24 @@ export function FailureRow({ failure: f }: { failure: Failure }) {
               ),
           )}
         </dl>
+        {/* the part's own CAD file, when Eddie has supplied one: it goes on the 3D stage */}
+        {on && live3d && cads.length > 0 && (
+          <div className="jr-row__cads">
+            <span>{t(LABELS.partIn3d)}</span>
+            {cads.map((p) => (
+              <button
+                type="button"
+                key={p.id}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  showModel(cadModel(p.id))
+                }}
+              >
+                {t(p.name)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   )

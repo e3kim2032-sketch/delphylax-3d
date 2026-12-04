@@ -998,3 +998,16 @@
     font-size: 0.8125rem;
   }
 }
+
+/* look 2: every group is folded to its heading row until it is opened, on every screen */
+@media (min-width: 640px) {
+  .mt-column {
+    gap: 0;
+  }
+  .mt-group-head {
+    padding-block: 0.6rem;
+  }
+  .mt-lines:not([hidden]) {
+    margin-bottom: 1.75rem;
+  }
+}

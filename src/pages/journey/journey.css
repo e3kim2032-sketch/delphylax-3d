@@ -20,6 +20,7 @@
   margin-top: 1.5rem;
 }
 .jr-timeline,
+.jr-parts,
 .jr-legend {
   margin-top: 3.5rem;
 }
@@ -44,11 +45,14 @@
   .jr-timeline {
     grid-area: 3 / 1;
   }
-  .jr-legend {
+  .jr-parts {
     grid-area: 4 / 1;
   }
+  .jr-legend {
+    grid-area: 5 / 1;
+  }
   .jr-stage {
-    grid-area: 1 / 2 / span 4;
+    grid-area: 1 / 2 / span 5;
     margin-top: 0;
   }
   /* Read mode: no boat, so the list gets the width and the part is named in a narrow card */
@@ -1002,4 +1006,154 @@ input[type='range'].jr-range:focus-visible::-webkit-slider-thumb {
   input[type='range'].jr-range::-webkit-slider-thumb {
     transition: none;
   }
+}
+
+/* ---- look 2: the stage is not a box, and it can show either 3D model ---- */
+.jr-stage__panel {
+  border: 0;
+  border-radius: 0;
+}
+.jr-stage__models {
+  display: inline-flex;
+  gap: 1.25rem;
+}
+.jr-stage__models button {
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #c9d3da;
+  cursor: pointer;
+}
+.jr-stage__models button[aria-pressed='true'] {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+/* the foot lies over the 3D window: its buttons must take the click, not the canvas under them */
+.jr-stage__foot {
+  z-index: 3;
+  align-items: center;
+  pointer-events: none;
+}
+.jr-stage__models {
+  pointer-events: auto;
+}
+.jr-stage__models {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+/* a version that has its own CAD file: one line that puts it on the 3D stage */
+.jr-cad {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---- the real part files: names in their sets, ruled like the ledger, no boxes ---- */
+.jr-parts__lead {
+  margin-top: 0.6rem;
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.jr-parts__set {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.jr-parts__set h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f3ede1;
+}
+.jr-parts__set h3 span {
+  margin-left: 0.5rem;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.jr-parts__set ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0 1.5rem;
+  margin-top: 0.25rem;
+}
+.jr-parts__set li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.9rem;
+  min-height: 44px;
+}
+.jr-parts__set :is(button, li > span) {
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #c9d3da;
+  text-align: left;
+}
+.jr-parts__set button {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.jr-parts__set li > span {
+  display: inline-flex;
+  align-items: center;
+}
+.jr-parts__set button:hover,
+.jr-parts__set button[aria-pressed='true'] {
+  color: #fff;
+}
+.jr-parts__set button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.jr-parts__set a {
+  font-size: 0.9375rem;
+  color: var(--coral-2);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 115, 0.45);
+  text-underline-offset: 4px;
+}
+/* on an open failure row: its part files, each one a line that puts the part on the stage */
+.jr-row__cads {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+  color: var(--text-3);
+}
+.jr-row__cads button {
+  min-height: 44px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+/* what a version's picture is, said under it */
+.jr-photo figcaption {
+  margin-top: 0.4rem;
+  max-width: 36ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-3);
 }

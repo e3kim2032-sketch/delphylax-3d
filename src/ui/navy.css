@@ -664,3 +664,331 @@ main h3 {
   border: 1.5px solid var(--tone);
 }
 
+
+/* ================================================================== */
+/* Look 2 (Dec 2026): two typefaces, words instead of pills              */
+/* Eddie asked for a less default look and allowed the fonts to change.  */
+/* The navy, the coral and the 3D boat are as they were. The pitch does  */
+/* not load this file, so it keeps its own fonts.                        */
+/* ================================================================== */
+:root {
+  /* Gloock has one weight: headlines are never faked bold */
+  --font-display: 'Gloock', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  /* figures that must line up in columns */
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  font-synthesis-weight: none;
+}
+.font-display {
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+/* the name beside the logo: small, spaced capitals in the text face */
+.site-wordmark,
+.site-header__brand span.site-wordmark {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff;
+  white-space: nowrap;
+}
+/* the four tabs are words; the page you are on is underlined in coral */
+.site-tabs {
+  gap: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.site-tab {
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: none;
+  color: #c9d3da;
+}
+.site-tab[aria-current='page'] {
+  background: none;
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--coral);
+}
+@media (max-width: 520px) {
+  .site-tabs {
+    gap: 1rem;
+  }
+  .site-tab {
+    padding: 0;
+    font-size: 0.875rem;
+  }
+}
+.site-header__facts time {
+  font-family: var(--font-body);
+  font-size: inherit;
+}
+/* header buttons are words too */
+header .btn-secondary.btn-sm {
+  border-color: transparent;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+header .btn-secondary.btn-sm:hover,
+header .btn-secondary.btn-sm[aria-pressed='true'] {
+  border-color: var(--coral);
+  background: none;
+}
+/* the Robot page's section row: the section in view is underlined */
+.hud-sections__mark {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 9px;
+  height: 2px;
+  background: var(--coral);
+}
+
+/* ---- motion: one page hands over to the next behind a coral sheet ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition {
+    background: #e8654f;
+  }
+  ::view-transition-old(root) {
+    animation: page-out 0.42s cubic-bezier(0.7, 0, 0.84, 0) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+  }
+  @keyframes page-out {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes page-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  /* a headline rises out of its own baseline when it scrolls into view (the page's script marks it) */
+  .rv {
+    clip-path: inset(-0.1em 0 100% 0);
+    transform: translateY(0.4em);
+  }
+  .rv.rv-in {
+    clip-path: inset(-0.1em 0 -0.3em 0);
+    transform: none;
+    transition:
+      clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+/* a headline is one colour: no single word picked out in coral (look 2) */
+.text-gradient {
+  color: inherit;
+}
+
+/* ---- look 2: fewer boxes. A stamp, a tag and a panel are words and rules, not outlined shapes ---- */
+.stamp {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.stamp .stamp__date {
+  padding-left: 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+.card,
+.glass,
+.glass-strong {
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.btn-primary,
+.btn-secondary {
+  border-radius: 2px;
+  box-shadow: none;
+}
+.btn-primary:hover {
+  box-shadow: none;
+}
+/* the title of Journey, Materials and Team: the same large serif as the Robot page's name */
+.page-title {
+  font-size: clamp(3.25rem, 9.5vw, 8.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-title {
+    animation: title-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes title-up {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(0.5em);
+    }
+    to {
+      clip-path: inset(-0.1em 0 -0.3em 0);
+      transform: none;
+    }
+  }
+}
+.page-title em {
+  color: inherit;
+}
+
+/* ---- a fold: detail kept off the screen until the reader opens it (src/ui/Fold.tsx) ---- */
+.fold {
+  margin-top: 1.5rem;
+}
+.fold__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* a real underline, so a label that runs to two lines is underlined on both */
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+/* a plus that turns into a minus */
+.fold__sign {
+  position: relative;
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+}
+.fold__sign::before,
+.fold__sign::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 1px);
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fold__sign::after {
+  transform: rotate(90deg);
+}
+.fold[data-open='true'] .fold__sign::after {
+  transform: rotate(0deg);
+}
+.fold__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fold[data-open='true'] .fold__body {
+  grid-template-rows: 1fr;
+}
+.fold__in {
+  min-height: 0;
+  overflow: hidden;
+}
+.fold[data-open='true'] .fold__in {
+  padding-top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold__body,
+  .fold__sign::before,
+  .fold__sign::after {
+    transition: none;
+  }
+}
+
+/* look 2: "estimate" and "receipt" are words beside the number, not boxed tags */
+.price-mark {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+.price-mark--long,
+.price-mark--receipt.price-mark--long {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---- the knight, the site's character (src/ui/Crest.tsx, src/ui/knight/) ---- */
+.crest {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  aspect-ratio: 1.72 / 2.36;
+  line-height: 0;
+}
+/* the picture is larger than the crest's box, so a thrust shield or a flying cape is never cut off */
+.crest__still,
+.crest__live {
+  position: absolute;
+  left: -30%;
+  top: -30%;
+  width: 160%;
+  height: 160%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+/* the live model takes the still picture's place once it has drawn its first frame */
+.crest[data-live] .crest__still {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* before the live model is there, the still picture leans into the blow */
+  .crest[data-brace]:not([data-live]) .crest__still {
+    animation: crest-lean 1.05s cubic-bezier(0.3, 0, 0.2, 1) both;
+    transform-origin: 50% 80%;
+  }
+  @keyframes crest-lean {
+    0%,
+    100% {
+      transform: none;
+    }
+    30% {
+      transform: translateX(6%) rotate(4deg);
+    }
+    46% {
+      transform: translateX(-5%) rotate(-6deg);
+    }
+    66% {
+      transform: rotate(2deg);
+    }
+  }
+}
+

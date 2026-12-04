@@ -3,7 +3,7 @@ import { POD } from '../../data/robot'
 import { SITE } from '../../data/site'
 import { claim, fmtDate } from '../../data/derive'
 import { t } from '../../data/text'
-import { ClaimStamp, Mark, Stamp, useHref } from '../../ui'
+import { ClaimStamp, Mark, Stamp, useHref, Fold } from '../../ui'
 import { SectionShell, SimTag } from '../../components/ui/primitives'
 import { useSiteStore, useLive3d } from '../../store/useSiteStore'
 import { SectionHead } from './SectionHead'
@@ -116,7 +116,9 @@ export function Pod() {
             )
           })}
         </ol>
-        <p className="rb-pod__real">{t(POD.real)}</p>
+        <Fold>
+          <p className="rb-pod__real">{t(POD.real)}</p>
+        </Fold>
 
         {/* the drop is an animation of the plan: its control says so, with the animation's own stamp and evidence */}
         {live3d && (

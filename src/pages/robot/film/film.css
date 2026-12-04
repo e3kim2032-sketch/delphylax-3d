@@ -1,0 +1,500 @@
+/*
+  The Robot page as a film (Film.tsx). The film is a tall element; its stage sticks to the
+  window while the page scrolls through it, so scrolling is moving through the film. The
+  3D scene is behind the stage, always moving. On the stage: the opening sheet of rain,
+  the titles of the current beat, and the player bar.
+*/
+.film {
+  position: relative;
+}
+.film-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: #f3ede1;
+  /* clicks go through to the water, except on the stage's own links and buttons */
+  pointer-events: none;
+}
+.film-stage :is(a, button) {
+  pointer-events: auto;
+}
+/* the header's row of sections belongs to the text page: the film has its own bar */
+html[data-film='on'] .hud-sections {
+  display: none;
+}
+
+/* ---- the opening sheet: rain over everything; the flood cuts it away from the foot up ---- */
+.film-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0a1015;
+  clip-path: inset(0 0 calc(var(--w, 0) * 104%) 0);
+}
+.film-sheet canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the waterline: a thin line of light where the flood has reached */
+.film-sheet__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - var(--w, 0) * 104% - 2px);
+  height: 2px;
+  background: #ffd9b8;
+  box-shadow:
+    0 0 18px 2px rgba(255, 170, 120, 0.9),
+    0 0 60px 10px rgba(255, 138, 115, 0.45);
+}
+
+/* ---- the scene is darkened where the titles stand, never the titles themselves ---- */
+.film-shade {
+  position: absolute;
+  inset: 0;
+  /* a phone: dark across the foot, where the titles are, and far enough up that the knight's bright helm
+     on the boat never sits behind a line of them; the top of the boat stays in the clear */
+  background: linear-gradient(0deg, rgba(10, 15, 19, 0.96) 0%, rgba(10, 15, 19, 0.9) 46%, rgba(10, 15, 19, 0) 70%);
+}
+
+/* ---- the titles ---- */
+.film-titles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  padding: 5rem 4.25rem 6.5rem 1rem;
+  will-change: transform, opacity;
+}
+/* the opening's titles stand in the middle of the rain */
+.film-stage[data-chapter='rain'] .film-titles {
+  align-items: center;
+}
+.fc {
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+  max-width: 46rem;
+}
+.fc--wide {
+  max-width: 58rem;
+}
+.fc-title {
+  margin-left: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 13vw, 11rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+.fc-title--small {
+  max-width: 18ch;
+  margin-left: 0;
+  font-size: clamp(2.3rem, 5.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.fc-num {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 24vw, 15rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: #ff8a73;
+}
+.fc-say {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.fc-line {
+  max-width: 38rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: #eef3f6;
+}
+.fc-small {
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #c9d3da;
+}
+.fc-small .sources {
+  font-size: inherit;
+  color: inherit;
+}
+.fc-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: #c9d3da;
+}
+.fc-count b {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #ff8a73;
+}
+.fc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+.fc-link:hover {
+  text-decoration-thickness: 4px;
+}
+/* the hero's three facts, each with its stamp */
+.fc-facts {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 64rem;
+}
+.fc-facts li {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(243, 237, 225, 0.3);
+}
+.fc-facts p {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+/* the Pod's plan: a line lights up as the film reaches it */
+.fc-plan {
+  counter-reset: plan;
+  width: 100%;
+  max-width: 40rem;
+}
+.fc-plan li {
+  counter-increment: plan;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.15rem 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(243, 237, 225, 0.26);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  opacity: 0.32;
+  transition: opacity 0.5s;
+}
+.fc-plan li::before {
+  content: counter(plan);
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: #ff8a73;
+}
+.fc-plan li[data-on='true'] {
+  opacity: 1;
+}
+/* anything simulated says so, in words, where it is shown */
+.fc-simbig {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c5b3ff;
+}
+.fc-sim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+}
+.fc-ends {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+.fc .segbar {
+  width: 100%;
+}
+
+/* ---- "3D model, not a photo" stays on screen with the boat ---- */
+.film-model {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  font-size: 0.875rem;
+  color: #c9d3da;
+}
+.film-stage[data-chapter='rain'] .film-model {
+  display: none;
+}
+
+/* ---- the chapters: dots down the side, one per chapter ---- */
+.film-dots {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  transform: translateY(-50%);
+}
+.film-dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 34px;
+  cursor: pointer;
+}
+/* a short upright tick that fills from the top as its chapter is scrolled through */
+.film-dots__tick {
+  width: 3px;
+  height: 24px;
+  overflow: hidden;
+  background: rgba(243, 237, 225, 0.28);
+  transition:
+    width 0.25s,
+    background-color 0.25s;
+}
+.film-dots__tick i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ff8a73;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.film-dots button:hover .film-dots__tick,
+.film-dots button:focus-visible .film-dots__tick,
+.film-dots button[aria-current] .film-dots__tick {
+  width: 5px;
+}
+/* the chapter's name, only when its dot is pointed at */
+.film-dots__name {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  /* it shows over the boat and the bright water, so it carries its own dark ground */
+  padding: 0.15rem 0.55rem;
+  background: rgba(10, 15, 19, 0.9);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0;
+  transform: translate(0.5rem, -50%);
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.film-dots button:hover .film-dots__name,
+.film-dots button:focus-visible .film-dots__name {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* ---- the corner: play, sound, and how to move ---- */
+.film-corner {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+}
+.film-play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+/* a triangle to play, two bars to pause */
+.film-play i {
+  width: 14px;
+  height: 16px;
+  background: #f3ede1;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.film-play[data-playing='true'] i {
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 64% 0, 100% 0, 100% 100%, 64% 100%, 64% 0);
+}
+.film-sound {
+  flex: none;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 237, 225, 0.45);
+  text-underline-offset: 6px;
+}
+.film-sound[aria-pressed='true'] {
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+}
+.film-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+  color: #dbe2e7;
+}
+/* a short line that keeps falling: scroll down */
+.film-hint::before {
+  content: '';
+  width: 1.5px;
+  height: 2rem;
+  background: linear-gradient(180deg, rgba(255, 138, 115, 0), #ff8a73);
+}
+
+/* ---- the full proof board, opened from the film ---- */
+.film-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: 4.5rem;
+  background: #0f1519;
+}
+.film-panel__close {
+  position: fixed;
+  top: 0.4rem;
+  right: 1rem;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .film-titles {
+    padding: 5rem 5rem 6.5rem 2rem;
+  }
+  .film-corner {
+    left: 1.5rem;
+  }
+  .film-model {
+    right: 2rem;
+  }
+  .film-dots {
+    right: 0.75rem;
+  }
+  .fc-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  /* a wide screen: the titles stand at the lower left, so the dark gathers there and the boat stays clear */
+  .film-shade {
+    background:
+      linear-gradient(0deg, rgba(10, 15, 19, 0.95) 0%, rgba(10, 15, 19, 0.8) 28%, rgba(10, 15, 19, 0) 64%),
+      radial-gradient(ellipse 68rem 46rem at 6% 74%, rgba(10, 15, 19, 0.88) 0%, rgba(10, 15, 19, 0.6) 46%, rgba(10, 15, 19, 0) 76%);
+  }
+  .film-titles {
+    padding: 5rem 7rem 6.5rem 5rem;
+  }
+  .film-corner {
+    left: 4.5rem;
+  }
+  .film-model {
+    right: 5rem;
+  }
+  .film-dots {
+    right: 1.75rem;
+  }
+  .film-panel__close {
+    right: 5rem;
+  }
+}
+
+/* ---- every beat's titles rise in, one after another ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .film-titles .fc > * {
+    animation: fc-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .film-titles .fc > :nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .film-titles .fc > :nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .film-titles .fc > :nth-child(n + 4) {
+    animation-delay: 0.27s;
+  }
+  @keyframes fc-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.6rem);
+      filter: blur(6px);
+    }
+  }
+  /* "Flood water hides what is in it" comes out of the murk */
+  .film-titles .fc > .fc-title--murk {
+    animation: fc-murk 1.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fc-murk {
+    from {
+      opacity: 0.1;
+      filter: blur(22px);
+    }
+  }
+  .film-hint::before {
+    animation: film-fall 1.6s ease-in-out infinite;
+    transform-origin: 50% 0;
+  }
+  @keyframes film-fall {
+    0% {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+}
+
+/* ---- the leader: a thin line from the ringed part to its label, with a dot on the part ---- */
+.film-leader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.film-leader line {
+  stroke: #f3ede1;
+  stroke-width: 1.25;
+  stroke-opacity: 0.8;
+}
+.film-leader circle {
+  fill: #ff8a73;
+  stroke: #f3ede1;
+  stroke-width: 1.25;
+}
+/* the pin's own name tag would say the same thing twice: the film's label is the one that speaks */
+html[data-film='on'] .scene-root .glass-strong {
+  display: none;
+}

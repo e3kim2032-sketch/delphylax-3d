@@ -1,6 +1,6 @@
 import { Page } from '../../ui'
 import { ReceiptHead } from './ReceiptHead'
-import { Receipt } from './Receipt'
+import { Printer } from './Printer'
 import { Totals } from './Totals'
 import { MoneyBlock } from './MoneyBlock'
 import { ReceiptFoot } from './ReceiptFoot'
@@ -11,7 +11,7 @@ export function MaterialsPage() {
   return (
     <Page id="materials">
       <ReceiptHead />
-      <Receipt />
+      <Printer />
       <Totals />
       <MoneyBlock />
       <ReceiptFoot />
