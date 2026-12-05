@@ -175,6 +175,12 @@ export function FieldTest() {
             <div className="mt-3">
               <ClaimStamp id={FIELD.claimId} />
             </div>
+            {/* the design decision behind the search: a plan, with its own stamp */}
+            <h3 className="mt-6 font-display text-2xl leading-tight text-[#f3ede1]">{t(FIELD.why)}</h3>
+            <p className="mt-2 text-[1.0625rem] leading-relaxed text-[#eef3f6]">{t(FIELD.plan)}</p>
+            <div className="mt-3">
+              <ClaimStamp id={FIELD.planClaimId} />
+            </div>
             {!live3d && <p className="mt-4 text-base leading-relaxed text-[#d7dde3]">{t(FIELD.readMode)}</p>}
           </div>
           {live3d && (

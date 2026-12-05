@@ -9,6 +9,12 @@ export const SITE = {
   /** the date every stamp and number on the site was last checked against the build records */
   asOf: '2026-11-30',
   kind: tx('Flood-rescue scout boat'),
+  /**
+   * What the name means (Eddie, Dec 5, 2026: "Delphylax means dolphin guardian in Latin or
+   * Greek"). It is Greek, both halves: delphis, a dolphin, and phylax, a guardian.
+   */
+  meaning: tx('Dolphin guardian'),
+  meaningFrom: tx('From the Greek delphis, dolphin, and phylax, guardian.'),
   team: ['Eddie', 'Minnie', 'Luna'] as const,
   competitions: ['Conrad Challenge', 'KSEF 2027'] as const,
   /** Eddie, Dec 1, 2026: the credit reads "Built by Eddie". The team of three is still named, as the team. */

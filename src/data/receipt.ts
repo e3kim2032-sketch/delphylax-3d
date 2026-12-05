@@ -13,7 +13,8 @@ export const RECEIPT = {
   lineTotal: tx('Each price is for the whole line, not for one piece.'),
   /** the jump from the top of the page to the totals */
   toTotals: tx('Skip to the total'),
-  noReceipts: tx('This page works like a receipt, but every one of our own prices on it is still an estimate. We have not filed a shop receipt yet.'),
+  /** Eddie, Dec 5, 2026: the amounts are exactly what he paid. The shop receipts are not on file. */
+  noReceipts: tx('Every price on a line is the amount we paid: Eddie confirmed them on Dec 5, 2026. The shop receipts themselves are not on file yet.'),
   all: tx('All'),
   partsHeadline: tx('Parts'),
   printedHeadline: tx('Printed parts'),
@@ -26,14 +27,14 @@ export const RECEIPT = {
     /** "{rate}" is replaced by the won-per-dollar rate used for every dollar figure */
     rate: tx('Dollar figures use {rate} won to 1 US dollar.'),
     /** "{date}" is replaced by the day of the planning estimate */
-    recounting: tx('This is our planning estimate of {date}. It is being recounted: it counts some parts that are not on the robot and misses some that are.'),
+    recounting: tx('The two amounts above are what we paid for the lines on this receipt. As the cost of one robot the total is still an estimate, first added up on {date}, and it is being recounted: it counts some parts that are not on the robot and misses some that are.'),
     soFar: tx('Lines marked “On the robot” so far'),
     soFarLines: tx('Lines counted'),
     soFarNoPrice: tx('Of those, with no price yet'),
     learn: tx('What it cost us to learn.'),
     /** "{n}" is replaced by the number of receipt lines */
     learnCount: tx('{n} lines on this receipt'),
-    learnWhy: tx('These are the dead, wrong and replaced parts. We show a count, not money, because our prices are still estimates.'),
+    learnWhy: tx('These are the dead, wrong and replaced parts. We show a count, not money, because some of them have no price yet.'),
   },
   foot: {
     lead: tx('See also:'),

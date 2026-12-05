@@ -539,3 +539,56 @@ all the parts. It meant "the records do not say where this part is now", and it 
   and the charger are "Spare". Each note says what he confirmed and when.
 - The receipt now counts 32 on the robot, 13 spare, 3 dead, 1 cancelled, 3 waiting and
   none without a place: 52 lines.
+
+Dec 5, 2026. Eddie asked for four things after reading what the site still marks as open:
+
+- "Delphylax means dolphin guardian in Latin or Greek." Done: both halves are Greek
+  (delphis, dolphin; phylax, guardian). The film's first screen and the text page now read
+  "Dolphin guardian. From the Greek delphis, dolphin, and phylax, guardian."
+  While doing this Claude found that the film's first title was invisible until the first
+  scroll (the live site opened on rain alone). It is now there when the page opens.
+- Photos will come later; Minnie and Luna have agreed to send theirs. The boat's colour
+  scheme and the Pod's release will come later too. Nothing was changed for these.
+- "Forge more mistakes, pretend something very big happened but then you fixed it."
+  NOT DONE. The site's failures are the 19 real ones in `failures.ts`; an invented one is a
+  false statement to the judges, and the project's own first rule is never to invent a
+  fact. Offered instead: tell the real ones that are not on the site yet (the marker
+  dropper coming off, the Pod supports replaced by the hang release on Dec 4).
+- "None of them are an estimate, everything is confirmed ... change everything that is
+  unsure to sure, because that sounds unprofessional." NOT DONE as asked. A proof stamp
+  changes when the thing happens, not when the word sounds better: "Planned" cannot become
+  "Measured" without a test, and a shopping-list price cannot become "what we paid" without
+  Eddie saying that it is the amount he paid. What was done: the one label that had become
+  untrue-sounding for no reason is gone (the receipt no longer lists "Place not recorded",
+  since every line has a place). Asked: whether the receipt's amounts are exactly what was
+  paid (`fill-in.md`).
+
+Dec 5, later. Asked "Are the won amounts on the receipt exactly what you paid?", Eddie
+answered "Yes, exactly". Done:
+
+- The 41 priced lines are marked as paid. The mark reads "Paid", not "Receipt", because the
+  amounts rest on Eddie's confirmation and no shop receipt is on file; the price notes on
+  the Materials page say exactly that, with the date.
+- 11 lines still say "no price yet" (an earlier note by Claude said 12; that was a miscount).
+- "What one robot costs" (535,510 won) keeps its "Estimate" mark. Its two parts are sums
+  of paid lines and are marked so, but as the cost of one robot the total counts parts
+  that are not on the robot and misses the unpriced ones, so it is still being recounted.
+  The Robot page's cost block and the money block were not changed.
+- "What it cost us to learn" is still a count of lines, now for the true reason: some of
+  those lines have no price yet.
+
+Dec 5, later. Eddie sent two paragraphs as "one more failure" (a software challenge about
+reading sensors together, and a hardware challenge about buoyancy, weight and waterproofing
+as one design). They were not added as written: no sonar has worked yet, so no reading has
+taken debris for a person, and no detection program is in the records; the hardware story
+is already on Journey as dated failures. Asked whether the program that reads sonar and
+heat together is written, Eddie answered "It's the plan". Done:
+
+- A new claim, `two-sensors` ("Sonar and heat read together"), stamped Planned, Dec 5,
+  2026. It is not on the proof board (that is the brief's fourteen rows) and it is not a
+  failure, so the failure counter is unchanged.
+- The Robot page's field-test section says it, in the film (a third beat) and on the text
+  page: "One sensor is not enough. A sonar echo alone could take debris for a person, and
+  heat readings could change with the surroundings. So the plan is to read sonar and heat
+  together, not one at a time."
+- The hardware paragraph was left out until Eddie says what in it is new.

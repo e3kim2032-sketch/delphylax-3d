@@ -38,7 +38,7 @@ function RobotCost() {
           <dd>
             <span className="mt-sum__n">{fill(L.wonAmount, { won: won(PLANNING_ESTIMATE.partsWon) })}</span>
             <span className="mt-sum__mark">
-              <PriceMark kind={cost.kind} />
+              <PriceMark kind={cost.linesKind} />
             </span>
           </dd>
         </div>
@@ -48,7 +48,7 @@ function RobotCost() {
             <span className="mt-sum__sign">{t(L.plus)}</span>
             <span className="mt-sum__n">{fill(L.wonAmount, { won: won(PLANNING_ESTIMATE.printingWon) })}</span>
             <span className="mt-sum__mark">
-              <PriceMark kind={cost.kind} />
+              <PriceMark kind={cost.linesKind} />
             </span>
           </dd>
         </div>

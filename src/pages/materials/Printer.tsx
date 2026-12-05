@@ -127,7 +127,8 @@ export function Printer() {
   const shown = RECEIPT_LINES[at]
 
   // the tallies count the lines printed so far; printed in full they are the site's own counts
-  const keys: (PartStatus | 'UNCONFIRMED')[] = [...PART_STATUS_ORDER, 'UNCONFIRMED']
+  // "Place not recorded" is listed only while some line has no place (since Dec 4, 2026 none does)
+  const keys: (PartStatus | 'UNCONFIRMED')[] = RECEIPT_LINES.some((line) => line.status === null) ? [...PART_STATUS_ORDER, 'UNCONFIRMED'] : [...PART_STATUS_ORDER]
   const tally = (key: PartStatus | 'UNCONFIRMED'): number => RECEIPT_LINES.slice(0, printed).filter((line) => keyOf(line.status) === key).length
   const [asOfBefore, asOfAfter = ''] = t(RECEIPT.asOf).split('{date}')
 

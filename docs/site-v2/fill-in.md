@@ -259,3 +259,46 @@ Eddie agreed to mark them as their notes say: ESP32 number 2 is "Dead"; the fish
 the printed sonar holder, the GPS, the microphone, the thruster hose clamps and the charger
 are "Spare" (we have it, it is not on the robot). Every receipt line now has a status.
 If the GPS or the microphone is in fact still mounted on the boat, tell Claude.
+
+
+### Dec 5, 2026: what Eddie said is coming, and one question
+
+Coming from Eddie later (nothing to do until they arrive):
+
+- Photos: his own, and Minnie's and Luna's. Both have agreed to send photos.
+- The right colour scheme for the boat.
+- The Pod's release (the "end Pod thing").
+
+Asked and ANSWERED on Dec 5: "Are the won amounts on the receipt exactly what you paid?"
+Eddie: "Yes, exactly". The 41 priced lines now read "Paid", and the page says the shop
+receipts are not on file.
+
+Still open:
+
+- What did the 11 lines with no price cost? (The controller in use, ESP32 numbers 1 and 2,
+  the LiDAR, the SEN0599 and Deeper sonars, the metal thruster brackets, the light strips,
+  the microphone, the speaker and the Pod.)
+- A photo or screenshot of any shop receipt or order page, so "Paid" can rest on more than
+  a confirmation.
+
+
+### Two design challenges Eddie sent as text (Dec 5, 2026): not on the site yet
+
+Eddie sent two paragraphs as "one more failure": (1) software: reading sonar and heat
+together, because sonar alone could take debris for a person and heat readings change with
+the surroundings; (2) hardware: buoyancy and protection against weight, steering and where
+the parts go, so the hull, the thrusters and the box were designed as one system.
+
+They are not on the site because, as written, they do not match the records:
+
+- No sonar has worked yet (three tries), so no real sonar reading has taken debris for a
+  person. Is this something seen, or a risk the team planned for?
+- The records hold no program that reads sonar and heat together. ANSWERED Dec 5: "It's
+  the plan". It is on the Robot page's field-test section as a plan, stamped "Planned,
+  Dec 5, 2026" ("One sensor is not enough.").
+- The hardware story is already on Journey as real failures with dates: Floodscout was too
+  weak for real flood water, the cable-gland holes, the shell that had to be notched.
+  What, if anything, is new here that those do not say?
+
+With answers, they can go on the site as design decisions with a proof stamp (not as
+"things that broke", unless something did break).

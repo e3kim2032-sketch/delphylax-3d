@@ -68,7 +68,8 @@ export type PriceKind = 'estimate' | 'receipt'
 export const PRICE_KIND_ORDER: PriceKind[] = ['estimate', 'receipt']
 export const PRICE_KINDS: Record<PriceKind, { label: Text; short: Text; meaning: Text }> = {
   estimate: { label: tx('Estimate'), short: tx('est.'), meaning: tx('Our own planning number, not a price we paid.') },
-  receipt: { label: tx('Receipt'), short: tx('rcpt.'), meaning: tx('What we paid.') },
+  /* shown as "Paid", not "Receipt": the amounts are Eddie's word (Dec 5, 2026), and no shop receipt is on file */
+  receipt: { label: tx('Paid'), short: tx('paid'), meaning: tx('What we paid.') },
 }
 
 /* ------------------------------------------------------------------ */
@@ -153,6 +154,8 @@ export const CLAIMS: Claim[] = [
   { id: 'pod-animation', feature: tx('Pod drop animation'), stamp: 'SIMULATED', date: '2026-11-30', evidence: tx('An animation of the real Pod model. Not a real drop.'), failureIds: [] },
   { id: 'fvi', feature: tx('Flood Vulnerability Index program'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('In development.'), failureIds: [] },
   { id: 'pilot', feature: tx('Fire station pilot'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('This is a proposal. No station has run it yet.'), failureIds: [] },
+  /* Eddie, Dec 5, 2026: a design decision. Asked whether the program is written, he answered "It's the plan". */
+  { id: 'two-sensors', feature: tx('Sonar and heat read together'), stamp: 'PLANNED', date: '2026-12-05', evidence: tx('A plan. No program is written, and no sonar works yet.'), failureIds: [] },
 ]
 
 /** The proof board rows, in order. Fourteen features, as listed in the brief. */

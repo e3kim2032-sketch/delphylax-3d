@@ -10,7 +10,7 @@ import { t, type Text } from '../data/text'
  *   size="small" | "big"                    a smaller stamp for table rows, a bigger one for a card corner
  *   <Stamp kind="failure" value="FIXED" />   a failure stamp
  *   <Stamp kind="part" value="DEAD" />       a part status (null = not confirmed yet)
- *   <PriceMark kind="estimate" />            "est." / "rcpt."
+ *   <PriceMark kind="estimate" />            "est." / "paid"
  *   <CauseTag cause="wiring" />              a cause tag
  */
 type Size = 'small' | 'normal' | 'big'
@@ -42,7 +42,7 @@ export function ClaimStamp({ id, size, plain }: { id: string; size?: Size; plain
   return <Stamp kind="proof" value={c.stamp} date={c.date} size={size} plain={plain} />
 }
 
-/** "est." or "rcpt." beside one of our own prices. Null draws nothing. */
+/** "est." or "paid" beside one of our own prices. Null draws nothing. */
 export function PriceMark({ kind, long = false }: { kind: PriceKind | null; long?: boolean }) {
   if (!kind) return null
   return (

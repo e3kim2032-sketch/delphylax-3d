@@ -1,4 +1,4 @@
-import { CLAIMS, PROOF_BOARD, PART_STATUS_ORDER, type Claim, type PartStatus } from './status'
+import { CLAIMS, PROOF_BOARD, PART_STATUS_ORDER, type Claim, type PartStatus, type PriceKind } from './status'
 import { FAILURES, type Failure } from './failures'
 import { VERSIONS, DIAL_START, type Version } from './versions'
 import { MATERIALS, PRINTED, PLANNING_ESTIMATE, LEARNED_IDS } from './materials'
@@ -168,10 +168,15 @@ export function statusCounts() {
  * price, that is the Nov 13 planning estimate, labelled as being recounted
  * (docs/site-v2/facts-conflicts.md D1). It is an ESTIMATE.
  */
+/** the mark for a sum of receipt lines: "receipt" (paid) only if every priced line in it is, otherwise "estimate" */
+function linesKind(lines: { priceKind: PriceKind | null }[]): PriceKind {
+  return lines.every((l) => l.priceKind === null || l.priceKind === 'receipt') ? 'receipt' : 'estimate'
+}
+
 export function buildCost() {
   // "about $380": the total in won at the planning rate, rounded to the nearest $10
   const usd = Math.round(PLANNING_ESTIMATE.totalWon / PLANNING_ESTIMATE.usdRate / 10) * 10
-  return { won: PLANNING_ESTIMATE.totalWon, usd, kind: 'estimate' as const, date: PLANNING_ESTIMATE.date, recounting: true }
+  return { won: PLANNING_ESTIMATE.totalWon, usd, kind: 'estimate' as const, linesKind: linesKind([...MATERIALS, ...PRINTED]), date: PLANNING_ESTIMATE.date, recounting: true }
 }
 
 /** Sum of the lines confirmed ON THE ROBOT so far, and how many of them have no price yet. */
@@ -183,7 +188,8 @@ export function onRobotSoFar() {
     won: priced.reduce((s, m) => s + (m.qty ?? 1) * (m.unitWon as number), 0) + printed.reduce((s, p) => s + p.won, 0),
     lines: parts.length + printed.length,
     noPrice: parts.length - priced.length,
-    kind: 'estimate' as const,
+    // a sum is "paid" only if every price in it is
+    kind: linesKind([...parts, ...printed]),
   }
 }
 

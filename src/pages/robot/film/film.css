@@ -240,6 +240,12 @@ html[data-film='on'] .hud-sections {
 .film-stage[data-chapter='rain'] .film-model {
   display: none;
 }
+/* a narrow screen: while the sound is still waiting for a first click its words are long, so the caption sits above them */
+@media (max-width: 639px) {
+  .film-stage:has(.film-sound[data-sound='wait']) .film-model {
+    bottom: 3.9rem;
+  }
+}
 
 /* ---- the chapters: dots down the side, one per chapter ---- */
 .film-dots {

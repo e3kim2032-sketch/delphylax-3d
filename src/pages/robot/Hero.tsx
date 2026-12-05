@@ -87,6 +87,10 @@ export function Hero() {
             </span>
           ))}
         </h1>
+        {/* what the name means (Eddie, Dec 5, 2026) */}
+        <p className="hero-meaning hero-rise">
+          {t(SITE.meaning)}. {t(SITE.meaningFrom)}
+        </p>
         <p className="hero-sentence hero-rise">{t(HERO.sentence)}</p>
         <div className="hero-rise hero-actions">
           <a className="hero-link" href={href('journey/')}>

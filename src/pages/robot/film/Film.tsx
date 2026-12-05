@@ -79,7 +79,7 @@ function hold(...texts: string[]): number {
 }
 
 const CHAPTERS: Chapter[] = [
-  { id: 'rain', section: 'hero', label: t(L.rain), beats: [4, hold(PROBLEM.stats[0].value, t(PROBLEM.stats[0].label)), 3] },
+  { id: 'rain', section: 'hero', label: t(L.rain), beats: [hold(t(SITE.meaning), t(SITE.meaningFrom)), hold(PROBLEM.stats[0].value, t(PROBLEM.stats[0].label)), 3] },
   { id: 'hero', section: 'hero', label: labelOf('hero'), beats: [4.5, hold(t(HERO.sentence)), hold(failureCounterText()), hold(...HERO.facts.map((f) => t(f.text)))] },
   {
     id: 'problem',
@@ -89,7 +89,7 @@ const CHAPTERS: Chapter[] = [
   },
   { id: 'how', section: 'how', label: labelOf('how'), beats: [hold(t(HOW.headline), t(HOW.modelNote)), ...HOW.parts.map((p) => hold(t(p.name), t(p.does)))] },
   { id: 'pod', section: 'pod', label: labelOf('pod'), beats: [hold(t(POD.headline)), hold(t(POD.told)), ...POD.plan.map((p) => hold(t(p.text))), hold(t(POD.real))] },
-  { id: 'sandbox', section: 'sandbox', label: labelOf('sandbox'), beats: [hold(t(FIELD.headline), t(FIELD.intro)), hold(t(FIELD.how), t(FIELD.madeUp)) + 3] },
+  { id: 'sandbox', section: 'sandbox', label: labelOf('sandbox'), beats: [hold(t(FIELD.headline), t(FIELD.intro)), hold(t(FIELD.how), t(FIELD.madeUp)) + 3, hold(t(FIELD.why), t(FIELD.plan))] },
   { id: 'proof', section: 'proof', label: labelOf('proof'), beats: [hold(t(PROOF.headline)), hold(t(PROOF.noneMeasured)) + 4] },
   { id: 'cost', section: 'cost', label: labelOf('cost'), beats: [hold(t(COST.headline), t(COST.note)), 9] },
 ]
@@ -175,6 +175,9 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         <div className="fc fc--mid">
           {/* the crest is at the window's edge already: the name stands alone here */}
           <p className="fc-title">{SITE.name}</p>
+          {/* what the name means, in Eddie's words, and where the two halves come from */}
+          <p className="fc-say">{t(SITE.meaning)}</p>
+          <p className="fc-small">{t(SITE.meaningFrom)}</p>
         </div>
       )
     }
@@ -343,11 +346,21 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         </div>
       )
     }
+    if (beat === 1) {
+      return (
+        <div className="fc">
+          <p className="fc-simbig">{t(FIELD.simulation)}</p>
+          <p className="fc-say">{t(FIELD.how)}</p>
+          <p className="fc-small">{t(FIELD.madeUp)}</p>
+        </div>
+      )
+    }
+    // the design decision behind the search: a plan, stamped as one
     return (
       <div className="fc">
-        <p className="fc-simbig">{t(FIELD.simulation)}</p>
-        <p className="fc-say">{t(FIELD.how)}</p>
-        <p className="fc-small">{t(FIELD.madeUp)}</p>
+        <h2 className="fc-title fc-title--small">{t(FIELD.why)}</h2>
+        <p className="fc-line">{t(FIELD.plan)}</p>
+        <ClaimStamp id={FIELD.planClaimId} plain />
       </div>
     )
   }
@@ -559,7 +572,9 @@ export function Film() {
       // coming in from below and leaving at the top, so scrolling feels like moving through the film
       if (titlesBox.current) {
         const last = c === CHAPTERS.length - 1 && b === CHAPTERS[c].beats.length - 1
-        const fade = Math.min(1, w / 0.1, last ? 1 : (1 - w) / 0.14)
+        // the first title (the name) is there when the page opens: it does not wait for the first scroll
+        const first = c === 0 && b === 0
+        const fade = Math.min(1, first ? 1 : w / 0.1, last ? 1 : (1 - w) / 0.14)
         titlesBox.current.style.transform = `translate3d(0,${((0.42 - w) * 13).toFixed(2)}vh,0)`
         titlesBox.current.style.opacity = Math.max(0, fade).toFixed(3)
       }

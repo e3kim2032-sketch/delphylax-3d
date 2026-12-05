@@ -142,6 +142,14 @@ export const FIELD = {
   /** the stamp shown beside the intro comes from this claim */
   claimId: 'sonar',
   madeUp: tx('Every reading in this panel is made up by the simulation. None is a measurement.'),
+  /**
+   * The design decision behind the search (Eddie, Dec 5, 2026). It is a plan: its stamp is
+   * the `two-sensors` claim. "Could" is the point: no sonar has worked yet, so neither
+   * problem has been seen in a real reading.
+   */
+  why: tx('One sensor is not enough.'),
+  plan: tx('A sonar echo alone could take debris for a person, and heat readings could change with the surroundings. So the plan is to read sonar and heat together, not one at a time.'),
+  planClaimId: 'two-sensors',
   /** on a phone, the label on the clear patch of water the reader can tap */
   tap: tx('Tap the water to send a ping'),
   how: tx('Click anywhere in the water to send a ping. Switch the debris and the filter to see how clutter would hide a target.'),

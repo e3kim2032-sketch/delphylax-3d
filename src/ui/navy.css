@@ -77,7 +77,7 @@
   white-space: nowrap;
 }
 
-/* "est." / "rcpt." beside one of our own prices */
+/* "est." / "paid" beside one of our own prices */
 .price-mark {
   font-family: var(--font-mono);
   font-size: 0.75rem;

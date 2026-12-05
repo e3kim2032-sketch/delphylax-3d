@@ -9,7 +9,7 @@ import { L } from './labels'
 /**
  * The price notes, read after the status bar and before the first line: the two price
  * marks, and how a price on a line is to be read. Plain text in two columns on a laptop;
- * "est." and "rcpt." keep the measuring face.
+ * "est." and "paid" keep the measuring face.
  */
 export function PriceKey() {
   // "As of {date}": the sentence stays one text, cut at its date
