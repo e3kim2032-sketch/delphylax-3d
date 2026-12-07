@@ -1,0 +1,11 @@
+/** Public surface of the simulation engine. The UI imports from here only. */
+export * from './types'
+export { ASSUMPTIONS, ASSUMPTION_GROUPS, ASSUMPTION_BY_KEY, DEFAULT_ASSUMPTIONS, assumptionsHash, changedAssumptions, sanitizeAssumptions, type AssumptionDef, type Assumptions, type AssumptionKey } from './assumptions'
+export { EXPERIMENTS, EXPERIMENT_BY_ID } from './experiments'
+export { simulate, applyOverrides, DT, SAMPLE_DT } from './engine'
+export { buildReport, sensorInputs, type Report } from './report'
+export { reportsToCsv, reportsToJson, telemetryToCsv } from './export'
+export { INTEGRITY_LABEL, HARDWARE_STATUS, HARDWARE_GROUPS, commonLimitations, hardwareFor, type HardwareStatus } from './hardware'
+export { worst } from './evaluate'
+export { moveShape, shapeCenter } from './geometry'
+export { CELLS, V_FULL } from './models/battery'

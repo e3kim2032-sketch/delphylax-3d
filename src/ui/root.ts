@@ -12,7 +12,7 @@ export const PageContext = createContext<{ id: PageId; root: string }>({ id: 'ro
 export const rootFor = (id: PageId): string => (id === 'robot' ? './' : '../')
 
 /** the address of each page, relative to the site root */
-const PAGE_PATH: Record<PageId, string> = { robot: '', journey: 'journey/', materials: 'materials/', team: 'team/' }
+const PAGE_PATH: Record<PageId, string> = { robot: '', journey: 'journey/', materials: 'materials/', team: 'team/', simulator: 'simulator/' }
 
 /**
  * Returns a function that resolves a root-relative link for the current page.

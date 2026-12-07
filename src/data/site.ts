@@ -1,7 +1,7 @@
 import { tx, type Text } from './text'
 
 /**
- * Site-wide facts: the date the facts were last checked, the team, and the four tabs.
+ * Site-wide facts: the date the facts were last checked, the team, and the pages.
  * Source: docs/site-v2/BRIEF.md section 8 ("Facts as of Nov 30, 2026").
  */
 export const SITE = {
@@ -42,12 +42,23 @@ export const SITE = {
   },
 } as const
 
-export type PageId = 'robot' | 'journey' | 'materials' | 'team'
+export type PageId = 'robot' | 'journey' | 'materials' | 'team' | 'simulator'
 
-/** The four tabs, in order. `path` is relative to the site root. */
+/** The pages, in the menu's order. `path` is relative to the site root. */
 export const TABS: { id: PageId; label: Text; path: string }[] = [
   { id: 'robot', label: tx('Robot'), path: '' },
   { id: 'journey', label: tx('Journey'), path: 'journey/' },
   { id: 'materials', label: tx('Materials'), path: 'materials/' },
   { id: 'team', label: tx('Team'), path: 'team/' },
+  { id: 'simulator', label: tx('Simulator'), path: 'simulator/' },
 ]
+
+/**
+ * The engineering test simulator (simulator/, engine in src/sim/). Its figure in the menu is
+ * the number of experiments; tools/check/sim.mjs checks it against src/sim/experiments.ts.
+ * Every result in it is synthetic: the robot has not been in the water.
+ */
+export const SIMULATOR = {
+  experiments: 15,
+  line: tx('experiments on a computer model of the boat, from a weak WiFi link to a strong current. Synthetic simulation, not physically verified: the robot has not been in the water.'),
+}

@@ -1,25 +1,25 @@
 import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { SITE, TABS, type PageId } from '../data/site'
+import { SIMULATOR, SITE, TABS, type PageId } from '../data/site'
 import { buildCost, failureCounts, failureCounterText, won } from '../data/derive'
 import { MATERIALS, PRINTED } from '../data/materials'
 import { RECEIPT } from '../data/receipt'
 import { HERO } from '../data/robot'
 import { MEMBERS, TEAM } from '../data/team'
 import { t } from '../data/text'
-import { PriceMark } from './Stamp'
+import { PriceMark, Stamp } from './Stamp'
 import { Crest } from './Crest'
 import { PageContext } from './root'
 import './menu.css'
 
 /**
- * THE MENU. One word in the header opens a full-window sheet with the four pages on a
+ * THE MENU. One word in the header opens a full-window sheet with the site's pages on a
  * wheel: the list turns with the scroll wheel, a drag or the arrow keys, it never ends,
  * and the page in the middle is the one in full ink. Behind the wheel is a picture of
  * that page (a capture of the page itself, public/menu/), which changes as the wheel
  * turns; beside it, one figure from that page, taken from the data. Every item is a link.
  *
- * With reduced motion the wheel is a plain list of the four pages. Escape closes it.
+ * With reduced motion the wheel is a plain list of the pages. Escape closes it.
  */
 const N = TABS.length
 /** the list is drawn this many times over, so the wheel can turn without running out */
@@ -47,6 +47,16 @@ function Figure({ id }: { id: PageId }) {
         <b>{MATERIALS.length + PRINTED.length}</b>
         <p>
           {t(RECEIPT.intro)} {t(RECEIPT.totals.robot)} {won(cost.won)} <PriceMark kind={cost.kind} long />
+        </p>
+      </>
+    )
+  }
+  if (id === 'simulator') {
+    return (
+      <>
+        <b>{SIMULATOR.experiments}</b>
+        <p>
+          {t(SIMULATOR.line)} <Stamp kind="proof" value="SIMULATED" plain />
         </p>
       </>
     )

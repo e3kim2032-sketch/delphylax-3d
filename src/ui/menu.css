@@ -1,5 +1,5 @@
 /*
-  The menu: the four pages on a wheel in the headline face, over a full-window picture of
+  The menu: the site's pages on a wheel in the headline face, over a full-window picture of
   the page in the middle of the wheel, with the dolphin beside it and one figure from that
   page at the right.
 */
@@ -37,7 +37,7 @@ header .menu-button {
   overscroll-behavior: contain;
   touch-action: none;
 }
-/* the pictures: all four stacked, the current one faded up and drifting slowly */
+/* the pictures: all of them stacked, the current one faded up and drifting slowly */
 .menu__bgs {
   position: absolute;
   inset: 0;
@@ -84,6 +84,8 @@ header .menu-button {
   position: relative;
   align-self: stretch;
   overflow: hidden;
+  /* the words size themselves to this column, so the longest name never runs past it */
+  container-type: inline-size;
   cursor: grab;
   /* the list fades out towards the top and the foot of the sheet */
   mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 76%, transparent 100%);
@@ -96,7 +98,9 @@ header .menu-button {
   display: block;
   width: max-content;
   font-family: var(--font-display);
-  font-size: clamp(3.25rem, 10.5vw, 7.5rem);
+  /* as large as before where it fits; narrower columns shrink it so "Simulator" (about 4.4 em
+     wide in Gloock), plus the 2.4rem the middle word moves right, stays inside the wheel */
+  font-size: min(clamp(3.25rem, 10.5vw, 7.5rem), calc((100cqi - 2.6rem) / 4.6));
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: #f3ede1;
@@ -144,7 +148,7 @@ header .menu-button {
   font-weight: 500;
   color: #c9d3da;
 }
-/* reduced motion: the four pages as a plain list, the page you are on in full ink */
+/* reduced motion: the pages as a plain list, the page you are on in full ink */
 .menu[data-still='true'] .menu__wheel {
   display: flex;
   align-items: center;
