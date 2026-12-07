@@ -6,10 +6,11 @@ import { Battery, powerShare } from './models/battery'
 import { Link } from './models/comms'
 import { Controller } from './models/controller'
 import { Lidar } from './models/lidar'
+import { Sonar } from './models/sonar'
 import { stepHull, thrustShare, type HullState } from './models/propulsion'
 import { HeatCamera } from './models/thermal'
 import { Rng, Wander, deriveSeed } from './rng'
-import type { EnvironmentSpec, ExperimentDef, InitialConditions, LidarReading, Obstacle, Overrides, RunResult, Sample, SimEvent } from './types'
+import type { EnvironmentSpec, ExperimentDef, InitialConditions, LidarReading, Obstacle, Overrides, RunResult, Sample, SimEvent, SonarReading } from './types'
 
 /** physics step, s */
 export const DT = 0.05
@@ -59,6 +60,7 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
   const rngHeat = new Rng(deriveSeed(seed, 'heat'))
   const rngOperator = new Rng(deriveSeed(seed, 'operator'))
   const rngEnv = new Rng(deriveSeed(seed, 'environment'))
+  const rngSonar = new Rng(deriveSeed(seed, 'sonar'))
   const fade = new Wander(rngEnv, 1.5, 5)
   const gust = new Wander(rngEnv, 1, 8)
 
@@ -67,6 +69,7 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
   const link = new Link(rngLink, a, env.dropouts)
   const lidar = new Lidar(rngLidar, a, env.lidarAvailability, env.lidarBurst)
   const camera = new HeatCamera(rngHeat, a, env.ambient, world.heat.length)
+  const sonar = new Sonar(rngSonar, a)
   const controller = new Controller(
     rngOperator,
     a,
@@ -105,6 +108,10 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
     lightsEnergy: 0,
     totalEnergy: 0,
     submergedPasses: [],
+    sonarPings: 0,
+    sonarUnavailable: 0,
+    sonarEchoT: {},
+    submergedMinClear: Object.fromEntries(world.submerged.map((s) => [s.id, Infinity])),
     coverage: 0,
     returnT: null,
     returnedHome: false,
@@ -123,6 +130,8 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
   const inContact: Record<string, boolean> = {}
   const passed = new Set<string>()
   let readings: LidarReading[] | null = null
+  let ahead: SonarReading = { status: 'unavailable', range: null, hitId: null }
+  let depthRead: number | null = null
   let op = { L: 0, R: 0 }
   let applied = { L: 0, R: 0 }
   let mode = controller.mode
@@ -139,9 +148,11 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
   const cmdEvery = 1 / a.cmdRate
   const scanEvery = 1 / a.lidarRate
   const frameEvery = 1 / a.thermalFps
+  const pingEvery = 1 / a.sonarRate
   let nextCmd = 0
   let nextScan = 0
   let nextFrame = 0
+  let nextPing = 0
   let nextSample = 0
   const steps = Math.ceil(def.duration / DT)
   const dropout = env.dropouts[0] ?? null
@@ -175,6 +186,20 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
           tr.lidarUnavailable++
           if (b.range !== null) tr.lidarMisused++
         } else if (b.status === 'echo' && b.hitId && tr.firstEchoT[b.hitId] === undefined) tr.firstEchoT[b.hitId] = t
+      }
+    }
+
+    // sonars (onboard): the forward one echoes what is under the surface ahead, the down one reads the depth
+    if (t + 1e-9 >= nextPing) {
+      nextPing += pingEvery
+      ahead = sonar.ahead(hull.x + Math.cos(hull.psi) * a.hullLength * 0.5, hull.y + Math.sin(hull.psi) * a.hullLength * 0.5, hull.psi, obstacles, world.submerged)
+      depthRead = sonar.depth(env.depth)
+      tr.sonarPings++
+      if (ahead.status === 'unavailable') tr.sonarUnavailable++
+      else if (ahead.status === 'echo' && ahead.hitId && tr.sonarEchoT[ahead.hitId] === undefined) {
+        tr.sonarEchoT[ahead.hitId] = t
+        const s = world.submerged.find((q) => q.id === ahead.hitId)
+        if (s) log(t, 'info', 'sonar-echo', `Forward sonar echo ${(ahead.range as number).toFixed(1)} m ahead: ${s.label} (${s.id}), under the surface`)
       }
     }
 
@@ -362,12 +387,14 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
       } else if (clearance > 0.1) inContact[o.id] = false
     }
 
-    // submerged hazards: nothing on the robot can sense them
+    // submerged hazards: LiDAR sees only above the water; the forward sonar can echo them
     for (const s of world.submerged) {
-      if (!passed.has(s.id) && hypot(hull.x - s.x, hull.y - s.y) < s.r + rad) {
+      const clear = hypot(hull.x - s.x, hull.y - s.y) - s.r - rad
+      tr.submergedMinClear[s.id] = Math.min(tr.submergedMinClear[s.id], clear)
+      if (!passed.has(s.id) && clear < 0) {
         passed.add(s.id)
         tr.submergedPasses.push(s.id)
-        log(t, 'warn', 'submerged', `Passed over ${s.label} (${s.id}) without any warning: the sonar is not modelled and LiDAR sees only above the water`)
+        log(t, 'warn', 'submerged', tr.sonarEchoT[s.id] === undefined ? `Passed over ${s.label} (${s.id}) with no forward sonar echo before it` : `Passed over ${s.label} (${s.id}) after a forward sonar echo`)
       }
     }
 
@@ -430,6 +457,8 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
         lidarAvail: readings ? round(valid / readings.length, 3) : 0,
         lidarMin: lidarMin === null ? null : round(lidarMin, 2),
         beams: readings ? readings.map((b) => ({ ...b, range: b.range === null ? null : round(b.range, 2), angle: round(b.angle, 4) })) : [],
+        sonar: { status: ahead.status, range: ahead.range === null ? null : round(ahead.range, 2) },
+        depthRead: depthRead === null ? null : round(depthRead, 2),
         obsPos: obstacles.flatMap((o) => {
           const c = shapeCenter(o.shape)
           return [round(c.x, 3), round(c.y, 3)]

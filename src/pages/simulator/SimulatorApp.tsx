@@ -456,7 +456,10 @@ function Legend() {
         <i className="sq fp" /> false positive
       </li>
       <li>
-        <i className="ring sub" /> under water, unseen
+        <i className="ring sub" /> under water
+      </li>
+      <li>
+        <i className="arc" /> sonar echo, no direction
       </li>
       <li>
         <i className="wedge" /> heat camera view

@@ -190,7 +190,7 @@ export const FAILURES: Failure[] = [
     title: tx('Sonar, second try: the first order never came'),
     tried: tx('Ordered a DFRobot SEN0599 sonar sensor.'),
     happened: tx('Shipping was too slow, so we cancelled the order.'),
-    fix: tx('Ordered it again. It is on the robot, and its readings show on the phone page (Dec 1).'),
+    fix: tx('Ordered it again. Two are on the robot, one pointing forward and one down for depth, and their readings show on the phone page (Dec 1).'),
     rule: null,
     stamp: 'FIXED',
     cause: 'shipping',

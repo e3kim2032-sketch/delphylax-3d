@@ -44,7 +44,7 @@ export function Dashboard({ def, env, initial, sample: s, play, t, end, result, 
           <path d="M-7 0H7M3-3.5 7 0 3 3.5" />
         </svg>
       </Tile>
-      <Tile title="Water depth" value={`${fmt(env.depth, 1)} m`} sub="Scenario value · sonar not modelled" />
+      <Tile title="Water depth" value={s ? (s.depthRead === null ? 'no reading' : `${fmt(s.depthRead, 2)} m`) : `${fmt(env.depth, 1)} m`} sub={s ? 'Down sonar' : 'Scenario value'} />
       <Tile title="Active experiment" value={def.id} sub={`${def.name}${modified ? ' (modified)' : ''}`} mono />
       <Tile
         title="Mission"

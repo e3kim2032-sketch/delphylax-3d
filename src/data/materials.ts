@@ -26,8 +26,9 @@ import type { PartStatus, PriceKind } from './status'
  * part of the current build and in use (the electronics are still on the bench, not yet
  * inside the box).
  *
- * Dec 7, 2026: Eddie said the SEN0599, the fish finder and the fish finder's printed holder
- * (Plate 8) are on the robot. Their lines are "On the robot".
+ * Dec 7, 2026: Eddie said two SEN0599s (one forward, one down for depth), the fish finder
+ * and the fish finder's printed holder (Plate 8) are on the robot. Their lines are "On the
+ * robot".
  */
 export type Group = 'Body' | 'Power' | 'Control' | 'Sensors' | 'Lights and sound' | 'Pod and markers' | 'Hardware' | 'Tools'
 export const GROUP_ORDER: Group[] = ['Body', 'Power', 'Control', 'Sensors', 'Lights and sound', 'Pod and markers', 'Hardware', 'Tools']
@@ -82,7 +83,7 @@ export const MATERIALS: Material[] = [
   { id: 'leak-sensor', name: tx('Leak sensor'), does: tx('Senses water inside the box.'), group: 'Sensors', qty: 1, unitWon: 1000, priceKind: 'receipt', status: 'ON', note: tx('Wired. Its motor cut-off is not in the current program.'), failureId: null },
   { id: 'lidar', name: tx('LiDAR'), does: tx('A laser scanner, to map what is above the water.'), group: 'Sensors', qty: 1, unitWon: null, priceKind: null, status: 'WAITING', note: tx('Arrived. Not tested.'), failureId: null },
   { id: 'fish-finder', name: tx('Fish finder (Lucky)'), does: tx('Sonar, first try. It only shows depth on its own screen.'), group: 'Sensors', qty: 1, unitWon: 100000, priceKind: 'receipt', status: 'ON', note: tx('The backup sonar. On the robot (Eddie, Dec 7, 2026).'), failureId: 'sonar-1' },
-  { id: 'sen0599', name: tx('Sonar sensor (DFRobot SEN0599)'), does: tx('Sonar, second try. For measuring distance under water.'), group: 'Sensors', qty: 1, unitWon: null, priceKind: null, status: 'ON', note: tx('The first order was cancelled for slow shipping; the second came. On the robot (Eddie, Dec 7, 2026). Its readings show on the phone page since Dec 1.'), failureId: 'sonar-2' },
+  { id: 'sen0599', name: tx('Sonar sensor (DFRobot SEN0599)'), does: tx('Sonar, second try. One points forward, one points down for depth.'), group: 'Sensors', qty: 2, unitWon: null, priceKind: null, status: 'ON', note: tx('The first order was cancelled for slow shipping; the second came. Both on the robot (Eddie, Dec 7, 2026). Their readings show on the phone page since Dec 1.'), failureId: 'sonar-2' },
   { id: 'deeper', name: tx('Sonar (Deeper CHIRP+ 3)'), does: tx('Sonar, third try.'), group: 'Sensors', qty: 1, unitWon: null, priceKind: null, status: 'WAITING', note: tx('Arrived Nov 29. It would not charge.'), failureId: 'sonar-3' },
   { id: 'tilt-sensor', name: tx('Tilt sensor'), does: tx('Was the tip-over stop.'), group: 'Sensors', qty: 1, unitWon: 3000, priceKind: 'receipt', status: 'DEAD', note: tx('Killed by the wiring mistake that damaged ESP32 number 2. Removed for good on Nov 28.'), failureId: 'tilt-sensor' },
   { id: 'gps', name: tx('GPS'), does: tx('Meant to tell where the boat is.'), group: 'Sensors', qty: 1, unitWon: 15000, priceKind: 'receipt', status: 'SPARE', note: tx('Worked on the bench on Nov 21–22. Disconnected now, and not on the robot. Eddie confirmed this on Dec 4.'), failureId: null },

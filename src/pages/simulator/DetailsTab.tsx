@@ -40,14 +40,14 @@ export function DetailsTab({ def, env, initial, a, overrides, onOverride }: Prop
           <h3>Environment</h3>
           <dl className="kv">
             <KV k="Current" v={`${env.currentSpeed} m/s toward ${flowWord(env.currentDirDeg)} (${env.currentDirDeg}°)`} />
-            <KV k="Water depth" v={`${env.depth} m (scenario; the robot cannot measure it)`} />
+            <KV k="Water depth" v={`${env.depth} m`} />
             <KV k="Light" v={env.ambient} />
             <KV k="WiFi at reference distance" v={`${env.rssiNominal} dBm at ${a.rssiRefDist} m`} />
             <KV k="WiFi interruptions" v={env.dropouts.length ? env.dropouts.map((d) => `${d.start} s for ${d.duration} s`).join('; ') : 'none'} />
             <KV k="LiDAR readings valid" v={`${Math.round(env.lidarAvailability * 100)} % on average, bursts of ${env.lidarBurst} s`} />
             <KV k="Obstacles" v={def.world.obstacles.filter((o) => o.kind !== 'building').map((o) => `${o.id} ${o.label.toLowerCase()}`).join(', ') || 'buildings only'} />
             <KV k="Heat sources" v={def.world.heat.map((h) => `${h.id} ${h.label.toLowerCase()}, +${h.dT} °C${h.visible < 1 ? `, ${Math.round(h.visible * 100)} % visible` : ''}`).join('; ') || 'none'} />
-            {def.world.submerged.length ? <KV k="Under the surface" v={def.world.submerged.map((s) => `${s.id} ${s.label.toLowerCase()} (no sensor can see it)`).join('; ')} /> : null}
+            {def.world.submerged.length ? <KV k="Under the surface" v={def.world.submerged.map((s) => `${s.id} ${s.label.toLowerCase()}`).join('; ')} /> : null}
           </dl>
         </section>
       </div>

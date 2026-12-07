@@ -68,7 +68,7 @@ export const HOW = {
     { id: 'heat-camera', pin: 'sensors', name: tx('Heat camera'), does: tx('Shows warm things as a live picture on the phone. A heat camera cannot see under water.'), claimId: 'heat-camera' },
     { id: 'lights', pin: null, name: tx('Lights'), does: tx('Two searchlights, and red and green light strips.'), claimId: 'lights' },
     { id: 'lidar', pin: null, name: tx('LiDAR'), does: tx('A laser scanner, to map what is above the water.'), claimId: 'lidar' },
-    { id: 'sonar', pin: null, name: tx('Sonar'), does: tx('For finding things under muddy water. Its readings show on the phone page.'), claimId: 'sonar' },
+    { id: 'sonar', pin: null, name: tx('Sonar'), does: tx('Two sonar sensors under the water: one looks ahead, one measures the depth. Their readings show on the phone page.'), claimId: 'sonar' },
     { id: 'leak', pin: null, name: tx('Leak sensor'), does: tx('Meant to stop the motors if water gets into the box.'), claimId: 'leak' },
     { id: 'gps', pin: null, name: tx('GPS'), does: tx('Meant to tell where the boat is.'), claimId: 'gps' },
     { id: 'camera', pin: null, name: tx('Normal camera'), does: tx('Meant to show the rescuer what the boat sees.'), claimId: 'camera' },

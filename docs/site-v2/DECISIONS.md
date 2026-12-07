@@ -666,8 +666,25 @@ Works, Limitations and Improvements now?", he answered "Yes, regroup". Done:
   brief still says the SEN0599 was cancelled; this entry replaces that line.
 - Eddie's notes of Dec 5 said no sonar works; his answer of Dec 7 dates the first readings
   to Dec 1. The site follows the Dec 7 answer.
-- The simulator does not model the sonar yet (its pointing direction and range are not
-  recorded), so it reads "not modelled" there instead of "NON-OPERATIONAL".
+- (Superseded below the same day) The simulator first read the sonar as "not modelled"
+  instead of "NON-OPERATIONAL", while its pointing direction was not recorded.
 - Asked whether the Lucky fish finder is on the robot or still a spare, Eddie answered "On
   the robot". Asked the same about its printed holder (Plate 8), he answered "On the
   robot". Both receipt lines are now On the robot (both were Spare on Dec 4).
+- Asked which way the SEN0599 points, Eddie answered "Forward and depth", then "there are
+  two", then "two sen 0599s + fish finder": two SEN0599s are on the robot, one pointing
+  forward and one pointing down for depth, and the fish finder is the backup. The receipt
+  line is now 2 × SEN0599 (still no price), and the `sonar` claim, the robot's sonar part
+  and the `sonar-2` fix say so. The Dec 1 readings on the phone page are taken to cover
+  both units; Eddie has not said otherwise.
+- The simulator models both: the forward one as one level beam that echoes what is under
+  the surface ahead (a distance, no direction), the down one as the depth under the hull.
+  Their range (3 m), beam (20°), ping rate (5 a second), noise and share of pings with a
+  reading are modelling choices on the Assumptions tab. The fish finder is not an input.
+- The simulated operator does not steer by the sonar (one line in every report's
+  limitations). Steering by it was tried and changed published results: in the Narrow
+  passage the beam echoes the gap's sides, and with no direction the operator swerves for
+  them (PASS became WARNING, then FAIL); around the submerged bollard, the echo leaves the
+  narrow beam once the boat turns, so the boat still clipped it unless the operator
+  remembers where it was. How the operator should use the sonar is Eddie's call. With the
+  sonar as a sensor only, all 15 results are unchanged.

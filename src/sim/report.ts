@@ -48,7 +48,9 @@ export function sensorInputs(run: Pick<RunResult, 'env'>, a: Assumptions): Senso
   return [
     { sensor: 'Heat camera', state: 'modelled', input: `Modelled picture and detector. FOV ${a.fovDeg}°, ${a.resX} px wide, noise ${a.netd} °C, water clutter ${clutter} °C.` },
     { sensor: 'LiDAR', state: 'modelled', input: `Modelled. ${a.lidarBeams} beams over ${a.lidarSpanDeg}°, ${a.lidarRange} m range, ${Math.round(run.env.lidarAvailability * 100)} % of readings valid on average.` },
-    { sensor: 'Sonar', state: 'not modelled', input: 'No input.' },
+    { sensor: 'Sonar, forward (SEN0599)', state: 'modelled', input: `Modelled. A level beam ahead under the water, ${a.sonarBeamDeg}° wide, ${a.sonarRange} m range, ${a.sonarRate} pings/s, ${Math.round(a.sonarValid * 100)} % of pings return a reading.` },
+    { sensor: 'Sonar, down (SEN0599)', state: 'modelled', input: `Modelled. Water depth under the hull, ${a.sonarRate} pings/s, noise ${a.sonarNoise} m, ${Math.round(a.sonarValid * 100)} % of pings return a reading.` },
+    { sensor: 'Fish finder', state: 'not used', input: 'Depth on its own screen only. Not an input.' },
     { sensor: 'Tilt sensor', state: 'absent', input: 'ABSENT (removed Nov 28, 2026). No input; no tip-over stop.' },
     { sensor: 'GPS', state: 'not used', input: 'Disconnected. Not used.' },
     { sensor: 'Normal camera', state: 'absent', input: 'No input.' },
@@ -80,7 +82,7 @@ export function buildReport(run: RunResult, a: Assumptions, generatedAt = new Da
       environment: {
         'Current (m/s)': run.env.currentSpeed,
         'Current flows toward (°, 0 = east)': run.env.currentDirDeg,
-        'Water depth (m, scenario; the sonar is not modelled)': run.env.depth,
+        'Water depth (m, scenario)': run.env.depth,
         Light: run.env.ambient,
         'WiFi at reference distance (dBm)': run.env.rssiNominal,
         'WiFi interruptions': run.env.dropouts.length ? run.env.dropouts.map((d) => `${d.start} s for ${d.duration} s`).join('; ') : 'none',
@@ -96,7 +98,7 @@ export function buildReport(run: RunResult, a: Assumptions, generatedAt = new Da
       world: {
         obstacles: w.obstacles.filter((o) => o.kind !== 'building').map((o) => `${o.id}: ${o.label}${o.drifts ? ' (drifting)' : ''}`),
         heatSources: w.heat.map((h) => `${h.id}: ${h.label}, ${h.dT} °C above water${h.visible < 1 ? `, ${Math.round(h.visible * 100)} % visible` : ''} [ground truth: ${h.kind === 'human' ? 'simulated person' : 'not a person'}]`),
-        submergedHazards: w.submerged.map((s) => `${s.id}: ${s.label} (not sensed: the sonar is not modelled)`),
+        submergedHazards: w.submerged.map((s) => `${s.id}: ${s.label}`),
       },
       sensorInputs: sensorInputs(run, a),
       changedAssumptions: changedAssumptions(a).map((d) => ({ key: d.key, label: d.label, value: a[d.key as keyof Assumptions], default: d.default, unit: d.unit })),
@@ -114,6 +116,7 @@ export function buildReport(run: RunResult, a: Assumptions, generatedAt = new Da
       { label: 'Mean / 95th pct latency', value: `${m.meanLatency ?? 'n/a'} / ${m.p95Latency ?? 'n/a'} ms` },
       { label: 'Failsafe events / time', value: `${m.failsafeCount} / ${m.failsafeTime.toFixed(1)} s` },
       { label: 'LiDAR valid readings', value: `${m.lidarAvailability.toFixed(1)} % (${m.lidarUnavailable} unavailable)` },
+      { label: 'Forward sonar pings with a reading', value: `${m.sonarAvail.toFixed(1)} %` },
       { label: 'Track error, 95th pct', value: m.p95Xte === null ? 'n/a' : `${m.p95Xte.toFixed(2)} m` },
       { label: 'Displacement by current', value: `${m.driftTotal.toFixed(2)} m` },
       { label: 'Final displacement from start', value: `${m.finalDisp.toFixed(2)} m` },

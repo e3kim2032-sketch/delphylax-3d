@@ -32,6 +32,8 @@ const C = {
   heatEdge: 'rgba(232, 101, 79, 0.32)',
   hull: '#e4ebf0',
   pod: '#ff8a5c',
+  sonar: 'rgba(167, 139, 250, 0.9)',
+  sonarFill: 'rgba(167, 139, 250, 0.08)',
 }
 
 const MONO = '"Atkinson Hyperlegible Mono", ui-monospace, monospace'
@@ -117,7 +119,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, W: number, Hpx: number,
     ctx.arc(px(v, h.x), py(v, h.y), Math.max(5, h.r * s), 0, Math.PI * 2)
     ctx.stroke()
     ctx.restore()
-    label(ctx, `${h.id} ${h.label.toLowerCase()} (not sensed)`, px(v, h.x) + Math.max(7, h.r * s) + 3, py(v, h.y) + 4, 'rgba(229, 83, 75, 0.85)', 10)
+    label(ctx, `${h.id} ${h.label.toLowerCase()} (under water)`, px(v, h.x) + Math.max(7, h.r * s) + 3, py(v, h.y) + 4, 'rgba(229, 83, 75, 0.85)', 10)
   }
 
   world.obstacles.forEach((o, i) => {
@@ -139,6 +141,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, W: number, Hpx: number,
   ctx.lineWidth = 1
   ctx.stroke()
 
+  if (sample) drawSonar(ctx, v, sample, pose, { x: pose.x + Math.cos(pose.psi) * a.hullLength * 0.5, y: pose.y + Math.sin(pose.psi) * a.hullLength * 0.5 }, a)
   if (sample) drawLidar(ctx, v, sample, pose, bow, a)
   if (sc.run) drawTrail(ctx, v, sc.run, sc.t, pose)
 
@@ -350,6 +353,43 @@ function drawLidar(ctx: CanvasRenderingContext2D, v: View, sample: Sample, pose:
       ctx.fill()
     }
   }
+}
+
+/**
+ * The forward sonar's beam under the water. It gives a distance and no direction, so an
+ * echo is drawn as an arc across the whole beam at that distance. No reading: a dashed
+ * outline, never a distance.
+ */
+function drawSonar(ctx: CanvasRenderingContext2D, v: View, sample: Sample, pose: Pose, bow: { x: number; y: number }, a: Assumptions) {
+  const bx = px(v, bow.x)
+  const by = py(v, bow.y)
+  const half = (a.sonarBeamDeg * Math.PI) / 360
+  const reach = a.sonarRange * v.s
+  const { status, range } = sample.sonar
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(bx, by)
+  ctx.arc(bx, by, reach, -pose.psi - half, -pose.psi + half)
+  ctx.closePath()
+  if (status === 'unavailable') {
+    ctx.setLineDash([2, 3])
+    ctx.strokeStyle = 'rgba(160, 172, 182, 0.6)'
+  } else {
+    ctx.fillStyle = C.sonarFill
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.3)'
+  }
+  ctx.lineWidth = 1
+  ctx.stroke()
+  if (status === 'echo' && range !== null) {
+    ctx.setLineDash([])
+    ctx.strokeStyle = C.sonar
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.arc(bx, by, range * v.s, -pose.psi - half, -pose.psi + half)
+    ctx.stroke()
+  }
+  ctx.restore()
 }
 
 /** the track so far, coloured by what the controller was doing */

@@ -27,7 +27,7 @@ export const HARDWARE: HardwareItem[] = [
   { claimId: 'gps', simRole: 'Not used. The operator judges position by eye.' },
   { claimId: 'camera', simRole: 'Not modelled.' },
   { claimId: 'leak', simRole: 'Not modelled.' },
-  { claimId: 'sonar', simRole: 'Not modelled: no input in any experiment, so nothing under the surface is seen.' },
+  { claimId: 'sonar', simRole: 'Both modelled: the forward one echoes what is under the surface ahead, as a distance with no direction; the down one reads the depth. Their range, beam and ping rate are assumptions.' },
   { claimId: 'tilt', simRole: 'No roll or pitch input and no tip-over stop: a safety limitation of every run.' },
   { claimId: 'water-test', simRole: '' },
   { claimId: 'floats', simRole: 'Modelled upright. Stability and roll are not modelled.' },
@@ -82,7 +82,7 @@ export function commonLimitations(): string[] {
   const tilt = byId.get('tilt')
   return [
     `Safety: no tip-over protection. ${tilt ? t(tilt.evidence) : 'The tilt sensor was removed.'} Roll and pitch are not modelled.`,
-    'The sonar is not modelled: nothing under the surface is sensed.',
+    'The simulated operator does not steer by the sonar: its echoes are logged and shown, not acted on.',
     'The controller models a person driving from the phone, plus a failsafe, return on low charge and obstacle avoidance, none of which is in the robot’s current program.',
     'No position sensor is in use (GPS disconnected). Positions and drift are the simulator’s own ground truth.',
     'Model constants are the editable assumptions; the hull length and the 11.1 V, 3-cell pack are documented.',

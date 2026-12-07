@@ -82,7 +82,12 @@ function batteryLine(m: Metrics): string {
 }
 
 function submergedLine(m: Metrics): string[] {
-  return m.submergedPasses.length ? [`Passed over ${m.submergedPasses.join(', ')} with no warning: no working sensor can see under the surface.`] : []
+  return Object.keys(m.submergedMinClear).map((id) => {
+    const echo = m.sonarEchoT[id]
+    const passed = m.submergedPasses.includes(id)
+    if (echo === undefined) return passed ? `${id} was not in the forward sonar’s beam before the boat passed over it.` : `${id} was never in the forward sonar’s beam; closest pass ${f2(m.submergedMinClear[id])} m.`
+    return passed ? `The forward sonar echoed ${id} at t = ${f1(echo)} s; the boat passed over it.` : `The forward sonar echoed ${id} at t = ${f1(echo)} s; closest pass ${f2(m.submergedMinClear[id])} m.`
+  })
 }
 
 const base: Omit<EnvironmentSpec, 'currentSpeed' | 'rssiNominal'> = {
@@ -428,7 +433,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('detect', 'First LiDAR echo from the debris', 's', 0.3, 1, (m) => m.firstEchoT.D1 ?? null),
       isTrue('complete', 'Transit finished', (m) => m.missionComplete, 'WARNING'),
     ],
-    limitations: ['LiDAR sees only above the water: debris floating just under the surface would not be seen, and the sonar is not modelled.', 'LiDAR range and how it sees wet, dark debris are assumptions.'],
+    limitations: ['LiDAR sees only above the water; the forward sonar sees under it, as a distance with no direction.', 'LiDAR range and how it sees wet, dark debris are assumptions.'],
     recommendations: ['Bench test the LiDAR: log readings at a wall and at a floating board from 0.5 to 8 m.', 'In water, tow a floating board across the boat’s path and record what the LiDAR returns, including missing readings over the water.'],
     observe: (m) => [
       m.firstEchoT.D1 === undefined ? 'The LiDAR never returned an echo from the debris.' : `First echo from the debris at t = ${m.firstEchoT.D1.toFixed(2)} s.`,

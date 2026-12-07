@@ -31,7 +31,7 @@ export interface Obstacle {
   drifts: boolean
 }
 
-/** Something under the surface that no modelled sensor can see (the sonar is not modelled). */
+/** Something under the surface: LiDAR cannot see it; the forward sonar can. */
 export interface SubmergedHazard {
   id: string
   label: string
@@ -78,7 +78,7 @@ export interface EnvironmentSpec {
   currentSpeed: number
   /** direction the water flows toward, degrees (0 = east / right, 90 = north / up) */
   currentDirDeg: number
-  /** scenario water depth, m (no modelled sensor measures it: the sonar is not modelled) */
+  /** scenario water depth, m (the down sonar reads it, with noise) */
   depth: number
   ambient: 'day' | 'night'
   /** WiFi signal at the reference distance from the phone, dBm */
@@ -176,6 +176,19 @@ export interface LidarReading {
   hitId: string | null
 }
 
+/**
+ * One ping of the forward sonar. Like a LiDAR beam it is an echo, no echo within range, or
+ * no reading at all; a ping with no reading is never clear water. It gives a distance, not
+ * a direction.
+ */
+export interface SonarReading {
+  status: LidarStatus
+  /** metres; only for 'echo' */
+  range: number | null
+  /** ground truth for evaluation only: what the ping really hit */
+  hitId: string | null
+}
+
 export type HeatState = 'none' | 'candidate' | 'confirmed' | 'rejected'
 
 export type Mode = 'idle' | 'follow' | 'open-loop' | 'hold' | 'withdraw' | 'return' | 'complete' | 'cutoff' | 'aborted'
@@ -226,6 +239,10 @@ export interface Sample {
   /** nearest valid echo, m; null if no valid echo */
   lidarMin: number | null
   beams: LidarReading[]
+  /** newest forward sonar ping (status and range, m) */
+  sonar: { status: LidarStatus; range: number | null }
+  /** newest down sonar reading: water depth under the hull, m; null when the ping gave no reading */
+  depthRead: number | null
   /** positions of drifting obstacles, flat [x, y, ...] in world.obstacles order (static ones repeat) */
   obsPos: number[]
   currentSpeed: number
@@ -337,6 +354,12 @@ export interface Metrics {
   saturatedShare: number
   lightsEnergyShare: number
   submergedPasses: string[]
+  /** first forward sonar echo from each thing it hit, s (ground truth for evaluation) */
+  sonarEchoT: Record<string, number>
+  /** closest pass to each submerged hazard, m from the hull's edge (negative: passed over it) */
+  submergedMinClear: Record<string, number>
+  /** share of forward sonar pings that returned a reading, % */
+  sonarAvail: number
   openLoop: { yawRateDegS: number; turnRadius: number | null; headingChange10s: number; lateral10s: number } | null
   /** mean steering trim the operator needed while correcting an imbalance, % */
   trim: number | null

@@ -1,6 +1,6 @@
 // Headless check of the simulation engine (src/sim): runs all 15 experiments, checks they
 // are deterministic, that the physical relationships point the right way, and that the
-// integrity rules hold (labels, unavailable LiDAR data, sonar, tilt, Pod).
+// integrity rules hold (labels, unavailable LiDAR and sonar data, tilt, Pod).
 //
 // usage: node tools/check/sim.mjs [--table]
 // Loads the TypeScript sources through Vite (already a dev dependency); nothing is built.
@@ -120,6 +120,23 @@ try {
     assert.ok(runs['lidar-uncertainty'].metrics.lidarAvailability < 75)
     assert.ok(runs['lidar-uncertainty'].metrics.unknownSlowTime > 0)
   })
+  check('a sonar ping with no reading carries no distance', () => {
+    for (const r of Object.values(runs)) for (const s of r.samples) if (s.sonar.status !== 'echo') assert.equal(s.sonar.range, null)
+    assert.ok(Object.values(runs).some((r) => r.samples.some((s) => s.sonar.status === 'unavailable')))
+    assert.ok(Object.values(runs).some((r) => r.samples.some((s) => s.depthRead === null)))
+  })
+  check('the forward sonar echoes the submerged bollard ahead of the boat in the baseline search', () => {
+    const r = runs.baseline
+    const echo = r.metrics.sonarEchoT.S1
+    assert.ok(echo !== undefined, 'no echo from S1')
+    const pass = r.events.find((e) => e.kind === 'submerged')
+    if (pass) assert.ok(echo < pass.t, `echo ${echo} not before pass ${pass.t}`)
+  })
+  check('the down sonar reads the scenario depth, with noise', () => {
+    const d = runs.baseline.samples.map((s) => s.depthRead).filter((x) => x !== null)
+    const mean = d.reduce((p, q) => p + q, 0) / d.length
+    assert.ok(Math.abs(mean - runs.baseline.env.depth) < 0.02, `mean ${mean}`)
+  })
   check('the warm object is never counted as a person detection', () => {
     const m = runs['false-positive'].metrics
     assert.equal(m.falsePositives, 0)
@@ -136,10 +153,13 @@ try {
     assert.ok(r.events.some((e) => e.kind === 'pod-release' && /SIMULATED/.test(e.message)))
   })
   const reports = EXPERIMENTS.map((d) => buildReport(runs[d.slug], A, '2026-12-07T00:00:00.000Z'))
-  check('every report carries the integrity label, the sonar as not modelled and the tilt limitation', () => {
+  check('every report carries the integrity label, both sonars modelled, the fish finder unused and the tilt limitation', () => {
     for (const r of reports) {
       assert.equal(r.integrityLabel, INTEGRITY_LABEL)
-      assert.ok(r.configuration.sensorInputs.some((s) => s.sensor === 'Sonar' && s.state === 'not modelled'))
+      const input = (name) => r.configuration.sensorInputs.find((s) => s.sensor === name)?.state
+      assert.equal(input('Sonar, forward (SEN0599)'), 'modelled')
+      assert.equal(input('Sonar, down (SEN0599)'), 'modelled')
+      assert.equal(input('Fish finder'), 'not used')
       assert.ok(r.limitations.some((l) => /tip-over/.test(l)), `${r.experiment.id} lacks the tilt limitation`)
       assert.ok(r.recommendations.length > 0)
     }
@@ -159,10 +179,11 @@ try {
     assert.equal(j.reports.length, 15)
     assert.ok(j.assumptions.every((a) => a.verified === false))
   })
-  check('telemetry CSV marks unavailable LiDAR beams as UNAVAILABLE', () => {
+  check('telemetry CSV marks missing LiDAR and sonar readings, never as a distance', () => {
     const csv = telemetryToCsv(runs['lidar-uncertainty'])
     assert.ok(csv.includes('UNAVAILABLE'))
-    assert.ok(csv.includes('NOT MODELLED'))
+    assert.ok(csv.split('\r\n')[0].includes('sonar_ahead_m,sonar_depth_m'))
+    assert.ok(csv.includes('NO READING'))
   })
 
   const tally = (r) => EXPERIMENTS.filter((d) => runs[d.slug].evaluation.result === r).length

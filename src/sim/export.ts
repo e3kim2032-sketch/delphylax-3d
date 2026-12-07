@@ -129,7 +129,8 @@ export function telemetryToCsv(run: RunResult): string {
     'track_error_m',
     'mode',
     'tilt_sensor',
-    'sonar',
+    'sonar_ahead_m',
+    'sonar_depth_m',
   ]
   const rows = run.samples.map((s) => [
     INTEGRITY_LABEL,
@@ -164,7 +165,8 @@ export function telemetryToCsv(run: RunResult): string {
     s.xte ?? '',
     s.mode,
     'ABSENT',
-    'NOT MODELLED',
+    s.sonar.status === 'echo' ? (s.sonar.range as number).toFixed(2) : s.sonar.status === 'no-echo' ? 'clear' : 'NO READING',
+    s.depthRead ?? 'NO READING',
   ])
   return toCsv(header, rows)
 }

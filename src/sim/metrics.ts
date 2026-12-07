@@ -23,6 +23,10 @@ export interface Trackers {
   lightsEnergy: number
   totalEnergy: number
   submergedPasses: string[]
+  sonarPings: number
+  sonarUnavailable: number
+  sonarEchoT: Record<string, number>
+  submergedMinClear: Record<string, number>
   coverage: number
   returnT: number | null
   returnedHome: boolean
@@ -210,6 +214,9 @@ export function computeMetrics(inp: MetricsInput): Metrics {
     saturatedShare: maxCmd.length ? round2((100 * maxCmd.filter((c) => c >= 95).length) / maxCmd.length) : 0,
     lightsEnergyShare: tr.totalEnergy > 0 ? round2((100 * tr.lightsEnergy) / tr.totalEnergy) : 0,
     submergedPasses: tr.submergedPasses,
+    sonarEchoT: tr.sonarEchoT,
+    submergedMinClear: Object.fromEntries(Object.entries(tr.submergedMinClear).map(([k, v]) => [k, round2(v)])),
+    sonarAvail: tr.sonarPings ? round2((100 * (tr.sonarPings - tr.sonarUnavailable)) / tr.sonarPings) : 0,
     openLoop,
     trim,
     closedLoopP95Xte: closedLoopP95Xte === null ? null : round2(closedLoopP95Xte),

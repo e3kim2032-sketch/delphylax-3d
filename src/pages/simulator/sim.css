@@ -546,6 +546,13 @@ select {
   border-radius: 50%;
   border: 1.2px dashed var(--fail);
 }
+.sim-legend .arc {
+  width: 10px;
+  height: 14px;
+  border-right: 2px solid rgba(167, 139, 250, 0.9);
+  border-radius: 0 50% 50% 0 / 0 50% 50% 0;
+  background: rgba(167, 139, 250, 0.12);
+}
 .sim-legend .wedge {
   width: 14px;
   height: 10px;

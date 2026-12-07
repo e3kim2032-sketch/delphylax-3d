@@ -12,6 +12,7 @@ interface Props {
 export function Readouts({ sample: s, env, a, heatCount }: Props) {
   const lidarText = !s ? '—' : s.lidarAvail === 0 ? 'UNAVAILABLE' : `${fmt(s.lidarAvail * 100, 0)} % of beams`
   const lidarMin = !s ? '—' : s.lidarAvail === 0 ? 'no reading' : s.lidarMin === null ? `no echo within ${a.lidarRange} m` : `${fmt(s.lidarMin, 2)} m`
+  const sonarAhead = !s ? '—' : s.sonar.status === 'unavailable' ? 'no reading' : s.sonar.status === 'no-echo' ? `no echo within ${a.sonarRange} m` : `${fmt(s.sonar.range ?? 0, 2)} m`
   return (
     <section className="panel sim-readouts" aria-label="Live telemetry">
       <h2 className="panel__title">Live telemetry</h2>
@@ -28,6 +29,8 @@ export function Readouts({ sample: s, env, a, heatCount }: Props) {
         <Row k="Heat confidence" v={s ? fmt(s.heatConf, 2) : '—'} note={s ? s.heatLabel : heatCount ? `${heatCount} heat source${heatCount > 1 ? 's' : ''} placed` : 'none placed'} />
         <Row k="LiDAR valid" v={lidarText} tone={s && s.lidarAvail === 0 ? 'unavail' : s && s.lidarAvail < 0.6 ? 'warn' : ''} />
         <Row k="LiDAR nearest echo" v={lidarMin} tone={s && s.lidarAvail === 0 ? 'unavail' : ''} />
+        <Row k="Sonar ahead" v={sonarAhead} tone={s?.sonar.status === 'unavailable' ? 'unavail' : ''} note="under water, no direction" />
+        <Row k="Depth, down sonar" v={!s ? '—' : s.depthRead === null ? 'no reading' : `${fmt(s.depthRead, 2)} m`} tone={s && s.depthRead === null ? 'unavail' : ''} note={`scenario ${fmt(env.depth, 1)} m`} />
         <Row k="Water current" v={`${fmt(s ? s.currentSpeed : env.currentSpeed, 2)} m/s`} />
         <Row k="Moved by current" v={s ? `${fmt(s.drift, 2)} m` : '—'} note="displacement, ground truth" />
         <Row k="From start" v={s ? `${fmt(s.disp, 2)} m` : '—'} />
@@ -36,10 +39,8 @@ export function Readouts({ sample: s, env, a, heatCount }: Props) {
       </dl>
       <h3 className="panel__sub">Sensors with no data</h3>
       <dl className="sim-dl">
-        <Row k="Sonar" v="not modelled" tone="unavail" note="no depth, nothing under water" />
         <Row k="Tilt sensor" v="NO SENSOR" tone="fail" note="removed; no tip-over stop" />
         <Row k="GPS" v="not used" tone="unavail" note="disconnected" />
-        <Row k="Water depth" v={`${fmt(env.depth, 1)} m`} note="scenario value" />
       </dl>
     </section>
   )

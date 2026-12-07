@@ -12,7 +12,7 @@
 
 export type AssumptionBasis = 'documented' | 'team-estimate' | 'model'
 
-export type AssumptionGroup = 'Hull and propulsion' | 'Battery and power' | 'WiFi link' | 'Heat camera and detection' | 'LiDAR' | 'Controller and safety responses'
+export type AssumptionGroup = 'Hull and propulsion' | 'Battery and power' | 'WiFi link' | 'Heat camera and detection' | 'LiDAR' | 'Sonar' | 'Controller and safety responses'
 
 export const ASSUMPTION_GROUPS: AssumptionGroup[] = [
   'Hull and propulsion',
@@ -20,6 +20,7 @@ export const ASSUMPTION_GROUPS: AssumptionGroup[] = [
   'WiFi link',
   'Heat camera and detection',
   'LiDAR',
+  'Sonar',
   'Controller and safety responses',
 ]
 
@@ -105,6 +106,13 @@ export const ASSUMPTIONS = [
   A({ key: 'lidarRange', group: 'LiDAR', label: 'Maximum range', unit: 'm', default: 8, min: 1, max: 40, step: 0.5, basis: 'model', source: 'Modelling choice.' }),
   A({ key: 'lidarRate', group: 'LiDAR', label: 'Scans per second', unit: 'Hz', default: 10, min: 1, max: 30, step: 1, basis: 'model', source: 'Modelling choice.' }),
   A({ key: 'lidarNoise', group: 'LiDAR', label: 'Range noise', unit: 'm', default: 0.02, min: 0, max: 0.3, step: 0.01, basis: 'model', source: 'Modelling choice.' }),
+
+  // ---- sonar: two SEN0599s, one forward and one down (status.ts "sonar") ----
+  A({ key: 'sonarRange', group: 'Sonar', label: 'Forward sonar maximum range', unit: 'm', default: 3, min: 0.5, max: 10, step: 0.1, basis: 'model', source: 'Modelling choice.' }),
+  A({ key: 'sonarBeamDeg', group: 'Sonar', label: 'Forward sonar beam width', unit: '°', default: 20, min: 4, max: 60, step: 1, basis: 'model', source: 'Modelling choice. The beam is level, so the bottom is not an echo.' }),
+  A({ key: 'sonarRate', group: 'Sonar', label: 'Pings per second, each sonar', unit: 'Hz', default: 5, min: 1, max: 20, step: 1, basis: 'model', source: 'Modelling choice.' }),
+  A({ key: 'sonarNoise', group: 'Sonar', label: 'Range noise, each sonar', unit: 'm', default: 0.03, min: 0, max: 0.3, step: 0.01, basis: 'model', source: 'Modelling choice.' }),
+  A({ key: 'sonarValid', group: 'Sonar', label: 'Share of pings that return a reading', unit: '', default: 0.9, min: 0.2, max: 1, step: 0.01, basis: 'model', source: 'Modelling choice: muddy water, bubbles and waves cost some pings.' }),
 
   // ---- controller ----
   A({ key: 'avoidDist', group: 'Controller and safety responses', label: 'Distance at which obstacle avoidance starts', unit: 'm', default: 3, min: 1, max: 8, step: 0.1, basis: 'model', source: 'Proposed design.' }),
