@@ -4,7 +4,7 @@ import { JOURNEY } from '../../data/journey'
 import { SITE } from '../../data/site'
 import { failureCounts, failureCounterText } from '../../data/derive'
 import { t } from '../../data/text'
-import { ClaimStamp, useHref } from '../../ui'
+import { useHref } from '../../ui'
 import { scrollToSection } from '../../hooks/useScrollSync'
 import { useSiteStore, useLive3d } from '../../store/useSiteStore'
 import './hero.css'
@@ -14,7 +14,7 @@ import './hero.css'
   docs/site-v2/shots/stills/c-cinematic.png is the picture Eddie picked (its headline has
   since become the robot's name): the camera low
   over the water, the warm low light behind the boat, haze and the light path on the
-  water, searchlights on, the headline top left, the facts strip along the bottom.
+  water, searchlights on, the headline top left, the failure counter along the bottom.
   Since Dec 2026 (look 2) the type is a large serif and nothing is boxed: no pills, no cards.
   The scene itself is src/three/look.ts (look `c`), drawn by the page's 3D scene.
 
@@ -112,17 +112,11 @@ export function Hero() {
       {/* live: the tag sits by the boat's lower edge */}
       {live3d && <div className="hero-tag">{caption}</div>}
 
-      {/* the counter and the three facts: words on the darkened water along the bottom, no boxes */}
+      {/* the counter: words on the darkened water along the bottom, no box */}
       <div className="hero-strip hero-rise">
         <div className="hero-cell">
           <Counter />
         </div>
-        {HERO.facts.map((f) => (
-          <div key={f.claimId} className="hero-cell">
-            <p>{t(f.text)}</p>
-            <ClaimStamp id={f.claimId} plain />
-          </div>
-        ))}
       </div>
     </section>
   )

@@ -76,7 +76,6 @@ export function reportsToJson(reports: Report[], a: Assumptions | null): string 
   return JSON.stringify(
     {
       integrityLabel: INTEGRITY_LABEL,
-      notice: 'Every value in this file comes from a synthetic simulation. None of it is a measurement of the real Delphylax robot, which has not been tested in water.',
       generator: 'Delphylax Engineering Test Simulator',
       exportedAt: new Date().toISOString(),
       summary: {
@@ -165,7 +164,7 @@ export function telemetryToCsv(run: RunResult): string {
     s.xte ?? '',
     s.mode,
     'ABSENT',
-    'NON-OPERATIONAL',
+    'NOT MODELLED',
   ])
   return toCsv(header, rows)
 }

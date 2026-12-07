@@ -45,11 +45,11 @@
 }
 /* proof stamps */
 .stamp--measured { color: #7ed9a2; }
-.stamp--bench { color: #8fc3e6; }
+.stamp--works { color: #8fc3e6; }
 .stamp--simulated { color: #c5b3ff; border-style: dashed; }
-.stamp--planned { color: #aab8c2; border-style: dashed; }
+.stamp--next { color: #aab8c2; border-style: dashed; }
 .stamp--waiting { color: #e9b565; }
-.stamp--removed { color: #ff8a73; }
+.stamp--limit { color: #e9b565; }
 /* failure stamps */
 .stamp--fixed { color: #7ed9a2; }
 .stamp--replaced { color: #8fc3e6; }
@@ -424,11 +424,11 @@
 /* Status colours by name, for anything that is not a stamp              */
 /* ------------------------------------------------------------------ */
 .tone--measured, .tone--fixed, .tone--on { --tone: #7ed9a2; }
-.tone--bench, .tone--replaced, .tone--returned { --tone: #8fc3e6; }
+.tone--works, .tone--replaced, .tone--returned { --tone: #8fc3e6; }
 .tone--simulated { --tone: #c5b3ff; }
-.tone--planned, .tone--spare, .tone--unconfirmed { --tone: #aab8c2; }
-.tone--waiting, .tone--open { --tone: #e9b565; }
-.tone--removed, .tone--dropped, .tone--dead, .tone--cancelled { --tone: #ff8a73; }
+.tone--next, .tone--spare, .tone--unconfirmed { --tone: #aab8c2; }
+.tone--limit, .tone--waiting, .tone--open { --tone: #e9b565; }
+.tone--dropped, .tone--dead, .tone--cancelled { --tone: #ff8a73; }
 
 /* a stamp set in running data: the same word and colour, no box around it */
 .stamp--plain {

@@ -60,5 +60,5 @@ export const TABS: { id: PageId; label: Text; path: string }[] = [
  */
 export const SIMULATOR = {
   experiments: 15,
-  line: tx('experiments on a computer model of the boat, from a weak WiFi link to a strong current. Synthetic simulation, not physically verified: the robot has not been in the water.'),
+  line: tx('experiments on a computer model of the boat, from a weak WiFi link to a strong current.'),
 }

@@ -17,8 +17,8 @@ export function AssumptionsTab({ a, onChange }: Props) {
     <div className="sim-assume">
       <div className="sim-report__actions">
         <span className="note">
-          Fingerprint <span className="mono">{assumptionsHash(a)}</span>, {changed ? `${changed} changed from default` : 'all defaults'}. Every value is unverified: only the hull length and the 3-cell pack are documented, and neither is a performance
-          measurement. Changing a value makes earlier runs stale; press Start to run again.
+          Fingerprint <span className="mono">{assumptionsHash(a)}</span>, {changed ? `${changed} changed from default` : 'all defaults'}. Every value except the ones marked Documented is an unverified assumption. Changing a value makes earlier runs
+          stale; press Start to run again.
         </span>
         <button type="button" className="btn small" onClick={reset} disabled={!changed}>
           Restore all defaults
@@ -63,7 +63,6 @@ export function AssumptionsTab({ a, onChange }: Props) {
                     </td>
                     <td>
                       <span className={`tag ${d.basis === 'documented' ? 'verified' : 'model'}`}>{BASIS[d.basis]}</span>
-                      <span className="tag off">unverified</span>
                     </td>
                     <td className="src">{d.source}</td>
                   </tr>

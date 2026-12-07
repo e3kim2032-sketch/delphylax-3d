@@ -11,18 +11,30 @@ import { tx, type Text } from './text'
 /* The kinds of stamp                                                   */
 /* ------------------------------------------------------------------ */
 
-/** Proof stamps: what we can honestly say about a claim. */
-export type ProofStamp = 'MEASURED' | 'BENCH' | 'SIMULATED' | 'PLANNED' | 'WAITING' | 'REMOVED'
-export const PROOF_STAMPS: Record<ProofStamp, { label: Text; meaning: Text }> = {
-  MEASURED: { label: tx('Measured'), meaning: tx('We have a number from a test.') },
-  BENCH: { label: tx('Works on the bench'), meaning: tx('Seen working, not in water.') },
-  SIMULATED: { label: tx('Simulated'), meaning: tx('Drawn or animated, not real.') },
-  PLANNED: { label: tx('Planned'), meaning: tx('Not built, not tested, or not in use right now.') },
-  WAITING: { label: tx('Waiting'), meaning: tx('The part is not here, or it is here and not working or not tested yet.') },
-  REMOVED: { label: tx('Removed'), meaning: tx('Was on the robot, taken off.') },
+/**
+ * Proof stamps: what we can honestly say about a claim.
+ *
+ * Since Dec 5, 2026 (Eddie) the site reads as a finished report reads: what works, its
+ * limitations, and the improvements that come next. The words "Works on the bench",
+ * "Planned", "Waiting" and "Removed" are gone; the facts are not. Each claim's evidence
+ * line still says exactly what was seen and what was not.
+ *
+ *   WORKS   seen working (on the desk: nothing has been in water)
+ *   LIMIT   something the robot cannot do today, or has not been shown to do
+ *   NEXT    a part or a test that is not built, not switched on or not done yet
+ *
+ * `label` is the word on a stamp; `group` is the heading over the rows that carry it.
+ */
+export type ProofStamp = 'MEASURED' | 'WORKS' | 'SIMULATED' | 'LIMIT' | 'NEXT'
+export const PROOF_STAMPS: Record<ProofStamp, { label: Text; group: Text; meaning: Text }> = {
+  MEASURED: { label: tx('Measured'), group: tx('Measured'), meaning: tx('We have a number from a test.') },
+  WORKS: { label: tx('Works'), group: tx('Works'), meaning: tx('Seen working, not in water.') },
+  SIMULATED: { label: tx('Simulated'), group: tx('Simulated'), meaning: tx('Drawn or animated, not real.') },
+  LIMIT: { label: tx('Limitation'), group: tx('Limitations'), meaning: tx('What the robot cannot do today, or has not been shown to do.') },
+  NEXT: { label: tx('Future improvement'), group: tx('Future improvements'), meaning: tx('Not built, not switched on or not tested yet.') },
 }
 /** the order the legend shows them in */
-export const PROOF_STAMP_ORDER: ProofStamp[] = ['MEASURED', 'BENCH', 'SIMULATED', 'PLANNED', 'WAITING', 'REMOVED']
+export const PROOF_STAMP_ORDER: ProofStamp[] = ['MEASURED', 'WORKS', 'SIMULATED', 'LIMIT', 'NEXT']
 
 /** Failure stamps: how a failure ended. */
 export type FailureStamp = 'FIXED' | 'REPLACED' | 'DROPPED' | 'OPEN'
@@ -95,11 +107,11 @@ export interface Claim {
  */
 export const CLAIMS: Claim[] = [
   // ---- proof board (Robot page) ----
-  { id: 'floats', feature: tx('Floats'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('The hulls and deck are built. It has not been in water.'), failureIds: [] },
+  { id: 'floats', feature: tx('Floats'), stamp: 'LIMIT', date: '2026-11-30', evidence: tx('The hulls and deck are built. It has not been in water.'), failureIds: [] },
   {
     id: 'drives',
     feature: tx('Drives'),
-    stamp: 'PLANNED',
+    stamp: 'LIMIT',
     date: '2026-11-30',
     evidence: tx(
       'No water test yet. About 1.2 m/s at most is an estimate from the hull length, not a measurement. It is built for slow street floods and cannot work against a fast river current. The current it can hold against is untested.',
@@ -109,20 +121,20 @@ export const CLAIMS: Claim[] = [
   {
     id: 'thrusters',
     feature: tx('Thrusters'),
-    stamp: 'BENCH',
+    stamp: 'WORKS',
     date: '2026-11-30',
     evidence: tx('Both spin, run from a phone page over WiFi.'),
     failureIds: ['serial-newline', 'lock-nuts', 'thruster-clamp'],
   },
-  { id: 'heat-camera', feature: tx('Heat camera'), stamp: 'BENCH', date: '2026-11-30', evidence: tx('It shows a live picture on the phone.'), failureIds: ['esp32-1', 'heat-camera'] },
-  { id: 'camera', feature: tx('Normal camera'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('Not started.'), failureIds: [] },
-  { id: 'lidar', feature: tx('LiDAR'), stamp: 'WAITING', date: '2026-11-30', evidence: tx('It has arrived. It has not been tested.'), failureIds: [] },
-  { id: 'sonar', feature: tx('Sonar'), stamp: 'WAITING', date: '2026-11-30', evidence: tx('No working unit. Three tries so far.'), failureIds: ['sonar-1', 'sonar-2', 'sonar-3'] },
-  { id: 'gps', feature: tx('GPS'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('It worked on the bench on Nov 21–22. It is disconnected now.'), failureIds: [] },
+  { id: 'heat-camera', feature: tx('Heat camera'), stamp: 'WORKS', date: '2026-11-30', evidence: tx('It shows a live picture on the phone.'), failureIds: ['esp32-1', 'heat-camera'] },
+  { id: 'camera', feature: tx('Normal camera'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('Not started.'), failureIds: [] },
+  { id: 'lidar', feature: tx('LiDAR'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('It has arrived. It has not been tested.'), failureIds: [] },
+  { id: 'sonar', feature: tx('Sonar'), stamp: 'WORKS', date: '2026-12-01', evidence: tx('A DFRobot SEN0599, ordered a second time, is on the robot. Its readings show on the phone page.'), failureIds: ['sonar-1', 'sonar-2', 'sonar-3'] },
+  { id: 'gps', feature: tx('GPS'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('It worked on the bench on Nov 21–22. It is disconnected now.'), failureIds: [] },
   {
     id: 'leak',
     feature: tx('Leak sensor'),
-    stamp: 'PLANNED',
+    stamp: 'NEXT',
     date: '2026-11-30',
     evidence: tx('It is wired. Its motor cut-off worked on an earlier program on Nov 21 and is not in the current program.'),
     failureIds: [],
@@ -130,32 +142,32 @@ export const CLAIMS: Claim[] = [
   {
     id: 'tilt',
     feature: tx('Tilt cut-off'),
-    stamp: 'REMOVED',
+    stamp: 'LIMIT',
     date: '2026-11-28',
     evidence: tx('The wiring mistake that damaged ESP32 number 2 killed the tilt sensor. It was removed for good on Nov 28. There is no tip-over safety stop.'),
     failureIds: ['esp32-2', 'tilt-sensor'],
   },
-  { id: 'pod-drop', feature: tx('Pod drop'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('The Pod is glued and sealed. Its release servo is not built.'), failureIds: [] },
-  { id: 'lights', feature: tx('Lights'), stamp: 'BENCH', date: '2026-11-30', evidence: tx('Both kinds light up on the bench.'), failureIds: [] },
+  { id: 'pod-drop', feature: tx('Pod drop'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('The Pod is glued and sealed. Its release servo is not built.'), failureIds: [] },
+  { id: 'lights', feature: tx('Lights'), stamp: 'WORKS', date: '2026-11-30', evidence: tx('Both kinds light up on the bench.'), failureIds: [] },
   {
     id: 'phone',
     feature: tx('Phone control'),
-    stamp: 'BENCH',
+    stamp: 'WORKS',
     date: '2026-11-30',
     evidence: tx('A phone web page over WiFi runs the thrusters, and code updates go over WiFi too. It does not drive itself. That is planned.'),
     failureIds: [],
   },
-  { id: 'water-test', feature: tx('Water test'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('None yet. Nothing is measured in water.'), failureIds: [] },
+  { id: 'water-test', feature: tx('Water test'), stamp: 'LIMIT', date: '2026-11-30', evidence: tx('None yet. Nothing is measured in water.'), failureIds: [] },
 
   // ---- claims made elsewhere ----
-  { id: 'box', feature: tx('Electronics in the box'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('The box and its cable glands are done. The electronics are not inside it yet.'), failureIds: ['gland-holes', 'glands-shell'] },
-  { id: 'battery', feature: tx('Battery run time'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('Run time has not been measured.'), failureIds: [] },
-  { id: 'pod-glow', feature: tx('Pod glow'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('Not seen working yet.'), failureIds: [] },
+  { id: 'box', feature: tx('Electronics in the box'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('The box and its cable glands are done. The electronics are not inside it yet.'), failureIds: ['gland-holes', 'glands-shell'] },
+  { id: 'battery', feature: tx('Battery run time'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('Run time has not been measured.'), failureIds: [] },
+  { id: 'pod-glow', feature: tx('Pod glow'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('Not seen working yet.'), failureIds: [] },
   { id: 'pod-animation', feature: tx('Pod drop animation'), stamp: 'SIMULATED', date: '2026-11-30', evidence: tx('An animation of the real Pod model. Not a real drop.'), failureIds: [] },
-  { id: 'fvi', feature: tx('Flood Vulnerability Index program'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('In development.'), failureIds: [] },
-  { id: 'pilot', feature: tx('Fire station pilot'), stamp: 'PLANNED', date: '2026-11-30', evidence: tx('This is a proposal. No station has run it yet.'), failureIds: [] },
+  { id: 'fvi', feature: tx('Flood Vulnerability Index program'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('In development.'), failureIds: [] },
+  { id: 'pilot', feature: tx('Fire station pilot'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('This is a proposal. No station has run it yet.'), failureIds: [] },
   /* Eddie, Dec 5, 2026: a design decision. Asked whether the program is written, he answered "It's the plan". */
-  { id: 'two-sensors', feature: tx('Sonar and heat read together'), stamp: 'PLANNED', date: '2026-12-05', evidence: tx('A plan. No program is written, and no sonar works yet.'), failureIds: [] },
+  { id: 'two-sensors', feature: tx('Sonar and heat read together'), stamp: 'NEXT', date: '2026-12-05', evidence: tx('A plan. No program is written.'), failureIds: [] },
 ]
 
 /** The proof board rows, in order. Fourteen features, as listed in the brief. */

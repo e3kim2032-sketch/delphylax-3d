@@ -1,23 +1,22 @@
-import { HARDWARE_GROUPS, HARDWARE_STATUS } from '../../sim'
+import { fmtDate } from '../../data/derive'
+import { HARDWARE_BY_STAMP } from '../../sim'
 
-/** What is real and what is not, from the site's one status file. */
+/** The real parts, grouped by their stamp in the site's one status file, with what was seen and how the simulator treats each. */
 export function HardwareTab() {
   return (
     <div className="sim-hw">
-      {HARDWARE_GROUPS.map((g) => (
-        <section key={g.id} className={`sim-hw__group ${g.id}`}>
-          <h3>{g.title}</h3>
-          <p className="note">{g.note}</p>
+      {HARDWARE_BY_STAMP.map((g) => (
+        <section key={g.stamp} className={`sim-hw__group ${g.tone}`}>
+          <h3>{g.heading}</h3>
           <ul>
-            {HARDWARE_STATUS.filter((h) => h.group === g.id).map((h) => (
+            {g.items.map((h) => (
               <li key={h.claimId}>
                 <div className="sim-hw__row">
                   <strong>{h.feature}</strong>
-                  <span className={`tag ${g.id}`}>{h.tag}</span>
-                  <span className="note mono">{h.date}</span>
+                  <span className="note mono">{fmtDate(h.date)}</span>
                 </div>
                 <p>{h.evidence}</p>
-                <p className="note">In the simulator: {h.simRole}</p>
+                {h.simRole ? <p className="note">In the simulator: {h.simRole}</p> : null}
               </li>
             ))}
           </ul>

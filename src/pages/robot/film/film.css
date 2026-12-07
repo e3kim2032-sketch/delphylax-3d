@@ -57,7 +57,7 @@ html[data-film='on'] .hud-sections {
   inset: 0;
   /* a phone: dark across the foot, where the titles are, and far enough up that the knight's bright helm
      on the boat never sits behind a line of them; the top of the boat stays in the clear */
-  background: linear-gradient(0deg, rgba(10, 15, 19, 0.96) 0%, rgba(10, 15, 19, 0.9) 46%, rgba(10, 15, 19, 0) 70%);
+  background: linear-gradient(0deg, rgba(10, 15, 19, 0.96) 0%, rgba(10, 15, 19, 0.9) 51%, rgba(10, 15, 19, 0) 75%);
 }
 
 /* ---- the titles ---- */
@@ -161,22 +161,6 @@ html[data-film='on'] .hud-sections {
 .fc-link:hover {
   text-decoration-thickness: 4px;
 }
-/* the hero's three facts, each with its stamp */
-.fc-facts {
-  display: grid;
-  gap: 1.1rem;
-  max-width: 64rem;
-}
-.fc-facts li {
-  display: grid;
-  gap: 0.3rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgba(243, 237, 225, 0.3);
-}
-.fc-facts p {
-  font-size: 1.125rem;
-  line-height: 1.4;
-}
 /* the Pod's plan: a line lights up as the film reaches it */
 .fc-plan {
   counter-reset: plan;
@@ -244,6 +228,10 @@ html[data-film='on'] .hud-sections {
 @media (max-width: 639px) {
   .film-stage:has(.film-sound[data-sound='wait']) .film-model {
     bottom: 3.9rem;
+  }
+  /* and the titles end above the caption, however many lines a beat has */
+  .film-stage:has(.film-sound[data-sound='wait']) .film-titles {
+    padding-bottom: 8rem;
   }
 }
 
@@ -411,17 +399,13 @@ html[data-film='on'] .hud-sections {
   .film-dots {
     right: 0.75rem;
   }
-  .fc-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
 }
 @media (min-width: 1024px) {
   /* a wide screen: the titles stand at the lower left, so the dark gathers there and the boat stays clear */
   .film-shade {
     background:
       linear-gradient(0deg, rgba(10, 15, 19, 0.95) 0%, rgba(10, 15, 19, 0.8) 28%, rgba(10, 15, 19, 0) 64%),
-      radial-gradient(ellipse 68rem 46rem at 6% 74%, rgba(10, 15, 19, 0.88) 0%, rgba(10, 15, 19, 0.6) 46%, rgba(10, 15, 19, 0) 76%);
+      radial-gradient(ellipse 68rem 48rem at 6% 72%, rgba(10, 15, 19, 0.9) 0%, rgba(10, 15, 19, 0.7) 50%, rgba(10, 15, 19, 0) 78%);
   }
   .film-titles {
     padding: 5rem 7rem 6.5rem 5rem;

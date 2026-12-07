@@ -136,10 +136,10 @@ try {
     assert.ok(r.events.some((e) => e.kind === 'pod-release' && /SIMULATED/.test(e.message)))
   })
   const reports = EXPERIMENTS.map((d) => buildReport(runs[d.slug], A, '2026-12-07T00:00:00.000Z'))
-  check('every report carries the integrity label, sonar NON-OPERATIONAL and the tilt limitation', () => {
+  check('every report carries the integrity label, the sonar as not modelled and the tilt limitation', () => {
     for (const r of reports) {
       assert.equal(r.integrityLabel, INTEGRITY_LABEL)
-      assert.ok(r.configuration.sensorInputs.some((s) => s.sensor === 'Sonar' && s.state === 'non-operational'))
+      assert.ok(r.configuration.sensorInputs.some((s) => s.sensor === 'Sonar' && s.state === 'not modelled'))
       assert.ok(r.limitations.some((l) => /tip-over/.test(l)), `${r.experiment.id} lacks the tilt limitation`)
       assert.ok(r.recommendations.length > 0)
     }
@@ -162,7 +162,7 @@ try {
   check('telemetry CSV marks unavailable LiDAR beams as UNAVAILABLE', () => {
     const csv = telemetryToCsv(runs['lidar-uncertainty'])
     assert.ok(csv.includes('UNAVAILABLE'))
-    assert.ok(csv.includes('NON-OPERATIONAL'))
+    assert.ok(csv.includes('NOT MODELLED'))
   })
 
   const tally = (r) => EXPERIMENTS.filter((d) => runs[d.slug].evaluation.result === r).length

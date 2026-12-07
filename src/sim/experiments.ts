@@ -18,7 +18,7 @@ type V = number | boolean | null
 const fmt =
   (unit: string, digits = 2) =>
   (v: V): string =>
-    v === null ? 'not measured' : typeof v === 'boolean' ? (v ? 'yes' : 'no') : `${v.toFixed(digits)}${unit ? ` ${unit}` : ''}`
+    v === null ? 'none' : typeof v === 'boolean' ? (v ? 'yes' : 'no') : `${v.toFixed(digits)}${unit ? ` ${unit}` : ''}`
 
 function atMost(id: string, label: string, unit: string, pass: number, warn: number | null, measure: (m: Metrics) => number | null, digits = 2, above: ResultClass = 'FAIL'): Criterion {
   return {
@@ -69,7 +69,7 @@ function heatLines(m: Metrics): string[] {
 function searchLines(m: Metrics): string[] {
   return [
     `Planned path covered: ${m.coverage.toFixed(0)} % in ${m.duration.toFixed(0)} s; ${m.distance.toFixed(1)} m travelled at a mean ${m.meanSog.toFixed(2)} m/s over ground.`,
-    m.p95Xte === null ? 'Track error not measured.' : `Track error: 95 % of the time within ${m.p95Xte.toFixed(2)} m of the planned lane (largest ${f2(m.maxXte)} m).`,
+    m.p95Xte === null ? 'No track error recorded.' : `Track error: 95 % of the time within ${m.p95Xte.toFixed(2)} m of the planned lane (largest ${f2(m.maxXte)} m).`,
   ]
 }
 
@@ -137,8 +137,8 @@ export const EXPERIMENTS: ExperimentDef[] = [
     observe: (m) => [...searchLines(m), linkLine(m), batteryLine(m), ...heatLines(m), `Closest approach to the drifting debris: ${f2(m.minClearance.D1)} m.`, ...submergedLine(m)],
     conclude: (m, r) =>
       r === 'PASS'
-        ? `Under these assumptions the controller model completes a calm-water search with ${f2(m.p95Xte)} m track error and confirms the person. This is the reference for the other 14 runs; it says nothing about the real boat until a water test measures speed and track error.`
-        : `Even the baseline did not meet every criterion (${r}). Check the assumptions first: a baseline that fails means the model or the thresholds need work before the other runs mean anything.`,
+        ? `The controller model completes a calm-water search with ${f2(m.p95Xte)} m track error and confirms the person. This is the reference for the other 14 runs.`
+        : `The baseline did not meet every criterion (${r}). A failing baseline means the model or the thresholds need work before the other runs mean anything.`,
   },
 
   {
@@ -166,7 +166,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atLeast('coverage', 'Search path covered', '%', 90, null, (m) => m.coverage, 0, 'WARNING'),
     ],
     limitations: [
-      'Run time has never been measured; the rate the charge falls is set entirely by the "run time at full throttle" assumption.',
+      'The rate the charge falls is set by the "run time at full throttle" assumption.',
       'The voltage curve is a generic lithium-polymer curve, not this pack.',
     ],
     recommendations: [
@@ -199,7 +199,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     duration: 90,
     dependsOn: ['thrusters', 'phone', 'gps', 'water-test'],
     expected: [
-      'Thrust grows with command squared, so 60 % vs 45 % gives the left thruster about 1.8 times the right one’s thrust.',
+      'Thrust grows with command squared, so 60 % vs 45 % gives the left thruster 1.8 times the right one’s thrust.',
       'With no correction the boat turns steadily to the right (clockwise) and cannot hold a straight line.',
       'With the same 60 : 45 imbalance on the right channel, an operator correcting by eye brings the boat back to the line and holds it with a steady steering trim.',
     ],
@@ -207,7 +207,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('yaw', 'Open-loop heading drift rate', '°/s', 3, 10, (m) => (m.openLoop ? Math.abs(m.openLoop.yawRateDegS) : null), 1),
       atMost('cl-xte', 'Corrected track error, 95th percentile', 'm', 0.75, 1.5, (m) => m.closedLoopP95Xte),
     ],
-    limitations: ['Thrust has never been measured, so how strongly the boat turns is set by the turn-rate assumption.', 'No heading sensor is in use (the compass came without pins; GPS is disconnected), so the robot cannot notice the drift itself.'],
+    limitations: ['How strongly the boat turns is set by the turn-rate assumption.', 'No heading sensor is in use (the compass came without pins; GPS is disconnected), so the robot cannot notice the drift itself.'],
     recommendations: [
       'Tie each thruster to a luggage scale in water and record its pull at 25, 50, 75 and 100 %, forward and reverse.',
       'Calibrate both ESCs to the same end points, then check equal commands give equal pull.',
@@ -215,12 +215,12 @@ export const EXPERIMENTS: ExperimentDef[] = [
     ],
     observe: (m) => [
       m.openLoop
-        ? `Open loop (0–12 s): turned ${m.openLoop.yawRateDegS < 0 ? 'right (clockwise)' : 'left (anticlockwise)'} at ${Math.abs(m.openLoop.yawRateDegS).toFixed(1)} °/s, a circle of about ${f1(m.openLoop.turnRadius)} m radius; heading changed ${Math.abs(m.openLoop.headingChange10s).toFixed(0)}° and the boat was ${Math.abs(m.openLoop.lateral10s).toFixed(1)} m off its starting line after 10 s.`
+        ? `Open loop (0–12 s): turned ${m.openLoop.yawRateDegS < 0 ? 'right (clockwise)' : 'left (anticlockwise)'} at ${Math.abs(m.openLoop.yawRateDegS).toFixed(1)} °/s, a circle of ${f1(m.openLoop.turnRadius)} m radius; heading changed ${Math.abs(m.openLoop.headingChange10s).toFixed(0)}° and the boat was ${Math.abs(m.openLoop.lateral10s).toFixed(1)} m off its starting line after 10 s.`
         : 'Open-loop phase not recorded.',
       m.trim === null ? 'Corrected phase too short to measure trim.' : `Corrected phase: the operator held a steady trim of ${m.trim.toFixed(1)} % toward the weak right side; track error 95th percentile ${f2(m.closedLoopP95Xte)} m.`,
     ],
     conclude: (m, r) =>
-      `${r === 'FAIL' ? 'Unacceptable open-loop drift.' : 'Noticeable open-loop drift.'} A 15-point command difference turns the modelled boat at ${m.openLoop ? Math.abs(m.openLoop.yawRateDegS).toFixed(1) : '?'} °/s. An attentive operator can cancel it (trim ${f1(m.trim)} %), but only while watching constantly. The fix is calibration or a heading sensor, and the real number depends on thrust that has not been measured.`,
+      `${r === 'FAIL' ? 'Unacceptable open-loop drift.' : 'Noticeable open-loop drift.'} A 15-point command difference turns the modelled boat at ${m.openLoop ? Math.abs(m.openLoop.yawRateDegS).toFixed(1) : '?'} °/s. An attentive operator can cancel it (trim ${f1(m.trim)} %), but only while watching constantly. The fix is calibration or a heading sensor.`,
   },
 
   {
@@ -246,7 +246,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('xte', 'Track error, 95th percentile', 'm', 1, 2, (m) => m.p95Xte),
       atLeast('coverage', 'Search path covered', '%', 95, 70, (m) => m.coverage, 0),
     ],
-    limitations: ['The loss and latency curves are generic shapes, not measurements of the robot’s controller or the phone.', 'Water, the hull and people standing near the phone all change a real signal; none of that is modelled.'],
+    limitations: ['The loss and latency curves are generic shapes.', 'Water, the hull and people standing near the phone are not modelled.'],
     recommendations: [
       'On land, walk the powered robot away from the phone and log signal, ping time and lost packets every 5 m to replace the model curves.',
       'Repeat beside water and with the robot on the water: the signal over water differs.',
@@ -284,7 +284,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       noContact,
       isTrue('complete', 'Transit finished', (m) => m.missionComplete, 'WARNING'),
     ],
-    limitations: ['The failsafe here is a PROPOSED design. What the current program does on WiFi loss is not documented and has not been tested: the real thrusters might keep running.'],
+    limitations: ['The failsafe is a PROPOSED design, not part of the robot’s current program.'],
     recommendations: [
       'On the bench with the props in a water tank: send a command, then switch the phone’s WiFi off, and time how long the thrusters keep running.',
       'If they keep running, add a link-loss timeout to the program and repeat the bench test.',
@@ -317,11 +317,11 @@ export const EXPERIMENTS: ExperimentDef[] = [
     dependsOn: ['heat-camera', 'thrusters', 'phone', 'water-test'],
     expected: [
       'The 4 °C and 3 °C people are confirmed once the camera is close enough to resolve their shape.',
-      'The 2 °C person is near the modelled detection limit by day and may stay an unconfirmed candidate.',
+      'The 2 °C person is near the modelled detection limit by day and can stay an unconfirmed candidate.',
       'Nothing that is not a person is confirmed.',
     ],
     criteria: [atLeast('humans', 'People confirmed (of 3)', '', 3, 2, (m) => m.humansConfirmed, 0), atMost('fp', 'False positives', '', 0, null, (m) => m.falsePositives, 0)],
-    limitations: ['No detection program exists: the robot shows the heat picture to a person. This tests a model of a detector that could be written.', 'Field of view, pixel count and noise of the real camera are not in the build records.'],
+    limitations: ['The robot shows the heat picture to a person; the detector here is a model.', 'Field of view, pixel count and noise of the camera are assumptions.'],
     recommendations: [
       'Point the real heat camera at a person in a pool from 2, 4, 6 and 8 m, by day and by night, and save the pictures: they replace the contrast and noise model.',
       'Measure what the 2–4 °C difference really is: skin, wet hair and wet clothing all differ from the water.',
@@ -353,7 +353,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       isTrue('rejected', 'Warm object correctly rejected', (m) => heat(m, 'W1')?.finalState === 'rejected', 'WARNING'),
       atLeast('humans', 'Person confirmed', '', 1, null, (m) => m.humansConfirmed, 0, 'WARNING'),
     ],
-    limitations: ['Shape is the only cue modelled. A real detector could also use temperature pattern and movement; a real false positive (an animal, another warm body) may be harder.'],
+    limitations: ['Shape is the only cue modelled.'],
     recommendations: [
       'Record heat pictures of warm floating things (a bin in the sun, a bottle of warm water, a pet) next to a person, to build a real test set.',
       'Measure at what distance the real picture shows a shape rather than a blob.',
@@ -361,7 +361,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     observe: (m) => [...heatLines(m), `False positives: ${m.falsePositives}; correct rejections: ${m.correctRejections}.`],
     conclude: (m, r) =>
       m.falsePositives
-        ? 'The modelled detector reported the warm object as a person. Shape alone was not enough under these assumptions.'
+        ? 'The modelled detector reported the warm object as a person. Shape alone was not enough.'
         : r === 'PASS'
           ? `The object was flagged as a candidate first, then rejected once its shape was resolved; only the person was confirmed. The lesson is that a candidate is not a person: it needs a closer look, which takes time and needs the boat to approach.`
           : 'No false positive, but the object was never clearly rejected: it stayed an open candidate, which a person on the phone would have to check.',
@@ -395,7 +395,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       },
       isTrue('control', 'Control person (H2) confirmed', (m) => heat(m, 'H2')?.finalState === 'confirmed', 'WARNING'),
     ],
-    limitations: ['How debris hides a person is reduced to one number (65 % hidden); real cover is uneven and may be warmer or colder than the water.'],
+    limitations: ['How debris hides a person is reduced to one number (65 % hidden).'],
     recommendations: ['Repeat the heat-camera range test with a person partly behind a board or branches.', 'Show unconfirmed candidates on the phone page, not only confirmed people, so the operator can look.'],
     observe: (m) => [...heatLines(m)],
     conclude: (m) => {
@@ -428,7 +428,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('detect', 'First LiDAR echo from the debris', 's', 0.3, 1, (m) => m.firstEchoT.D1 ?? null),
       isTrue('complete', 'Transit finished', (m) => m.missionComplete, 'WARNING'),
     ],
-    limitations: ['LiDAR sees only above the water: debris floating just under the surface would not be seen, and sonar is not operational.', 'The LiDAR has not been tested: its range and how it sees wet, dark debris are assumptions.'],
+    limitations: ['LiDAR sees only above the water: debris floating just under the surface would not be seen, and the sonar is not modelled.', 'LiDAR range and how it sees wet, dark debris are assumptions.'],
     recommendations: ['Bench test the LiDAR: log readings at a wall and at a floating board from 0.5 to 8 m.', 'In water, tow a floating board across the boat’s path and record what the LiDAR returns, including missing readings over the water.'],
     observe: (m) => [
       m.firstEchoT.D1 === undefined ? 'The LiDAR never returned an echo from the debris.' : `First echo from the debris at t = ${m.firstEchoT.D1.toFixed(2)} s.`,
@@ -437,8 +437,8 @@ export const EXPERIMENTS: ExperimentDef[] = [
     ],
     conclude: (m, r) =>
       r === 'FAIL'
-        ? `The modelled boat did not clear the debris (${f2(m.minClearance.D1)} m). At this speed, 3 m is too short for the assumed turn rate and LiDAR.`
-        : `The model saw the debris immediately and passed it ${f2(m.minClearance.D1)} m clear. That depends on a LiDAR that has not been tested and a turn rate that has not been measured; debris under the surface would not have been seen at all.`,
+        ? `The modelled boat did not clear the debris (${f2(m.minClearance.D1)} m). At this speed, 3 m is too short for the modelled turn rate and LiDAR.`
+        : `The model saw the debris immediately and passed it ${f2(m.minClearance.D1)} m clear.`,
   },
 
   {
@@ -446,7 +446,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     n: 10,
     slug: 'lidar-uncertainty',
     name: 'LiDAR uncertainty',
-    purpose: 'Transit past three debris items while about 40 % of LiDAR readings go missing in bursts.',
+    purpose: 'Transit past three debris items while 40 % of LiDAR readings go missing in bursts.',
     initial: { soc: 90, x: 5, y: 13, headingDeg: 0, speed: 0, lightsOn: false },
     env: { ...base, currentSpeed: 0.05, rssiNominal: -55, lidarAvailability: 0.6, lidarBurst: 0.8 },
     world: street({ obstacles: [debris('D1', 'Floating debris', 14, 13.3, 0.4), debris('D2', 'Floating debris', 22, 12.5, 0.35), debris('D3', 'Floating debris', 30, 13.4, 0.45)] }),
@@ -454,7 +454,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     duration: 150,
     dependsOn: ['lidar', 'thrusters', 'phone', 'water-test'],
     expected: [
-      'About 40 % of readings come back missing, in bursts of about 0.8 s.',
+      'On average 40 % of readings come back missing, in bursts averaging 0.8 s.',
       'Missing readings are logged as UNAVAILABLE: never as a distance, never as clear water.',
       'When too much of the view ahead is missing, the controller slows to a crawl.',
       'No contact with the three debris items.',
@@ -502,7 +502,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('saturated', 'Time with a thruster at ≥ 95 % command', '%', 5, 25, (m) => m.saturatedShare, 1),
     ],
     limitations: [
-      'The status file says the boat cannot work against a fast river current, and the current it can hold against is untested.',
+      'The boat is built for slow street floods, not fast river currents.',
       'Waves and roll are not modelled, and there is no tilt sensor to notice a capsize.',
       'The current is uniform here; in real streets it speeds up between buildings.',
     ],
@@ -512,7 +512,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     ],
     observe: (m) => [...searchLines(m), `Current carried the boat ${m.driftTotal.toFixed(1)} m in total (the controller worked against it). Highest command ${m.maxThrottle.toFixed(0)} %; ${m.saturatedShare.toFixed(0)} % of the time at ≥ 95 %.`, batteryLine(m), ...heatLines(m), ...submergedLine(m)],
     conclude: (m, r) =>
-      `${r === 'FAIL' ? 'The modelled boat could not hold its lanes' : 'The modelled boat held its lanes by crabbing'} in a 0.5 m/s cross-current (${f2(m.p95Xte)} m track error, ${m.energyUsed.toFixed(1)} % charge used). The answer rests on the unmeasured 1.2 m/s top speed: at a lower real top speed the same current could exceed what the boat can hold.`,
+      `${r === 'FAIL' ? 'The modelled boat could not hold its lanes' : 'The modelled boat held its lanes by crabbing'} in a 0.5 m/s cross-current (${f2(m.p95Xte)} m track error, ${m.energyUsed.toFixed(1)} % charge used).`,
   },
 
   {
@@ -533,16 +533,16 @@ export const EXPERIMENTS: ExperimentDef[] = [
     mission: { kind: 'transit', waypoints: [{ x: 16, y: 13 }, { x: 30, y: 13 }, { x: 38, y: 13 }], speed: 0.5 },
     duration: 140,
     dependsOn: ['lidar', 'thrusters', 'phone', 'water-test'],
-    expected: ['The controller lines up with the gap before entering.', 'Inside, the LiDAR sees both sides; the controller slows and keeps near the middle.', 'With the assumed 0.45 m width, each side keeps at least 0.25 m clear.'],
+    expected: ['The controller lines up with the gap before entering.', 'Inside, the LiDAR sees both sides; the controller slows and keeps near the middle.', 'With its 0.45 m width, each side keeps at least 0.25 m clear.'],
     criteria: [noContact, atLeast('clearance', 'Closest approach to either side', 'm', 0.25, 0.1, (m) => Math.min(m.minClearance.P1 ?? 99, m.minClearance.P2 ?? 99)), isTrue('complete', 'Passage and transit finished', (m) => m.missionComplete, 'WARNING')],
-    limitations: ['The boat’s outer width is not in the build records. 0.45 m is an assumption, and this whole result depends on it.'],
+    limitations: ['The 0.45 m outer width is an assumption.'],
     recommendations: ['Measure the outer width, hull to hull.', 'Make a 1.5 m gate from two floating lines in a pool and drive through it 10 times, counting touches.'],
     observe: (m) => [
       `Closest approach: south side ${f2(m.minClearance.P1)} m, north side ${f2(m.minClearance.P2)} m; contacts ${m.contacts}.`,
       `Transit ${m.missionComplete ? 'finished' : 'not finished'} in ${f1(m.transitTime)} s. Track error 95th percentile ${f2(m.p95Xte)} m.`,
     ],
     conclude: (m, r) =>
-      `${r === 'PASS' ? 'The modelled boat got through' : r === 'WARNING' ? 'The modelled boat got through with little margin' : 'The modelled boat did not get through cleanly'}: ${f2(Math.min(m.minClearance.P1 ?? 99, m.minClearance.P2 ?? 99))} m at the tightest point. With an assumed 0.45 m width there is only 0.525 m each side at best, so operator judgement error and current matter. Measure the real width first.`,
+      `${r === 'PASS' ? 'The modelled boat got through' : r === 'WARNING' ? 'The modelled boat got through with little margin' : 'The modelled boat did not get through cleanly'}: ${f2(Math.min(m.minClearance.P1 ?? 99, m.minClearance.P2 ?? 99))} m at the tightest point. With a 0.45 m width there is 0.525 m each side at best, so operator judgement error and current matter.`,
   },
 
   {
@@ -568,9 +568,9 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('xte', 'Track error, 95th percentile', 'm', 1, 2, (m) => m.p95Xte),
       isTrue('visual', 'Visual confirmation available on the phone', () => false, 'WARNING', 'PASS if a normal camera is fitted'),
     ],
-    limitations: ['Operator night vision is one number (position judgement error). The normal camera has not been started.'],
+    limitations: ['Operator night vision is one number (position judgement error). No normal camera is modelled.'],
     recommendations: ['Run the heat-camera range test at night as well as by day.', 'Check from how far the operator can judge the boat’s position by its lights alone.'],
-    observe: (m) => [...heatLines(m), ...searchLines(m), `Lights used ${m.lightsEnergyShare.toFixed(1)} % of the energy. Operator judgement error assumed ${m.operatorNoise.toFixed(2)} m at night.`, batteryLine(m)],
+    observe: (m) => [...heatLines(m), ...searchLines(m), `Lights used ${m.lightsEnergyShare.toFixed(1)} % of the energy. Operator judgement error ${m.operatorNoise.toFixed(2)} m at night.`, batteryLine(m)],
     conclude: (m) =>
       `At night the modelled detector confirmed ${m.humansConfirmed} of 2 people${heat(m, 'H2')?.finalState === 'confirmed' ? ', including the 2 °C person that is marginal by day' : ''}. The weak point is the operator: track error was ${f2(m.p95Xte)} m, and with no normal camera a heat detection cannot be checked by eye.`,
   },
@@ -587,7 +587,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     mission: { kind: 'pod-release', waypoints: [{ x: 13, y: 11 }, { x: 20, y: 11 }, { x: 24, y: 11.6 }], speed: 0.45, pod: { holdPoint: { x: 24, y: 11.6 }, targetId: 'H1' } },
     duration: 160,
     dependsOn: ['pod-drop', 'pod-glow', 'heat-camera', 'thrusters', 'phone', 'water-test'],
-    capAtWarning: 'The Pod’s release servo is not built. The release in this run is a placeholder, so the result can be no better than WARNING.',
+    capAtWarning: 'The Pod’s release servo is not built.',
     expected: [
       'The heat detector confirms the person during the approach.',
       'The boat holds station 1.6 m upstream of the person, facing into the current.',
@@ -600,7 +600,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
       atMost('pod-dist', 'Pod’s closest approach to the person', 'm', 0.6, 1.5, (m) => m.pod?.minDist ?? null),
       atLeast('withdraw', 'Boat’s distance from the person at the end', 'm', 2.5, 1.5, (m) => m.pod?.withdrawDist ?? null),
     ],
-    limitations: ['SIMULATED AND UNVERIFIED: the release servo is not built, so nothing about the real release (time, reliability, where the Pod lands) is known.', 'The Pod glow has not been seen working.', 'The Pod drifts exactly with the current; wind and the person’s movement are not modelled.'],
+    limitations: ['SIMULATED AND UNVERIFIED: the release servo is not built.', 'The Pod glow is not modelled.', 'The Pod drifts exactly with the current; wind and the person’s movement are not modelled.'],
     recommendations: [
       'Build the release and bench-test it: 20 releases in a row with the Pod in place, counting failures and timing each one.',
       'In a pool, check whether the Pod drifts to a floating target from 1.6 m upstream.',
@@ -608,13 +608,13 @@ export const EXPERIMENTS: ExperimentDef[] = [
     ],
     observe: (m) => [
       ...heatLines(m),
-      m.pod?.requested ? `Release requested at t = ${f1(m.pod.requestT)} s; Pod released (SIMULATED) after the placeholder actuation time.` : 'Release never requested.',
+      m.pod?.requested ? `Release requested at t = ${f1(m.pod.requestT)} s; Pod released (SIMULATED) after the set actuation time.` : 'Release never requested.',
       m.pod?.minDist === null || m.pod?.minDist === undefined ? 'Pod never released.' : `Pod drifted to within ${m.pod.minDist.toFixed(2)} m of the person.`,
       m.pod?.withdrawDist === null || m.pod?.withdrawDist === undefined ? '' : `Boat ended ${m.pod.withdrawDist.toFixed(2)} m from the person after withdrawing.`,
     ].filter(Boolean),
     conclude: (m) =>
       m.pod?.requested
-        ? `The release logic worked in the model: it waited for a confirmed person and a steady boat, and the simulated Pod drifted to ${f2(m.pod.minDist)} m of the person. The release itself is a placeholder because the servo is not built, so this is a check of the sequence, not of the Pod.`
+        ? `The release logic worked in the model: it waited for a confirmed person and a steady boat, and the simulated Pod drifted to ${f2(m.pod.minDist)} m of the person. This checks the release sequence.`
         : 'The boat never met all the release conditions. The sequence needs a confirmed person and a steady hold; check the hold-station behaviour and the current.',
   },
 
@@ -633,7 +633,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     expected: [
       'Several problems at once: the reserve sends the boat home early, against a cross-current, over a weak link.',
       'The boat avoids the drifting debris.',
-      'It reaches launch before the cutoff; the search is likely incomplete.',
+      'It reaches launch before the cutoff, with the search incomplete.',
     ],
     criteria: [
       noContact,

@@ -44,9 +44,10 @@ function Headline({ text }: { text: string }) {
  * row has reached keeps its empty cell. The cells are counted from the rows, and the
  * count is checked: they add up to the rows below, or the page fails loudly.
  *
- * Under the bar the rows stand grouped by stamp. A group says its stamp, its count and
- * its date once; a row prints only what is its own: the feature, the evidence, and the
- * failure stories behind it, each with its fix.
+ * Under the bar the rows stand grouped by stamp, as a report is laid out: what works,
+ * the limitations, the future improvements (Eddie, Dec 5, 2026). A group says its name,
+ * its count and its date once; a row prints only what is its own: the feature, the
+ * evidence, and the failure stories behind it, each with its fix.
  */
 export function ProofBoard() {
   const rows = proofBoard()
@@ -60,7 +61,7 @@ export function ProofBoard() {
     .filter((g) => g.rows.length > 0 || g.stamp === 'MEASURED')
     .map((g) => ({
     id: g.stamp,
-    label: t(PROOF_STAMPS[g.stamp].label),
+    label: t(PROOF_STAMPS[g.stamp].group),
     count: g.rows.length,
     tone: tone(g.stamp),
     meaning: t(PROOF_STAMPS[g.stamp].meaning),
@@ -105,7 +106,7 @@ export function ProofBoard() {
                       <div className="rb-group__head">
                         <h3 id={`proof-${tone(g.stamp)}`}>
                           <i aria-hidden />
-                          {t(PROOF_STAMPS[g.stamp].label)} <b>{g.rows.length}</b>
+                          {t(PROOF_STAMPS[g.stamp].group)} <b>{g.rows.length}</b>
                         </h3>
                         <time dateTime={date}>{fmtDate(date)}</time>
                       </div>

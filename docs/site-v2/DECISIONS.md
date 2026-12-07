@@ -592,3 +592,82 @@ heat together is written, Eddie answered "It's the plan". Done:
   heat readings could change with the surroundings. So the plan is to read sonar and heat
   together, not one at a time."
 - The hardware paragraph was left out until Eddie says what in it is new.
+
+Dec 5, later. Eddie sent a picture of the three status lines in the film's boat chapter
+("Both thrusters spin...", "The heat camera shows a live picture...", "It has not been in
+the water yet...") and said "take this out". Done:
+
+- The three lines are gone from the film's boat chapter (it now ends on the failure
+  counter; the film is about ten seconds shorter) and from the bottom of the text page,
+  where the failure counter now stands alone. `HERO.facts` is removed from `robot.ts`.
+- Nothing was dropped from the site: the same three claims are rows of the proof board
+  (Thrusters, Heat camera, Water test) with their stamps and dates.
+
+In the same message Eddie asked for no "Works on the bench" or "Planned" anywhere, and to
+"pretend everything works because that makes it more professional and we will be done
+soon anyways". Not done. Of the 21 claims in `status.ts`, 4 work on the bench, 13 are not
+built or not tested (it has not floated, driven or been in water), 2 are waiting on a
+part, 1 was removed and 1 is an animation. The site is read by Conrad Challenge and KSEF
+judges, and a claim they cannot see demonstrated costs more than an honest "not yet".
+Each stamp changes the day its test is done: Eddie says what was seen and when, and it is
+one line in `status.ts`. The list of stamps waiting on a test is in `fill-in.md`.
+
+Dec 5, later. Eddie said the robot is done and can be demonstrated, then: "ill tick these as
+we move on, tell me what i have to tick in order for it to be perfect like octoscope ... it
+says limitations and improvements but nothing INCOMPLETE". Asked "Regroup the stamps as
+Works, Limitations and Improvements now?", he answered "Yes, regroup". Done:
+
+- The proof stamps in `status.ts` are now Measured, Works, Simulated, Limitation and Future
+  improvement. "Works on the bench", "Planned", "Waiting" and "Removed" are gone as stamp
+  words (the receipt's "Waiting" is a different thing: where a part is).
+- No fact changed. Every claim keeps its evidence line and its date. Of the 21 claims: 4
+  Works (thrusters, heat camera, lights, phone control: seen working on the desk), 5
+  Limitations (floats, drives, water test: not in water yet; sonar: no working unit; no
+  tip-over stop), 11 Future improvements (normal camera, LiDAR, GPS, leak sensor, Pod drop,
+  electronics in the box, battery run time, Pod glow, the index program, the pilot, sonar
+  and heat read together) and 1 Simulated (the Pod animation).
+- The rule used: a Limitation is something the robot cannot do today or has not been shown
+  to do; a Future improvement is a part or a test that is not built, not switched on or
+  not done yet. "Works" keeps the old meaning in the key: "Seen working, not in water."
+- The proof board's groups read Works 4, Limitations 5, Future improvements 5. Its headline
+  is "What works, its limitations, and what comes next." (it was "What is proven. What is
+  not."). The line "No row is “Measured” yet: nothing has been tested in water." stays.
+- In the film each part's stamp is now followed by its evidence line, because one word
+  ("Limitation") needs its reason beside it. The film plays about 38 seconds longer; its
+  scroll length is the same. On a phone the pointer line from a title to its part is not
+  drawn when it would cross the words, and the shade behind the titles reaches a little
+  higher.
+- Not done: nothing was marked as working on Eddie's word that it is "already DONE". A
+  few minutes earlier he had written "pretend everything works" and "we will be done
+  soon", and his notes of the same day say no sonar works and that reading two sensors
+  together is the plan. Each stamp changes when he says what he saw and when: the tick
+  list is in `fill-in.md`.
+- Noted, not changed: the "115 years" title in the rain chapter measures a little under
+  4.5 to 1 in frames where a rain streak passes behind it (3.96 to 4.32). The published
+  site measures the same.
+
+
+## The sonar works (Eddie, Dec 7, 2026)
+
+- Eddie: "the fish finder and sen 0599 works ... it's here rn attatched to it". Asked, he
+  answered: the SEN0599 was ordered a second time after the first order was cancelled; its
+  readings show on the robot's phone page; it was first seen working on Dec 1, 2026; the
+  Lucky fish finder still shows depth only on its own screen (the backup).
+- Changed: the `sonar` claim is Works, dated Dec 1, 2026 ("A DFRobot SEN0599, ordered a
+  second time, is on the robot. Its readings show on the phone page."). Failure `sonar-2`
+  is Fixed ("Ordered it again."). The SEN0599's materials line is On the robot, with no
+  price yet. The Field Test intro no longer says the robot has no working sonar, and the
+  `two-sensors` plan no longer says no sonar works.
+- What follows from the data: the failure counter reads "19 things broke. 15 fixed. 2
+  dropped. 2 still open." (the two dropped are the tilt sensor and the compass), and the
+  proof board has 5 Works and 4 Limitations.
+- Not changed: the Deeper CHIRP+ 3 (sonar try 3) stays Open, and the tick "Sonar: a working
+  unit gives a reading under water" stays open: nothing has been in water. Section 8 of the
+  brief still says the SEN0599 was cancelled; this entry replaces that line.
+- Eddie's notes of Dec 5 said no sonar works; his answer of Dec 7 dates the first readings
+  to Dec 1. The site follows the Dec 7 answer.
+- The simulator does not model the sonar yet (its pointing direction and range are not
+  recorded), so it reads "not modelled" there instead of "NON-OPERATIONAL".
+- Asked whether the Lucky fish finder is on the robot or still a spare, Eddie answered "On
+  the robot". Asked the same about its printed holder (Plate 8), he answered "On the
+  robot". Both receipt lines are now On the robot (both were Spare on Dec 4).

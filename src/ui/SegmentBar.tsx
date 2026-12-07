@@ -12,7 +12,7 @@ export interface Segment {
   /** the status word, as the stamps print it */
   label: string
   count: number
-  /** which status colour to use: the same names as the stamp classes (bench, planned, on, dead ...) */
+  /** which status colour to use: the same names as the stamp classes (works, limit, next, on, dead ...) */
   tone: string
   /** what the status means, shown small beside the label */
   meaning?: string

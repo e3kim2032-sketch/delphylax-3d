@@ -80,14 +80,14 @@ function hold(...texts: string[]): number {
 
 const CHAPTERS: Chapter[] = [
   { id: 'rain', section: 'hero', label: t(L.rain), beats: [hold(t(SITE.meaning), t(SITE.meaningFrom)), hold(PROBLEM.stats[0].value, t(PROBLEM.stats[0].label)), 3] },
-  { id: 'hero', section: 'hero', label: labelOf('hero'), beats: [4.5, hold(t(HERO.sentence)), hold(failureCounterText()), hold(...HERO.facts.map((f) => t(f.text)))] },
+  { id: 'hero', section: 'hero', label: labelOf('hero'), beats: [4.5, hold(t(HERO.sentence)), hold(failureCounterText())] },
   {
     id: 'problem',
     section: 'problem',
     label: labelOf('problem'),
     beats: [hold(t(PROBLEM.headline)), ...PROBLEM.stats.map((s) => hold(s.value, t(s.label))), hold(t(PROBLEM.text), t(PROBLEM.why))],
   },
-  { id: 'how', section: 'how', label: labelOf('how'), beats: [hold(t(HOW.headline), t(HOW.modelNote)), ...HOW.parts.map((p) => hold(t(p.name), t(p.does)))] },
+  { id: 'how', section: 'how', label: labelOf('how'), beats: [hold(t(HOW.headline), t(HOW.modelNote)), ...HOW.parts.map((p) => hold(t(p.name), t(p.does), t(claim(p.claimId).evidence)))] },
   { id: 'pod', section: 'pod', label: labelOf('pod'), beats: [hold(t(POD.headline)), hold(t(POD.told)), ...POD.plan.map((p) => hold(t(p.text))), hold(t(POD.real))] },
   { id: 'sandbox', section: 'sandbox', label: labelOf('sandbox'), beats: [hold(t(FIELD.headline), t(FIELD.intro)), hold(t(FIELD.how), t(FIELD.madeUp)) + 3, hold(t(FIELD.why), t(FIELD.plan))] },
   { id: 'proof', section: 'proof', label: labelOf('proof'), beats: [hold(t(PROOF.headline)), hold(t(PROOF.noneMeasured)) + 4] },
@@ -210,26 +210,12 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         </div>
       )
     }
-    if (beat === 2) {
-      return (
-        <div className="fc">
-          <p className="fc-say">{failureCounterText()}</p>
-          <a className="fc-link" href={href('journey/')}>
-            {t(HERO.journeyLink)}
-          </a>
-        </div>
-      )
-    }
     return (
       <div className="fc">
-        <ul className="fc-facts">
-          {HERO.facts.map((f) => (
-            <li key={f.claimId}>
-              <p>{t(f.text)}</p>
-              <ClaimStamp id={f.claimId} plain />
-            </li>
-          ))}
-        </ul>
+        <p className="fc-say">{failureCounterText()}</p>
+        <a className="fc-link" href={href('journey/')}>
+          {t(HERO.journeyLink)}
+        </a>
       </div>
     )
   }
@@ -285,6 +271,8 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         <h2 className="fc-title fc-title--small">{t(part.name)}</h2>
         <Stamp kind="proof" value={c.stamp} date={c.date} plain />
         <p className="fc-line">{t(part.does)}</p>
+        {/* what is true of it today: the stamp is one word, this line is the reason for it */}
+        <p className="fc-small">{t(c.evidence)}</p>
       </div>
     )
   }
@@ -369,7 +357,7 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
     const rows = proofBoard()
     const segments: Segment[] = PROOF_STAMP_ORDER.map((stamp) => ({
       id: stamp,
-      label: t(PROOF_STAMPS[stamp].label),
+      label: t(PROOF_STAMPS[stamp].group),
       count: rows.filter((c) => c.stamp === stamp).length,
       tone: stamp.toLowerCase(),
       meaning: t(PROOF_STAMPS[stamp].meaning),
@@ -642,16 +630,28 @@ export function Film() {
           const y1 = l.top + l.height * 0.5
           const x2 = p.left + p.width / 2
           const y2 = p.bottom
-          const line = svg.firstElementChild as SVGLineElement
-          const dot = svg.lastElementChild as SVGCircleElement
-          line.setAttribute('x1', x1.toFixed(1))
-          line.setAttribute('y1', y1.toFixed(1))
-          line.setAttribute('x2', (x1 + (x2 - x1) * grow).toFixed(1))
-          line.setAttribute('y2', (y1 + (y2 - y1) * grow).toFixed(1))
-          dot.setAttribute('cx', x2.toFixed(1))
-          dot.setAttribute('cy', y2.toFixed(1))
-          dot.setAttribute('r', (4.5 * smooth(grow, 0.85, 1)).toFixed(2))
-          svg.style.opacity = '1'
+          // The line never runs through the words. Where the part is behind the label's own text (a
+          // phone, where the titles cover the lower half), there is no line: the ring on the part stays.
+          const words = [...(label.parentElement?.children ?? [])].filter((el) => el !== label).map((el) => el.getBoundingClientRect())
+          let crosses = false
+          for (let i = 1; i <= 24 && !crosses; i++) {
+            const x = x1 + ((x2 - x1) * i) / 24
+            const y = y1 + ((y2 - y1) * i) / 24
+            crosses = words.some((r) => x > r.left - 8 && x < r.right + 8 && y > r.top - 6 && y < r.bottom + 6)
+          }
+          if (crosses) svg.style.opacity = '0'
+          else {
+            const line = svg.firstElementChild as SVGLineElement
+            const dot = svg.lastElementChild as SVGCircleElement
+            line.setAttribute('x1', x1.toFixed(1))
+            line.setAttribute('y1', y1.toFixed(1))
+            line.setAttribute('x2', (x1 + (x2 - x1) * grow).toFixed(1))
+            line.setAttribute('y2', (y1 + (y2 - y1) * grow).toFixed(1))
+            dot.setAttribute('cx', x2.toFixed(1))
+            dot.setAttribute('cy', y2.toFixed(1))
+            dot.setAttribute('r', (4.5 * smooth(grow, 0.85, 1)).toFixed(2))
+            svg.style.opacity = '1'
+          }
         } else svg.style.opacity = '0'
       }
 

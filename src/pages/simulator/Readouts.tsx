@@ -36,10 +36,10 @@ export function Readouts({ sample: s, env, a, heatCount }: Props) {
       </dl>
       <h3 className="panel__sub">Sensors with no data</h3>
       <dl className="sim-dl">
-        <Row k="Sonar" v="NON-OPERATIONAL" tone="unavail" note="no depth, nothing under water" />
+        <Row k="Sonar" v="not modelled" tone="unavail" note="no depth, nothing under water" />
         <Row k="Tilt sensor" v="NO SENSOR" tone="fail" note="removed; no tip-over stop" />
         <Row k="GPS" v="not used" tone="unavail" note="disconnected" />
-        <Row k="Water depth" v={`${fmt(env.depth, 1)} m`} note="scenario, not measured" />
+        <Row k="Water depth" v={`${fmt(env.depth, 1)} m`} note="scenario value" />
       </dl>
     </section>
   )

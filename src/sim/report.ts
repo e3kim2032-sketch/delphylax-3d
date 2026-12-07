@@ -10,7 +10,7 @@ import type { CriterionResult, ResultClass, RunResult, SimEvent } from './types'
 
 export interface SensorInput {
   sensor: string
-  state: 'modelled' | 'non-operational' | 'absent' | 'not used'
+  state: 'modelled' | 'not modelled' | 'absent' | 'not used'
   input: string
 }
 
@@ -46,13 +46,13 @@ export interface Report {
 export function sensorInputs(run: Pick<RunResult, 'env'>, a: Assumptions): SensorInput[] {
   const clutter = run.env.ambient === 'night' ? a.clutterNight : a.clutterDay
   return [
-    { sensor: 'Heat camera', state: 'modelled', input: `Modelled picture and detector (camera bench-verified for a live picture only). FOV ${a.fovDeg}°, ${a.resX} px wide, noise ${a.netd} °C, water clutter ${clutter} °C.` },
-    { sensor: 'LiDAR', state: 'modelled', input: `Modelled, hardware not tested. ${a.lidarBeams} beams over ${a.lidarSpanDeg}°, ${a.lidarRange} m range, ${Math.round(run.env.lidarAvailability * 100)} % of readings valid on average.` },
-    { sensor: 'Sonar', state: 'non-operational', input: 'NON-OPERATIONAL. No input.' },
+    { sensor: 'Heat camera', state: 'modelled', input: `Modelled picture and detector. FOV ${a.fovDeg}°, ${a.resX} px wide, noise ${a.netd} °C, water clutter ${clutter} °C.` },
+    { sensor: 'LiDAR', state: 'modelled', input: `Modelled. ${a.lidarBeams} beams over ${a.lidarSpanDeg}°, ${a.lidarRange} m range, ${Math.round(run.env.lidarAvailability * 100)} % of readings valid on average.` },
+    { sensor: 'Sonar', state: 'not modelled', input: 'No input.' },
     { sensor: 'Tilt sensor', state: 'absent', input: 'ABSENT (removed Nov 28, 2026). No input; no tip-over stop.' },
     { sensor: 'GPS', state: 'not used', input: 'Disconnected. Not used.' },
-    { sensor: 'Normal camera', state: 'absent', input: 'Not started. No input.' },
-    { sensor: 'Leak sensor', state: 'not used', input: 'Wired, but its cut-off is not in the current program. Not modelled.' },
+    { sensor: 'Normal camera', state: 'absent', input: 'No input.' },
+    { sensor: 'Leak sensor', state: 'not used', input: 'Not modelled.' },
     { sensor: 'Battery voltage', state: 'modelled', input: 'Modelled with a generic 3-cell lithium-polymer curve and voltage sag under load.' },
     { sensor: 'WiFi signal', state: 'modelled', input: `Modelled: ${run.env.rssiNominal} dBm at ${a.rssiRefDist} m from the phone, path-loss exponent ${a.pathLossExp}${run.env.dropouts.length ? `, interruption at ${run.env.dropouts[0].start} s for ${run.env.dropouts[0].duration} s` : ''}.` },
   ]
@@ -80,7 +80,7 @@ export function buildReport(run: RunResult, a: Assumptions, generatedAt = new Da
       environment: {
         'Current (m/s)': run.env.currentSpeed,
         'Current flows toward (°, 0 = east)': run.env.currentDirDeg,
-        'Water depth (m, scenario; not measurable: sonar non-operational)': run.env.depth,
+        'Water depth (m, scenario; the sonar is not modelled)': run.env.depth,
         Light: run.env.ambient,
         'WiFi at reference distance (dBm)': run.env.rssiNominal,
         'WiFi interruptions': run.env.dropouts.length ? run.env.dropouts.map((d) => `${d.start} s for ${d.duration} s`).join('; ') : 'none',
@@ -96,7 +96,7 @@ export function buildReport(run: RunResult, a: Assumptions, generatedAt = new Da
       world: {
         obstacles: w.obstacles.filter((o) => o.kind !== 'building').map((o) => `${o.id}: ${o.label}${o.drifts ? ' (drifting)' : ''}`),
         heatSources: w.heat.map((h) => `${h.id}: ${h.label}, ${h.dT} °C above water${h.visible < 1 ? `, ${Math.round(h.visible * 100)} % visible` : ''} [ground truth: ${h.kind === 'human' ? 'simulated person' : 'not a person'}]`),
-        submergedHazards: w.submerged.map((s) => `${s.id}: ${s.label} (undetectable: sonar non-operational)`),
+        submergedHazards: w.submerged.map((s) => `${s.id}: ${s.label} (not sensed: the sonar is not modelled)`),
       },
       sensorInputs: sensorInputs(run, a),
       changedAssumptions: changedAssumptions(a).map((d) => ({ key: d.key, label: d.label, value: a[d.key as keyof Assumptions], default: d.default, unit: d.unit })),
@@ -130,7 +130,7 @@ export function buildReport(run: RunResult, a: Assumptions, generatedAt = new Da
     conclusion: ev.conclusion,
     limitations: [...def.limitations, ...commonLimitations()],
     recommendations: def.recommendations,
-    hardware: hardwareFor(def.dependsOn).map((h) => ({ claimId: h.claimId, feature: h.feature, status: `${h.stampLabel} · ${h.tag}`, stampLabel: h.stampLabel, tested: h.tested, date: h.date, evidence: h.evidence, inThisSimulator: h.simRole })),
+    hardware: hardwareFor(def.dependsOn).map((h) => ({ claimId: h.claimId, feature: h.feature, status: h.stampLabel, stampLabel: h.stampLabel, tested: h.tested, date: h.date, evidence: h.evidence, inThisSimulator: h.simRole })),
     keyEvents: run.events.filter((e) => e.severity !== 'info' || ['heat-confirmed', 'heat-rejected', 'complete', 'home', 'pod-request', 'hold'].includes(e.kind)).slice(0, 60),
   }
 }

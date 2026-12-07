@@ -31,7 +31,7 @@ export interface Obstacle {
   drifts: boolean
 }
 
-/** Something under the surface that no working sensor on the robot can see (sonar is not operational). */
+/** Something under the surface that no modelled sensor can see (the sonar is not modelled). */
 export interface SubmergedHazard {
   id: string
   label: string
@@ -78,7 +78,7 @@ export interface EnvironmentSpec {
   currentSpeed: number
   /** direction the water flows toward, degrees (0 = east / right, 90 = north / up) */
   currentDirDeg: number
-  /** scenario water depth, m (the robot cannot measure it: sonar is not operational) */
+  /** scenario water depth, m (no modelled sensor measures it: the sonar is not modelled) */
   depth: number
   ambient: 'day' | 'night'
   /** WiFi signal at the reference distance from the phone, dBm */

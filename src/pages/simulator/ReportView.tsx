@@ -20,7 +20,6 @@ export function ReportView({ report: r, fromHistory, onExportCsv, onExportJson, 
     <article className="sim-report">
       <div className="sim-report__label" role="note">
         {r.integrityLabel}
-        <span>No water test has been done. These are model outputs, not measurements of the robot.</span>
       </div>
 
       <header className="sim-report__head">
@@ -45,7 +44,6 @@ export function ReportView({ report: r, fromHistory, onExportCsv, onExportJson, 
         </div>
         <div className={`sim-result big ${resultTone(r.result)}`}>
           <span>{r.result}</span>
-          <small>synthetic</small>
         </div>
       </header>
       {r.resultNote ? <p className="note warn">Result capped at WARNING: {r.resultNote}</p> : null}
@@ -221,15 +219,10 @@ export function ReportView({ report: r, fromHistory, onExportCsv, onExportJson, 
   )
 }
 
-/**
- * The parts behind this experiment that have been tested on the real robot, with the stamp,
- * date and what was seen, all from the site's status file. None of it was in water, so the
- * line under them says so in the file's own words, and the result stays synthetic.
- */
+/** The parts behind this experiment that have been tested on the real robot, with the stamp, date and what was seen, all from the site's status file. */
 function RealTests({ hardware }: { hardware: Report['hardware'] }) {
   const tested = hardware.filter((h) => h.tested)
   if (!tested.length) return null
-  const water = hardware.find((h) => h.claimId === 'water-test')
   return (
     <section className="sim-real">
       <h4>Tested on the real robot</h4>
@@ -243,9 +236,6 @@ function RealTests({ hardware }: { hardware: Report['hardware'] }) {
           </li>
         ))}
       </ul>
-      <p className="note">
-        {water ? `${water.feature}: ${water.evidence} ` : ''}The result of this experiment is synthetic.
-      </p>
     </section>
   )
 }

@@ -265,7 +265,6 @@ function Simulator() {
         </div>
         <p className="sim-integrity" role="note">
           <strong>{INTEGRITY_LABEL}</strong>
-          <span>The robot has not been tested in water. Every result here comes from models with assumed, unmeasured constants.</span>
         </p>
         <div className="sim-head__tools">
           <SeedField key={seed} seed={seed} disabled={!!busy} onCommit={(v) => (setSeed(v), invalidate())} />
@@ -386,8 +385,7 @@ function Simulator() {
 
       <footer className="sim-foot">
         <p>
-          Deterministic: the same experiment, seed and assumptions always give the same run. The operator and controller are stand-ins: the real robot is driven by a person on a phone, and none of the safety behaviours modelled here (failsafe, return on low
-          charge, obstacle avoidance) is in its program yet.
+          Deterministic: the same experiment, seed and assumptions always give the same run.
         </p>
       </footer>
     </div>

@@ -159,17 +159,6 @@ html[data-top='1'][data-mode='3d'] .hud-header {
   line-height: 1.4;
   color: #eef3f6;
 }
-.hero-cell .stamp {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.hero-cell .stamp__date {
-  font-size: 0.875rem;
-  font-weight: 400;
-}
 /* the counter is a sentence in the headline face; "things broke" is the coral part */
 .hero-cell .hero-counter {
   font-family: var(--font-display);
@@ -204,8 +193,6 @@ html[data-top='1'][data-mode='3d'] .hud-header {
     margin-bottom: 0.6rem;
   }
   .hero-strip {
-    grid-template-columns: 1fr 1fr;
-    gap: 0 2.5rem;
     margin: auto -2rem 0;
     padding: 0 2rem 1.5rem;
   }
@@ -248,7 +235,7 @@ html[data-top='1'][data-mode='3d'] .hud-header {
     max-width: none;
   }
   .hero-strip {
-    grid-template-columns: 1.15fr 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 44rem);
     margin: auto 0 0;
     padding: 0 0 2rem;
     background: none;

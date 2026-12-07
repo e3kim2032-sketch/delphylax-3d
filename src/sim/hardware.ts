@@ -1,5 +1,5 @@
-import { CLAIMS, PROOF_STAMPS, type Claim } from '../data/status'
-import { t } from '../data/text'
+import { CLAIMS, PROOF_STAMPS, PROOF_STAMP_ORDER, type Claim } from '../data/status'
+import { t, type Text } from '../data/text'
 
 /**
  * What the simulator knows about the real hardware. Status words, dates and evidence come
@@ -9,41 +9,29 @@ import { t } from '../data/text'
 
 export const INTEGRITY_LABEL = 'SYNTHETIC SIMULATION — NOT PHYSICALLY VERIFIED'
 
-export type HardwareGroup = 'verified' | 'unverified' | 'unavailable' | 'untested'
-
-export const HARDWARE_GROUPS: { id: HardwareGroup; title: string; note: string }[] = [
-  { id: 'verified', title: 'Verified bench capabilities', note: 'Seen working on the bench. Nothing has been in water.' },
-  { id: 'unverified', title: 'Unverified hardware', note: 'Bought or planned, not tested, not built or not switched on.' },
-  { id: 'unavailable', title: 'Non-operational or removed', note: 'Absent from every experiment. Each one is a stated limitation.' },
-  { id: 'untested', title: 'Not physically verified', note: 'Performance claims with no water test behind them.' },
-]
-
 export interface HardwareItem {
   claimId: string
-  group: HardwareGroup
-  /** how the simulator treats it */
+  /** how the simulator treats it ('' when there is nothing to add) */
   simRole: string
-  /** the short tag printed next to it */
-  tag: string
 }
 
 export const HARDWARE: HardwareItem[] = [
-  { claimId: 'thrusters', group: 'verified', tag: 'Bench-verified', simRole: 'Modelled from assumptions. Spinning was verified on the bench; thrust has never been measured.' },
-  { claimId: 'phone', group: 'verified', tag: 'Bench-verified', simRole: 'Modelled as a WiFi link that loses and delays packets. Range, loss and latency have never been measured.' },
-  { claimId: 'heat-camera', group: 'verified', tag: 'Bench-verified', simRole: 'Picture and detector are modelled. The camera shows a live picture; no detection program exists.' },
-  { claimId: 'lights', group: 'verified', tag: 'Bench-verified', simRole: 'Searchlights and red and green strips. Modelled only as extra power draw at night.' },
-  { claimId: 'lidar', group: 'unverified', tag: 'Received, not tested', simRole: 'Modelled as a forward scan that can return no reading. Missing readings are shown as unavailable, never as a distance.' },
-  { claimId: 'pod-drop', group: 'unverified', tag: 'Not built', simRole: 'Experiment 14 only. The release is a placeholder: SIMULATED AND UNVERIFIED.' },
-  { claimId: 'pod-glow', group: 'unverified', tag: 'Not seen working', simRole: 'Not modelled.' },
-  { claimId: 'battery', group: 'unverified', tag: 'Run time unmeasured', simRole: 'Generic lithium-polymer curve with an assumed run time. The 3-cell, 11.1 V pack is documented.' },
-  { claimId: 'gps', group: 'unverified', tag: 'Disconnected', simRole: 'Not used. Positions in the simulator are its own ground truth; the operator judges position by eye.' },
-  { claimId: 'camera', group: 'unverified', tag: 'Not started', simRole: 'Absent: no experiment has a way to confirm a heat detection by eye.' },
-  { claimId: 'leak', group: 'unverified', tag: 'Not in program', simRole: 'Not modelled: its motor cut-off is not in the current program.' },
-  { claimId: 'sonar', group: 'unavailable', tag: 'NON-OPERATIONAL', simRole: 'No input in any experiment. Anything under the surface is invisible to the robot.' },
-  { claimId: 'tilt', group: 'unavailable', tag: 'REMOVED', simRole: 'No roll or pitch input and no tip-over stop in any experiment. A safety limitation of every run.' },
-  { claimId: 'water-test', group: 'untested', tag: 'None yet', simRole: 'Every result in this simulator is synthetic.' },
-  { claimId: 'floats', group: 'untested', tag: 'Not in water', simRole: 'Assumed to float upright. Stability and roll are not modelled.' },
-  { claimId: 'drives', group: 'untested', tag: 'Estimate only', simRole: 'Speed comes from the team’s 1.2 m/s hull-speed estimate, an editable assumption.' },
+  { claimId: 'thrusters', simRole: 'Thrust comes from the speed and turn-rate assumptions.' },
+  { claimId: 'phone', simRole: 'A WiFi link that loses and delays packets with distance.' },
+  { claimId: 'heat-camera', simRole: 'A modelled picture and person detector.' },
+  { claimId: 'lights', simRole: 'Extra power draw at night.' },
+  { claimId: 'lidar', simRole: 'A forward scan. A missing reading shows as unavailable, never as a distance.' },
+  { claimId: 'pod-drop', simRole: 'Experiment 14 only.' },
+  { claimId: 'pod-glow', simRole: 'Not modelled.' },
+  { claimId: 'battery', simRole: 'A 3-cell lithium-polymer curve with an editable run time.' },
+  { claimId: 'gps', simRole: 'Not used. The operator judges position by eye.' },
+  { claimId: 'camera', simRole: 'Not modelled.' },
+  { claimId: 'leak', simRole: 'Not modelled.' },
+  { claimId: 'sonar', simRole: 'Not modelled: no input in any experiment, so nothing under the surface is seen.' },
+  { claimId: 'tilt', simRole: 'No roll or pitch input and no tip-over stop: a safety limitation of every run.' },
+  { claimId: 'water-test', simRole: '' },
+  { claimId: 'floats', simRole: 'Modelled upright. Stability and roll are not modelled.' },
+  { claimId: 'drives', simRole: 'Top speed is the team’s 1.2 m/s hull-speed estimate (editable).' },
 ]
 
 export interface HardwareStatus extends HardwareItem {
@@ -62,6 +50,8 @@ export interface HardwareStatus extends HardwareItem {
  * reads whichever the file has. Nothing else counts, and the word comes from the file.
  */
 const TESTED_STAMPS = new Set<string>(['WORKS', 'BENCH', 'MEASURED'])
+/** stamps for what the robot cannot do (LIMIT since Dec 5, 2026; REMOVED before) */
+const LIMIT_STAMPS = new Set<string>(['LIMIT', 'REMOVED'])
 
 const byId = new Map(CLAIMS.map((c) => [c.id, c]))
 
@@ -75,17 +65,26 @@ export function hardwareFor(ids: string[]): HardwareStatus[] {
   return ids.flatMap((id) => HARDWARE_STATUS.filter((h) => h.claimId === id))
 }
 
+/**
+ * The parts grouped by their stamp, in the status file's own order and words (the plural
+ * heading where the file has one). The tone only colours the group's rule.
+ */
+export const HARDWARE_BY_STAMP: { stamp: string; heading: string; tone: 'good' | 'limit' | 'next'; items: HardwareStatus[] }[] = PROOF_STAMP_ORDER.flatMap((stamp) => {
+  const items = HARDWARE_STATUS.filter((h) => h.stamp === stamp)
+  if (!items.length) return []
+  const kind = PROOF_STAMPS[stamp] as { label: Text; group?: Text }
+  const tone = TESTED_STAMPS.has(stamp) ? 'good' : LIMIT_STAMPS.has(stamp) ? 'limit' : 'next'
+  return [{ stamp, heading: t(kind.group ?? kind.label), tone, items }]
+})
+
 /** limitations that apply to every run, worded from the status file */
 export function commonLimitations(): string[] {
   const tilt = byId.get('tilt')
-  const sonar = byId.get('sonar')
-  const water = byId.get('water-test')
   return [
-    `${INTEGRITY_LABEL}. ${water ? t(water.evidence) : 'No water test yet.'}`,
-    `Safety: no tip-over protection. ${tilt ? t(tilt.evidence) : 'The tilt sensor was removed.'} Roll and pitch are neither measured nor modelled.`,
-    `Sonar is not operational (${sonar ? t(sonar.evidence) : 'no working unit'}): nothing under the surface can be sensed.`,
-    'The robot does not drive itself. The controller stands in for a person on the phone plus proposed safety behaviours (failsafe, return on low charge, obstacle avoidance), none of which are in the current program.',
+    `Safety: no tip-over protection. ${tilt ? t(tilt.evidence) : 'The tilt sensor was removed.'} Roll and pitch are not modelled.`,
+    'The sonar is not modelled: nothing under the surface is sensed.',
+    'The controller models a person driving from the phone, plus a failsafe, return on low charge and obstacle avoidance, none of which is in the robot’s current program.',
     'No position sensor is in use (GPS disconnected). Positions and drift are the simulator’s own ground truth.',
-    'Every model constant is an assumption; only the hull length and the 11.1 V, 3-cell pack are documented. See the assumption fingerprint.',
+    'Model constants are the editable assumptions; the hull length and the 11.1 V, 3-cell pack are documented.',
   ]
 }

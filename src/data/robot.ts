@@ -30,12 +30,6 @@ export const HERO = {
     width: tx('Width'),
     widthValue: tx('534 mm'),
   },
-  /** three facts, each stamped from status.ts */
-  facts: [
-    { claimId: 'thrusters', text: tx('Both thrusters spin, run from a phone page over WiFi.') },
-    { claimId: 'heat-camera', text: tx('The heat camera shows a live picture on the phone.') },
-    { claimId: 'water-test', text: tx('It has not been in the water yet. Nothing is measured.') },
-  ],
   journeyLink: tx('See everything that broke'),
 } as const
 
@@ -74,7 +68,7 @@ export const HOW = {
     { id: 'heat-camera', pin: 'sensors', name: tx('Heat camera'), does: tx('Shows warm things as a live picture on the phone. A heat camera cannot see under water.'), claimId: 'heat-camera' },
     { id: 'lights', pin: null, name: tx('Lights'), does: tx('Two searchlights, and red and green light strips.'), claimId: 'lights' },
     { id: 'lidar', pin: null, name: tx('LiDAR'), does: tx('A laser scanner, to map what is above the water.'), claimId: 'lidar' },
-    { id: 'sonar', pin: null, name: tx('Sonar'), does: tx('Meant to find things under muddy water.'), claimId: 'sonar' },
+    { id: 'sonar', pin: null, name: tx('Sonar'), does: tx('For finding things under muddy water. Its readings show on the phone page.'), claimId: 'sonar' },
     { id: 'leak', pin: null, name: tx('Leak sensor'), does: tx('Meant to stop the motors if water gets into the box.'), claimId: 'leak' },
     { id: 'gps', pin: null, name: tx('GPS'), does: tx('Meant to tell where the boat is.'), claimId: 'gps' },
     { id: 'camera', pin: null, name: tx('Normal camera'), does: tx('Meant to show the rescuer what the boat sees.'), claimId: 'camera' },
@@ -106,7 +100,8 @@ export const POD = {
 } as const
 
 export const PROOF = {
-  headline: tx('What is proven. What is not.'),
+  /** names the board's three groups (Dec 5, 2026); it was "What is proven. What is not." */
+  headline: tx('What works, its limitations, and what comes next.'),
   /** shown above the board */
   intro: tx('One row per feature.'),
   /** shown only while no row is MEASURED (measuredCount() === 0) */
@@ -132,20 +127,20 @@ export const COST = {
 
 /**
  * The Field Test: the sonar search from the original site. It is a simulation and says
- * so: the real robot has no working sonar (the `sonar` claim in status.ts).
+ * so; what the real sonar does is the `sonar` claim in status.ts.
  */
 export const FIELD = {
   headline: tx('Try the search yourself.'),
   /** the label every simulated thing carries */
   simulation: tx('Simulation'),
-  intro: tx('This is a simulation of how a sonar search could work. The real robot has no working sonar yet.'),
+  intro: tx('This is a simulation of how a sonar search could work.'),
   /** the stamp shown beside the intro comes from this claim */
   claimId: 'sonar',
   madeUp: tx('Every reading in this panel is made up by the simulation. None is a measurement.'),
   /**
    * The design decision behind the search (Eddie, Dec 5, 2026). It is a plan: its stamp is
-   * the `two-sensors` claim. "Could" is the point: no sonar has worked yet, so neither
-   * problem has been seen in a real reading.
+   * the `two-sensors` claim. "Could" is the point: the sonar has not been read with the heat
+   * camera yet, so neither problem has been seen in a real reading.
    */
   why: tx('One sensor is not enough.'),
   plan: tx('A sonar echo alone could take debris for a person, and heat readings could change with the surroundings. So the plan is to read sonar and heat together, not one at a time.'),

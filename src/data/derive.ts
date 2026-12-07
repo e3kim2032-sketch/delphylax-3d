@@ -223,5 +223,3 @@ export const version = (id: string): Version | undefined => VERSIONS.find((v) =>
 /* ------------------------------------------------------------------ */
 /* Sentences that contain a count are checked against the data          */
 /* ------------------------------------------------------------------ */
-// The sonar evidence line says "Three tries": fail loudly if the failure list stops agreeing.
-if (claim('sonar').failureIds.length !== 3) throw new Error('status.ts says "Three tries" for sonar, but its failure list is not three long')

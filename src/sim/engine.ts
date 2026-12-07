@@ -367,7 +367,7 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
       if (!passed.has(s.id) && hypot(hull.x - s.x, hull.y - s.y) < s.r + rad) {
         passed.add(s.id)
         tr.submergedPasses.push(s.id)
-        log(t, 'warn', 'submerged', `Passed over ${s.label} (${s.id}) without any warning: sonar is not operational and LiDAR sees only above the water`)
+        log(t, 'warn', 'submerged', `Passed over ${s.label} (${s.id}) without any warning: the sonar is not modelled and LiDAR sees only above the water`)
       }
     }
 
@@ -377,7 +377,7 @@ export function simulate(def: ExperimentDef, a: Assumptions, seed: number, overr
       tr.pod.releaseT = t
       pod = { x: hull.x - Math.cos(hull.psi) * a.hullLength * 0.5, y: hull.y - Math.sin(hull.psi) * a.hullLength * 0.5 }
       tr.pod.releasePoint = { x: hull.x, y: hull.y }
-      log(t, 'warn', 'pod-release', `Pod released: SIMULATED ACTUATION ONLY. The release servo is not built; this ${a.podDelay.toFixed(1)} s release is a placeholder`)
+      log(t, 'warn', 'pod-release', `Pod released (SIMULATED) after ${a.podDelay.toFixed(1)} s`)
       controller.startWithdraw({ x: hull.x, y: hull.y })
       endAt = Math.min(def.duration, t + 22)
     }

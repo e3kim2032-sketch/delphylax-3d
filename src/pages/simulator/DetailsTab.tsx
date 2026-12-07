@@ -1,4 +1,4 @@
-import { hardwareFor, sensorInputs, type Assumptions, type EnvironmentSpec, type ExperimentDef, type InitialConditions, type Overrides } from '../../sim'
+import { sensorInputs, type Assumptions, type EnvironmentSpec, type ExperimentDef, type InitialConditions, type Overrides } from '../../sim'
 import { flowWord } from './format'
 
 interface Props {
@@ -93,7 +93,7 @@ export function DetailsTab({ def, env, initial, a, overrides, onOverride }: Prop
               <tr key={s.sensor}>
                 <th scope="row">{s.sensor}</th>
                 <td>
-                  <span className={`tag ${s.state === 'modelled' ? 'model' : s.state === 'absent' || s.state === 'non-operational' ? 'off' : 'dim'}`}>{s.state}</span>
+                  <span className={`tag ${s.state === 'modelled' ? 'model' : s.state === 'absent' ? 'off' : 'dim'}`}>{s.state}</span>
                 </td>
                 <td>{s.input}</td>
               </tr>
@@ -133,27 +133,14 @@ export function DetailsTab({ def, env, initial, a, overrides, onOverride }: Prop
         </section>
       </div>
 
-      <div className="cols-2">
-        <section>
-          <h3>Real hardware this test leans on</h3>
-          <ul className="list hw">
-            {hardwareFor(def.dependsOn).map((h) => (
-              <li key={h.claimId}>
-                <strong>{h.feature}</strong> <span className={`tag ${h.group}`}>{h.tag}</span>
-                <span className="note">{h.simRole}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section>
-          <h3>Limits of this experiment</h3>
-          <ul className="list">
-            {def.limitations.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <section>
+        <h3>Limits of this experiment</h3>
+        <ul className="list">
+          {def.limitations.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

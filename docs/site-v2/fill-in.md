@@ -245,7 +245,8 @@ the date for each, and the receipt and the failure list will be updated:
 - The marker dropper was removed (marker rack, marker disc, marker shroud, servo, glow
   markers, sinkers). ANSWERED Dec 4: not on the robot. The six lines are "Spare" on the
   receipt. Still open: when it came off, and whether it is gone for good.
-- The fish-finder sonar holder is "backup only".
+- The fish-finder sonar holder is "backup only". ANSWERED Dec 7: the holder is on the
+  robot, with the fish finder, the backup sonar.
 - The Pod supports were replaced by a "hang release" (Dec 4). Is `Pod_hang_release_Dec4.png`
   a picture you want on the site, and is the hang release built or planned?
 
@@ -259,6 +260,8 @@ Eddie agreed to mark them as their notes say: ESP32 number 2 is "Dead"; the fish
 the printed sonar holder, the GPS, the microphone, the thruster hose clamps and the charger
 are "Spare" (we have it, it is not on the robot). Every receipt line now has a status.
 If the GPS or the microphone is in fact still mounted on the boat, tell Claude.
+Dec 7, 2026: the fish finder and its printed sonar holder (Plate 8) are on the robot
+(Eddie). Both lines read "On the robot".
 
 
 ### Dec 5, 2026: what Eddie said is coming, and one question
@@ -302,3 +305,43 @@ They are not on the site because, as written, they do not match the records:
 
 With answers, they can go on the site as design decisions with a proof stamp (not as
 "things that broke", unless something did break).
+
+
+### The tick list (Dec 5, 2026)
+
+Eddie wants the site to read like a finished project with "Limitations" and
+"Improvements", and nothing that reads as incomplete (his example: OctoScope). He will
+tick these as the tests happen. For each one, tell Claude what was seen and the date, and
+keep a photo or a short video (hands and hardware, no faces). That one stamp then changes
+in `status.ts`, and the film, the proof board and the parts list follow.
+
+In the order they can be done:
+
+- [ ] Electronics in the box: everything is inside the sealed box and the robot still runs.
+- [ ] Floats: the assembled boat sits in water, level, and no water gets in.
+- [ ] Drives: it moves through water on its own thrusters, steered from the phone. Time it
+      over a measured distance and the speed becomes a measured number.
+- [ ] In the same water test: thrusters, phone control, lights and heat camera are seen
+      working on the water (today their "Works" means on the desk).
+- [ ] Battery run time: minutes from a full battery until it stops.
+- [ ] Leak sensor: the motor cut-off is back in the current program and stops the motors
+      when the sensor touches water.
+- [ ] GPS: connected again, and the phone shows the robot's position.
+- [ ] Normal camera: a live picture on the phone.
+- [ ] Pod drop: the release servo is built and the Pod drops from the boat into water.
+- [ ] Pod glow: the Pod's light is seen lit in the water.
+- [ ] LiDAR: its first real reading.
+- [ ] Sonar: a working unit gives a reading under water.
+
+Not ticks. These are next steps whatever happens, and stand as "Future improvement":
+sonar and heat read together, the Flood Vulnerability Index program, the fire station
+pilot, driving itself.
+
+Not ticks. These are limits of the design: no tip-over safety stop (a "Limitation" row),
+and three that are sentences inside other rows today: the heat camera cannot see under
+water, it is built for slow street floods and not a fast river current, it is steered
+from a phone.
+
+Since Dec 5 the site already shows every tick that is not done as a "Limitation" or a
+"Future improvement" (see DECISIONS.md). A tick moves its row to "Works", or to "Measured"
+when there is a number.

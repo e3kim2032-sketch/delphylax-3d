@@ -151,8 +151,8 @@ function Readout({ running, wide }: { running: boolean; wide: boolean }) {
 
 /**
  * The simulated field test: the sonar search from the original site, kept as what it is,
- * a simulation, and the one section built as an instrument. The real robot has no working
- * sonar, so the section opens with the SIMULATION label and the sonar claim's own stamp,
+ * a simulation, and the one section built as an instrument. It opens with the SIMULATION
+ * label and the sonar claim's own stamp,
  * as plain text on the water, before any control. Then two panels and no more: the
  * controls on the left, the readout on the right, the open water between them. In Read
  * mode the scene is off: the section says so and shows no controls.

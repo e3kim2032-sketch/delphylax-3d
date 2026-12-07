@@ -117,7 +117,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, W: number, Hpx: number,
     ctx.arc(px(v, h.x), py(v, h.y), Math.max(5, h.r * s), 0, Math.PI * 2)
     ctx.stroke()
     ctx.restore()
-    label(ctx, `${h.id} ${h.label.toLowerCase()} (no sonar)`, px(v, h.x) + Math.max(7, h.r * s) + 3, py(v, h.y) + 4, 'rgba(229, 83, 75, 0.85)', 10)
+    label(ctx, `${h.id} ${h.label.toLowerCase()} (not sensed)`, px(v, h.x) + Math.max(7, h.r * s) + 3, py(v, h.y) + 4, 'rgba(229, 83, 75, 0.85)', 10)
   }
 
   world.obstacles.forEach((o, i) => {
