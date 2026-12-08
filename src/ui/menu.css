@@ -98,8 +98,8 @@ header .menu-button {
   display: block;
   width: max-content;
   font-family: var(--font-display);
-  /* as large as before where it fits; narrower columns shrink it so "Simulator" (about 4.4 em
-     wide in Gloock), plus the 2.4rem the middle word moves right, stays inside the wheel */
+  /* as large as before where it fits; narrower columns shrink it so the longest label (about
+     4.4 em wide in Gloock), plus the 2.4rem the middle word moves right, stays inside the wheel */
   font-size: min(clamp(3.25rem, 10.5vw, 7.5rem), calc((100cqi - 2.6rem) / 4.6));
   line-height: 1.12;
   letter-spacing: -0.02em;

@@ -44,9 +44,10 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 1600,
     rollupOptions: {
-      // the five site pages (Robot, Journey, Materials, Team and the engineering test simulator at
-      // /simulator/) and the unlinked funding pitch deck at /pitch/
-      input: { main: 'index.html', journey: 'journey/index.html', materials: 'materials/index.html', team: 'team/index.html', pitch: 'pitch/index.html', simulator: 'simulator/index.html' },
+      // the four site pages (Robot, Journey, Materials, Team) and the unlinked funding pitch deck
+      // at /pitch/. The engineering test simulator (simulator/index.html) is off the website
+      // (Eddie, Dec 8, 2026): it is not built and runs only with `npm run dev`, at /simulator/
+      input: { main: 'index.html', journey: 'journey/index.html', materials: 'materials/index.html', team: 'team/index.html', pitch: 'pitch/index.html' },
       output: {
         /**
          * Keep the 3D engine out of the first load. Anything the text pages need

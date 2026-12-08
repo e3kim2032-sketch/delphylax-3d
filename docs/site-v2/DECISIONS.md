@@ -688,3 +688,14 @@ Works, Limitations and Improvements now?", he answered "Yes, regroup". Done:
   narrow beam once the boat turns, so the boat still clipped it unless the operator
   remembers where it was. How the operator should use the sonar is Eddie's call. With the
   sonar as a sensor only, all 15 results are unchanged.
+
+## The simulator is off the website (Eddie, Dec 8, 2026)
+
+- Eddie: "just take out the simulataltion from the website". Asked which one, he chose the
+  engineering test simulator page, and to publish once checked.
+- Out: its entry in the wheel menu (`TABS`), its menu figure (`SIMULATOR` in `site.ts`), its
+  menu picture (`public/menu/simulator.webp`, still in git history) and its build input in
+  `vite.config.ts`, so /simulator/ is no longer on the live site.
+- Kept in the repo, unbuilt: `simulator/index.html`, `src/pages/simulator/`, `src/sim/` and
+  `tools/check/sim.mjs`. It runs with `npm run dev` at /simulator/. The Robot page's own
+  "Simulated field test" chapter is a different thing and stays.

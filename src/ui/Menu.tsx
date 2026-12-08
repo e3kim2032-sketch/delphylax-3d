@@ -1,13 +1,13 @@
 import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { SIMULATOR, SITE, TABS, type PageId } from '../data/site'
+import { SITE, TABS, type PageId } from '../data/site'
 import { buildCost, failureCounts, failureCounterText, won } from '../data/derive'
 import { MATERIALS, PRINTED } from '../data/materials'
 import { RECEIPT } from '../data/receipt'
 import { HERO } from '../data/robot'
 import { MEMBERS, TEAM } from '../data/team'
 import { t } from '../data/text'
-import { PriceMark, Stamp } from './Stamp'
+import { PriceMark } from './Stamp'
 import { Crest } from './Crest'
 import { PageContext } from './root'
 import './menu.css'
@@ -47,16 +47,6 @@ function Figure({ id }: { id: PageId }) {
         <b>{MATERIALS.length + PRINTED.length}</b>
         <p>
           {t(RECEIPT.intro)} {t(RECEIPT.totals.robot)} {won(cost.won)} <PriceMark kind={cost.kind} long />
-        </p>
-      </>
-    )
-  }
-  if (id === 'simulator') {
-    return (
-      <>
-        <b>{SIMULATOR.experiments}</b>
-        <p>
-          {t(SIMULATOR.line)} <Stamp kind="proof" value="SIMULATED" plain />
         </p>
       </>
     )

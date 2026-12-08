@@ -42,6 +42,11 @@ export const SITE = {
   },
 } as const
 
+/**
+ * 'simulator' is the engineering test simulator (simulator/, engine in src/sim/). It is off the
+ * website (Eddie, Dec 8, 2026): not built, not in the menu. It runs with `npm run dev` at
+ * /simulator/, where it still uses the site's page context.
+ */
 export type PageId = 'robot' | 'journey' | 'materials' | 'team' | 'simulator'
 
 /** The pages, in the menu's order. `path` is relative to the site root. */
@@ -50,15 +55,4 @@ export const TABS: { id: PageId; label: Text; path: string }[] = [
   { id: 'journey', label: tx('Journey'), path: 'journey/' },
   { id: 'materials', label: tx('Materials'), path: 'materials/' },
   { id: 'team', label: tx('Team'), path: 'team/' },
-  { id: 'simulator', label: tx('Simulator'), path: 'simulator/' },
 ]
-
-/**
- * The engineering test simulator (simulator/, engine in src/sim/). Its figure in the menu is
- * the number of experiments; tools/check/sim.mjs checks it against src/sim/experiments.ts.
- * Every result in it is synthetic: the robot has not been in the water.
- */
-export const SIMULATOR = {
-  experiments: 15,
-  line: tx('experiments on a computer model of the boat, from a weak WiFi link to a strong current.'),
-}

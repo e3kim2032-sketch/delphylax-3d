@@ -45,8 +45,6 @@ try {
       Array.from({ length: 15 }, (_, i) => `DLX-SIM-${String(i + 1).padStart(2, '0')}`),
     )
   })
-  const site = await server.ssrLoadModule('/src/data/site.ts')
-  check('the site menu shows the real number of experiments', () => assert.equal(site.SIMULATOR.experiments, EXPERIMENTS.length))
   check('every experiment has every required part', () => {
     for (const e of EXPERIMENTS) {
       for (const k of ['name', 'purpose', 'initial', 'env', 'world', 'mission', 'expected', 'criteria', 'limitations', 'recommendations']) assert.ok(e[k], `${e.id} missing ${k}`)
