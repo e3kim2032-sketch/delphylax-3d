@@ -779,4 +779,8 @@ Works, Limitations and Improvements now?", he answered "Yes, regroup". Done:
   Estimate and Paid marks, and "no price yet" on the 7 lines with no price.
 - The menu's picture of the Team page (`public/menu/team.webp`) is a new capture of the new
   page.
+- Luna's photo came the same day. It is cropped to her face and hand (no sweatshirt
+  lettering, no phone or wristband, no reflection of anyone in the glass) and saved as
+  `public/photos/team/luna.webp` in sRGB with no hidden data; the menu picture was captured
+  again. Minnie still shows her letter until her photo comes.
 

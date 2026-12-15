@@ -74,7 +74,9 @@ export const MEMBERS: Member[] = [
       { label: tx('Where to search first'), href: 'team/#fvi' },
     ],
     secondTry: null,
-    photo: null,
+    /* Luna's photo, from Eddie (Dec 15, 2026), cropped to her face and hand: no sweatshirt
+       lettering, no phone or wristband, and no reflection of anyone in the glass */
+    photo: { file: 'luna.webp', alt: tx('Luna, making a peace sign, above a city skyline'), size: 260 },
   },
 ]
 
