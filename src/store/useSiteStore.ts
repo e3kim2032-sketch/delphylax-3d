@@ -3,7 +3,7 @@ import type { PartId } from '../data/research'
 
 export type Clutter = 'low' | 'extreme'
 /** the sections of the Robot page (SECTIONS in data/research.ts) */
-export type Section = 'hero' | 'problem' | 'how' | 'pod' | 'sandbox' | 'proof' | 'cost'
+export type Section = 'hero' | 'problem' | 'how' | 'pod' | 'next'
 
 export interface Ping {
   id: number

@@ -23,9 +23,7 @@ import { Ribbon } from './Ribbon'
 import { Problem } from './Problem'
 import { HowItWorks } from './HowItWorks'
 import { Pod } from './Pod'
-import { FieldTest } from './FieldTest'
-import { ProofBoard } from './ProofBoard'
-import { Cost } from './Cost'
+import { Next } from './Next'
 
 /*
   THE ROBOT PAGE SHELL (the manager's file: page builders do not edit it).
@@ -52,7 +50,6 @@ export function RobotPage() {
   // the film needs the live scene, and is never forced on someone who asked for less motion
   const filmOn = live3d && !REDUCED_MOTION
   const section = useSiteStore((s) => s.section)
-  const setSandbox = useSiteStore((s) => s.setSandbox)
   const toggleExploded = useSiteStore((s) => s.toggleExploded)
   const resetPod = useSiteStore((s) => s.resetPod)
   // the scene mounts only after the text has painted, so words always come first
@@ -84,11 +81,10 @@ export function RobotPage() {
   useEffect(() => revealHeadlines(), [])
 
   useEffect(() => {
-    setSandbox(section === 'sandbox')
     document.documentElement.dataset.section = section
     if (section !== 'how') toggleExploded(false)
     if (section !== 'pod') resetPod()
-  }, [section, setSandbox, toggleExploded, resetPod])
+  }, [section, toggleExploded, resetPod])
 
   return (
     <PageContext.Provider value={{ id: 'robot', root: rootFor('robot') }}>
@@ -118,9 +114,7 @@ export function RobotPage() {
           <Problem />
           <HowItWorks />
           <Pod />
-          <FieldTest />
-          <ProofBoard />
-          <Cost />
+          <Next />
         </main>
       )}
       <SiteFooter />

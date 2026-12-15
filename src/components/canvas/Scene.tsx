@@ -4,9 +4,8 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, Preload, Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
-import { DelphylaxModel, HiddenPinsContext, SearchlightAimContext, ThrusterClampsContext } from './DelphylaxModel'
+import { DelphylaxModel, HiddenPinsContext, MarkerRackContext, SearchlightAimContext, ThrusterClampsContext } from './DelphylaxModel'
 import type { PartId } from '../../data/research'
-import { SonarField } from './SonarField'
 import { CameraRig } from './CameraRig'
 import { Sea, CastShadows } from '../../three/Sea'
 import { SceneEffects } from '../../three/SceneEffects'
@@ -52,23 +51,10 @@ function EnvStrength({ value }: { value: number }) {
 }
 
 /**
- * The simulated riverbed, its sonar pings and its search target are the Field Test: a
- * simulation, and labelled as one there. They are drawn only in that section, and only
- * while the camera is under the surface. Everywhere else the scene is the boat on clear
- * water (Still C), so nothing simulated shows without its label.
- */
-function BelowOnly({ children }: { children: ReactNode }) {
-  const g = useRef<THREE.Group>(null)
-  useFrame(({ camera }) => {
-    if (g.current) g.current.visible = camera.position.y < 0.02 && useSiteStore.getState().section === 'sandbox'
-  })
-  return <group ref={g}>{children}</group>
-}
-
-/**
- * The 3D model still draws a marker dropper and grab lines. Whether they are part of the
- * robot is an open question (fill-in.md), so the site makes no claim about them: their
- * numbered pins are left off, and the parts list has no row for them.
+ * The marker dropper is off the robot and off the site's model (MarkerRackContext). The
+ * model still draws grab lines; whether they are part of the robot is an open question
+ * (fill-in.md), so the site makes no claim about them: their numbered pins are left off,
+ * and the parts list has no row for them.
  */
 const NO_CLAIM_PINS: ReadonlySet<PartId> = new Set<PartId>(['markers', 'grablines'])
 
@@ -164,7 +150,7 @@ function ApartLight() {
 const WIDE = typeof window !== 'undefined' && window.matchMedia('(min-width: 900px)').matches
 
 /** what the knight on the roof does in each chapter (src/ui/knight/actor.ts) */
-const CREW_ACT: Record<Section, Act> = { hero: 'patrol', problem: 'peer', how: 'ride', pod: 'watch', sandbox: 'lookout', proof: 'rest', cost: 'patrol' }
+const CREW_ACT: Record<Section, Act> = { hero: 'patrol', problem: 'peer', how: 'ride', pod: 'watch', next: 'rest' }
 const crewCue = (): CrewCue => {
   const st = useSiteStore.getState()
   return { act: CREW_ACT[st.section], exploded: sceneRefs.exploded, ping: sceneRefs.lastPing, cheer: st.section === 'pod' && st.podDropAt !== null }
@@ -214,18 +200,17 @@ export function Scene() {
           <Sea look={look} />
           {/* phones see the boat from further round, on its shadow side: one soft fill so its colours read */}
           {!WIDE && <pointLight position={[4.6, 1.5, 3.9]} intensity={64} color="#d6e4f0" distance={14} decay={2} />}
-          <BelowOnly>
-            <SonarField />
-          </BelowOnly>
           <HiddenPinsContext.Provider value={NO_CLAIM_PINS}>
             <ThrusterClampsContext.Provider value={false}>
-              <SearchlightAimContext.Provider value={beam}>
-                <Lean>
-                  <DelphylaxModel />
-                  {/* the knight, aboard: it must come right after the boat, which it looks for beside itself */}
-                  <KnightCrew cue={crewCue} still={REDUCED} />
-                </Lean>
-              </SearchlightAimContext.Provider>
+              <MarkerRackContext.Provider value={false}>
+                <SearchlightAimContext.Provider value={beam}>
+                  <Lean>
+                    <DelphylaxModel />
+                    {/* the knight, aboard: it must come right after the boat, which it looks for beside itself */}
+                    <KnightCrew cue={crewCue} still={REDUCED} />
+                  </Lean>
+                </SearchlightAimContext.Provider>
+              </MarkerRackContext.Provider>
             </ThrusterClampsContext.Provider>
           </HiddenPinsContext.Provider>
           <BeamAim />

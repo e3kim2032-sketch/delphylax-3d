@@ -666,16 +666,14 @@ export const FAQ = [
 /**
  * The sections of the Robot page, in order: the row of buttons under the tabs, the stops
  * of the scroll camera, and the anchors other pages link to (#problem, #how, #pod,
- * #proof, #cost). `depth` is how far under the water the camera sits there, in metres.
+ * #next). `depth` is how far under the water the camera sits there, in metres.
  */
 export const SECTIONS = [
   { id: 'hero', index: '01', label: 'The robot', depth: 0 },
   { id: 'problem', index: '02', label: 'The problem', depth: -0.6 },
   { id: 'how', index: '03', label: 'How it works', depth: -1.4 },
   { id: 'pod', index: '04', label: 'The Pod', depth: -0.3 },
-  { id: 'sandbox', index: '05', label: 'Simulated field test', depth: -2.2 },
-  { id: 'proof', index: '06', label: 'Proof board', depth: 0 },
-  { id: 'cost', index: '07', label: 'Cost', depth: 0 },
+  { id: 'next', index: '05', label: 'What’s next', depth: 0 },
 ] as const
 
 /** Street-flood depth for the HUD gauge (m). */

@@ -1,8 +1,9 @@
 import { tx, type Text } from './text'
 
 /**
- * Site-wide facts: the date the facts were last checked, the team, and the pages.
- * Source: docs/site-v2/BRIEF.md section 8 ("Facts as of Nov 30, 2026").
+ * Site-wide facts: the team and the pages. Source: docs/site-v2/BRIEF.md section 8.
+ * `asOf` is the date the facts were last checked against the build records; since
+ * Dec 8, 2026 no page prints it (the site is not a progress report).
  */
 export const SITE = {
   name: 'Delphylax',
@@ -19,12 +20,8 @@ export const SITE = {
   competitions: ['Conrad Challenge', 'KSEF 2027'] as const,
   /** Eddie, Dec 1, 2026: the credit reads "Built by Eddie". The team of three is still named, as the team. */
   footer: tx('Built by Eddie. A project by Eddie, Minnie and Luna for the Conrad Challenge and KSEF 2027.'),
-  /** "{date}" is replaced by `asOf` */
-  footerAsOf: tx('Facts as of {date}. Every proof stamp is dated: on the stamp, or once for its group.'),
   /** the chip in the Robot hero that says who built it */
   builtBy: tx('Built by Eddie'),
-  /** the chip in the header: "Facts as of Nov 30, 2026" */
-  factsAsOf: tx('Facts as of'),
   /** words the shared frame needs */
   ui: {
     skip: tx('Skip to content'),

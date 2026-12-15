@@ -1,8 +1,7 @@
 import { LOOP } from '../../data/team'
-import { failure, fmtDate } from '../../data/derive'
+import { failure } from '../../data/derive'
 import { t } from '../../data/text'
-import { CauseTag, ClaimStamp } from '../../ui'
-import { FailureLink } from './links'
+import { CauseTag } from '../../ui'
 
 /** the step where the cause was found carries the failure's cause tag */
 const FOUND_WHY = 2
@@ -30,12 +29,7 @@ export function Loop() {
                 </span>
                 <h3 className="tm-step__label">{t(step.label)}</h3>
                 <p className="tm-step__text">{t(step.text)}</p>
-                <div className="tm-step__meta">
-                  {step.date && <time dateTime={step.date}>{fmtDate(step.date)}</time>}
-                  {i === FOUND_WHY && <CauseTag cause={cause} />}
-                  {last && <ClaimStamp id={LOOP.resultClaimId} />}
-                </div>
-                {last && <FailureLink id={LOOP.failureId} />}
+                <div className="tm-step__meta">{i === FOUND_WHY && <CauseTag cause={cause} />}</div>
               </li>
             )
           })}

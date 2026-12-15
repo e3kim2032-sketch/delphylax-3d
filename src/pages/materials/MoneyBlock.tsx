@@ -1,4 +1,4 @@
-import { buildCost, emilyRatio, fmtDate, revenue, won } from '../../data/derive'
+import { buildCost, emilyRatio, revenue, won } from '../../data/derive'
 import { MONEY } from '../../data/money'
 import { t } from '../../data/text'
 import { PriceMark, SourceLinks } from '../../ui'
@@ -78,7 +78,7 @@ function CostCompare() {
   )
 }
 
-/** Delphylax, EMILY and a tethered ROV, in words, as a plain ruled table: what each is, how it gets in the water, what it costs. */
+/** Delphylax, EMILY and a tethered ROV, in words, as a plain ruled table: what each is and what it costs. */
 function Rivals() {
   const { label, columns, rows } = MONEY.rivals
   const { emily } = MONEY.compare
@@ -90,7 +90,6 @@ function Rivals() {
           <tr>
             <th scope="col">{t(columns.name)}</th>
             <th scope="col">{t(columns.what)}</th>
-            <th scope="col">{t(columns.water)}</th>
             <th scope="col">{t(columns.cost)}</th>
           </tr>
         </thead>
@@ -99,7 +98,6 @@ function Rivals() {
             <tr key={row.id}>
               <th scope="row">{t(row.name)}</th>
               <td data-label={t(columns.what)}>{t(row.what)}</td>
-              <td data-label={t(columns.water)}>{t(row.water)}</td>
               <td data-label={t(columns.cost)}>
                 {row.id === 'delphylax' && <BuildCost />}
                 {row.id === 'emily' && (
@@ -154,10 +152,8 @@ export function MoneyBlock() {
   const { lead, targets } = MONEY.sdgs
   return (
     <section id="money" className="sec">
-      <div className="flex flex-col gap-x-12 gap-y-4 lg:flex-row lg:items-end lg:justify-between">
-        <h2 className="sec-title mt-money-title">{t(MONEY.headline)}</h2>
-        <p className="text-base leading-relaxed text-[#c3ced6] lg:max-w-[38ch] lg:pb-1.5">{fill(MONEY.basis, { date: fmtDate(buildCost().date) })}</p>
-      </div>
+      {/* the line under the headline (MONEY.basis) is gone: each figure carries its own mark (Dec 15, 2026) */}
+      <h2 className="sec-title mt-money-title">{t(MONEY.headline)}</h2>
       <CostCompare />
       <Rivals />
       <Revenue />

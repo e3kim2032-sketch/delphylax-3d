@@ -1,9 +1,8 @@
 import { SITE } from '../data/site'
 import { t } from '../data/text'
-import { AS_OF_LABEL } from '../data/derive'
 import { Mark } from './Mark'
 
-/** The footer: who built it, for what, and the date the facts were last checked. */
+/** The footer: who built it, and for what. */
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -11,7 +10,6 @@ export function SiteFooter() {
         <Mark shape="fin" />
         {t(SITE.footer)}
       </p>
-      <p>{t(SITE.footerAsOf).replace('{date}', AS_OF_LABEL)}</p>
     </footer>
   )
 }

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { POD } from '../../data/robot'
-import { SITE } from '../../data/site'
-import { claim, fmtDate } from '../../data/derive'
 import { t } from '../../data/text'
-import { ClaimStamp, Mark, Stamp, useHref, Fold } from '../../ui'
-import { SectionShell, SimTag } from '../../components/ui/primitives'
+import { Mark, useHref } from '../../ui'
+import { SectionShell } from '../../components/ui/primitives'
 import { useSiteStore, useLive3d } from '../../store/useSiteStore'
 import { SectionHead } from './SectionHead'
 import { LABELS } from './labels'
@@ -12,23 +10,15 @@ import './sections.css'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** the date most of the plan's lines carry (the later one when two are as common): it is printed once, for the list */
-function commonDate(dates: string[]): string {
-  const seen = new Map<string, number>()
-  for (const d of dates) seen.set(d, (seen.get(d) ?? 0) + 1)
-  return [...seen].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0][0]
-}
-
 /**
  * The Pod, told as one column of text down the left of the scene: what firefighters told
- * the team, the plan for the Pod line by line with what each line's claim is stamped, and
- * what exists today. The 3D scene beside the words shows the real Pod model turning
- * slowly, then acts the plan out: the Pod drops into the water and the boat moves away.
+ * the team, the design line by line, and the Pod itself. The 3D scene beside the words
+ * shows the real Pod model turning slowly, then acts the design out: the Pod drops into
+ * the water and the boat moves away.
  *
- * That is an animation of a plan, so its control is the one framed thing in the section
- * and carries the SIMULATION label and the stamp and evidence of the animation's own
- * claim. In Read mode a still picture of the Pod's CAD model stands in, and there is no
- * animation to control.
+ * The drop has not been seen for real, so its control is the one framed thing in the
+ * section and says it is an animation. In Read mode a still picture of the Pod's CAD
+ * model stands in, and there is no animation to control.
  */
 export function Pod() {
   const href = useHref()
@@ -38,8 +28,6 @@ export function Pod() {
   const dropPod = useSiteStore((s) => s.dropPod)
   const resetPod = useSiteStore((s) => s.resetPod)
   const dropped = podDropAt !== null
-  const animation = claim(POD.animationClaimId)
-  const planDate = commonDate(POD.plan.map((line) => claim(line.claimId).date))
 
   // the Pod turns slowly on show first; the drop then plays once by itself (never with reduced motion)
   useEffect(() => {
@@ -50,18 +38,16 @@ export function Pod() {
     return () => window.clearTimeout(id)
   }, [live3d, section, dropPod])
 
-  // each line of the plan lights up as the scene acts it out: line 1 at the drop, then 2, then all three
+  // each line of the design lights up as the scene acts it out: the release at the drop, then the glow,
+  // then the boat backing away, then all of them
+  const ALL = POD.plan.length + 1
   const [shown, setShown] = useState<{ at: number | null; step: number }>({ at: null, step: 0 })
   useEffect(() => {
     if (podDropAt === null || prefersReducedMotion()) return
-    const a = window.setTimeout(() => setShown({ at: podDropAt, step: 2 }), 950)
-    const b = window.setTimeout(() => setShown({ at: podDropAt, step: 3 }), 2100)
-    return () => {
-      window.clearTimeout(a)
-      window.clearTimeout(b)
-    }
-  }, [podDropAt])
-  const lit = podDropAt === null ? 0 : prefersReducedMotion() ? 3 : shown.at === podDropAt ? shown.step : 1
+    const ids = [950, 2100, 3300].map((ms, i) => window.setTimeout(() => setShown({ at: podDropAt, step: i === 2 ? ALL : i + 3 }), ms))
+    return () => ids.forEach((id) => window.clearTimeout(id))
+  }, [podDropAt, ALL])
+  const lit = podDropAt === null ? 0 : prefersReducedMotion() ? ALL : shown.at === podDropAt ? shown.step : 2
 
   // replay: the Pod goes back on the deck at once, then drops again
   const again = useRef(0)
@@ -96,31 +82,20 @@ export function Pod() {
 
         <div className="rb-pod__planhead">
           <h3>{t(POD.soWeDesigned)}</h3>
-          {/* the plan's date, said once; it is the facts date unless the plan's claims say another day */}
-          <span>
-            {planDate === SITE.asOf && <>{t(SITE.factsAsOf)} </>}
-            <time dateTime={planDate}>{fmtDate(planDate)}</time>
-          </span>
         </div>
         <ol className="rb-plan">
-          {POD.plan.map((line, i) => {
-            const c = claim(line.claimId)
-            return (
-              <li key={t(line.text)} className={`tone--${c.stamp.toLowerCase()}`} data-on={dropped && (lit === i + 1 || lit === 3)}>
-                <span className="rb-plan__n" aria-hidden>
-                  {i + 1}
-                </span>
-                <span>{t(line.text)}</span>
-                <Stamp kind="proof" value={c.stamp} date={c.date === planDate ? null : c.date} plain />
-              </li>
-            )
-          })}
+          {POD.plan.map((line, i) => (
+            <li key={t(line)} data-on={dropped && (lit === i + 1 || lit === ALL)}>
+              <span className="rb-plan__n" aria-hidden>
+                {i + 1}
+              </span>
+              <span>{t(line)}</span>
+            </li>
+          ))}
         </ol>
-        <Fold>
-          <p className="rb-pod__real">{t(POD.real)}</p>
-        </Fold>
+        <p className="rb-pod__real">{t(POD.real)}</p>
 
-        {/* the drop is an animation of the plan: its control says so, with the animation's own stamp and evidence */}
+        {/* the drop has not been seen for real: its control says it is an animation */}
         {live3d && (
           <div className="rb-pod__control card">
             <Mark shape="pod" className="rb-pod__mark" />
@@ -135,10 +110,8 @@ export function Pod() {
                     {t(LABELS.pod.drop)}
                   </button>
                 )}
-                <SimTag />
-                <ClaimStamp id={POD.animationClaimId} />
               </div>
-              <p className="mt-2 text-base leading-snug text-[#d7dde3]">{t(animation.evidence)}</p>
+              <p className="mt-2 text-base leading-snug text-[#d7dde3]">{t(POD.animation)}</p>
             </div>
           </div>
         )}

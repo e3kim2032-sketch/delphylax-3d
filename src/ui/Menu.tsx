@@ -1,8 +1,8 @@
 import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { SITE, TABS, type PageId } from '../data/site'
-import { buildCost, failureCounts, failureCounterText, won } from '../data/derive'
-import { MATERIALS, PRINTED } from '../data/materials'
+import { buildCost, partsListCount, won } from '../data/derive'
+import { JOURNEY } from '../data/journey'
 import { RECEIPT } from '../data/receipt'
 import { HERO } from '../data/robot'
 import { MEMBERS, TEAM } from '../data/team'
@@ -35,8 +35,8 @@ function Figure({ id }: { id: PageId }) {
   if (id === 'journey') {
     return (
       <>
-        <b>{failureCounts().broke}</b>
-        <p>{failureCounterText()}</p>
+        <b>{JOURNEY.chapters.length}</b>
+        <p>{t(JOURNEY.menu)}</p>
       </>
     )
   }
@@ -44,7 +44,7 @@ function Figure({ id }: { id: PageId }) {
     const cost = buildCost()
     return (
       <>
-        <b>{MATERIALS.length + PRINTED.length}</b>
+        <b>{partsListCount()}</b>
         <p>
           {t(RECEIPT.intro)} {t(RECEIPT.totals.robot)} {won(cost.won)} <PriceMark kind={cost.kind} long />
         </p>

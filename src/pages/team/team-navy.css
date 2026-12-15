@@ -111,9 +111,54 @@
   color: var(--ink-2);
 }
 
-/* ---- the first scene: the headline and the boat ---- */
+/* ---- the first scene: the headline and the three of us ---- */
 .tm-head {
-  gap: 2rem;
+  gap: 2.75rem;
+}
+.tm-crew {
+  display: grid;
+  gap: 2.5rem;
+}
+.tm-crew__one {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.tm-crew__face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* no photo yet: the first letter, in the headline face, on coral */
+.tm-crew__face--letter {
+  background: #e8654f;
+  color: #0f1519;
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  line-height: 1;
+}
+.tm-crew__name {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tm-crew__role {
+  margin-top: 0.55rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---- the one boat, under the three of us ---- */
+.tm-boatscene {
+  min-height: 0;
+  padding-top: 2rem;
+  padding-bottom: 5rem;
 }
 .tm-boat {
   margin: 0;
@@ -191,7 +236,11 @@
   font-size: 1.0625rem;
   line-height: 1.5;
 }
-/* the photo: a real one fills the frame; until then the frame says one is coming */
+/* a member with no photo: the facts take the whole row (no empty frame is drawn) */
+.tm-member__row:not(:has(.tm-member__photo)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* the photo: a real one (hands and hardware, never a face) fills the frame */
 .tm-member__photo {
   width: min(100%, 24rem);
 }
@@ -349,11 +398,26 @@
   }
 }
 @media (min-width: 900px) {
-  .tm-head {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    align-items: center;
+  /* three across, each a photo over its name and role */
+  .tm-crew {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 3rem;
+  }
+  .tm-crew__one {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .tm-crew__face {
+    width: min(100%, 12rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tm-crew__face--letter {
+    font-size: 6rem;
+  }
+  .tm-crew__role {
+    margin-top: 0.75rem;
   }
   .tm-member__row {
     grid-template-columns: 7fr 5fr;
@@ -379,6 +443,17 @@
   }
   .tm-member:has([data-side='left']) .tm-member__name {
     text-align: right;
+  }
+  /* with no photo beside it, a right-hand member's facts sit under the name, on the right */
+  .tm-member__row[data-side='left']:not(:has(.tm-member__photo)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tm-member__row[data-side='left']:not(:has(.tm-member__photo)) .tm-member__facts {
+    justify-self: end;
+    text-align: right;
+  }
+  .tm-member__row[data-side='left']:not(:has(.tm-member__photo)) .tm-shows {
+    justify-content: flex-end;
   }
   .tm-visit {
     grid-template-columns: 7fr 5fr;

@@ -1,78 +1,34 @@
-import { MEMBERS, TEAM, type Member } from '../../data/team'
+import { MEMBERS } from '../../data/team'
 import { t } from '../../data/text'
-import { PhotoSlot } from '../../ui'
-import { FailureLink, TextLink } from './links'
-import { Scene } from './Scene'
-
-/** each member's scene has its own ground, so the three read as three people, not three rows */
-const GROUND: ('coral' | 'paper' | 'navy')[] = ['coral', 'paper', 'navy']
+import { useHref } from '../../ui'
 
 /**
- * One member, one scene: the name as large as the window allows, the role, and their
- * photo (a real photo Eddie supplies; until then a frame that says one is coming, and
- * nothing drawn in it). What they own and where their work shows are short lines under
- * the name. A second try, when there is one, follows in the same scene.
+ * The three of us, side by side: a photo, the name and the role, nothing else (Eddie,
+ * Dec 15, 2026). A member whose photo has not come yet shows the first letter of the name
+ * in a coral circle of the same size; the real photo takes its place when Eddie adds it.
+ * The three drift together against the scroll (the page's one motion loop,
+ * src/motion/engine.ts), so they stay in line.
  */
-function MemberScene({ m, i }: { m: Member; i: number }) {
-  const s = m.secondTry
-  return (
-    <Scene id={m.id} ground={GROUND[i % GROUND.length]} className="tm-member" >
-      <h2 className="tm-member__name" data-lax="0.05">
-        {m.name}
-      </h2>
-      <div className="tm-member__row" data-side={i % 2 === 0 ? 'right' : 'left'}>
-        <div className="tm-member__facts">
-          <p className="tm-member__role">{t(m.role)}</p>
-          {m.owns.length > 0 && (
-            <div>
-              <h3 className="tm-small">{t(TEAM.ownsLabel)}</h3>
-              <ul className="tm-owns">
-                {m.owns.map((o) => (
-                  <li key={t(o)}>{t(o)}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {m.shows.length > 0 && (
-            <div>
-              <h3 className="tm-small">{t(TEAM.showsLabel)}</h3>
-              <ul className="tm-shows">
-                {m.shows.map((link) => (
-                  <li key={link.href}>
-                    <TextLink to={link.href}>{t(link.label)}</TextLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {s && (
-            <div className="tm-member__try">
-              <h3 className="tm-small">{t(TEAM.secondTryLabel)}</h3>
-              <p>
-                <b>{t(TEAM.wentWrong)}.</b> {t(s.wrong)}
-              </p>
-              <p>
-                <b>{t(TEAM.changed)}.</b> {t(s.changed)}
-              </p>
-              {s.failureId && <FailureLink id={s.failureId} />}
-            </div>
-          )}
-        </div>
-        <div className="tm-member__photo" data-lax="-0.06">
-          <PhotoSlot picture={m.photo} slot={TEAM.photoSlot} folder="photos/team/" />
-        </div>
-      </div>
-    </Scene>
-  )
-}
 
-/** The crew: one scene per member, in the order of the data. */
 export function Members() {
+  const href = useHref()
   return (
-    <>
-      {MEMBERS.map((m, i) => (
-        <MemberScene key={m.id} m={m} i={i} />
+    <ul className="tm-crew" data-lax="0.05">
+      {MEMBERS.map((m) => (
+        <li key={m.id} id={m.id} className="tm-crew__one">
+          {m.photo ? (
+            <img className="tm-crew__face" src={href(`photos/team/${m.photo.file}`)} alt={t(m.photo.alt)} width={m.photo.size} height={m.photo.size} decoding="async" draggable={false} />
+          ) : (
+            <span className="tm-crew__face tm-crew__face--letter" aria-hidden>
+              {m.name.slice(0, 1)}
+            </span>
+          )}
+          <div>
+            <h2 className="tm-crew__name">{m.name}</h2>
+            <p className="tm-crew__role">{t(m.role)}</p>
+          </div>
+        </li>
       ))}
-    </>
+    </ul>
   )
 }

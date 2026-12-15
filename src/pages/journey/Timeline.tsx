@@ -1,40 +1,62 @@
-import { Fragment } from 'react'
-import { onDay } from '../../data/derive'
-import { FLOODSCOUT_END, VERSIONS } from '../../data/versions'
-import { JOURNEY } from '../../data/journey'
+import { JOURNEY, type Chapter } from '../../data/journey'
 import { t } from '../../data/text'
-import { FailureGroups } from './FailureGroups'
-import { VersionCard } from './VersionCard'
-import { useJourney } from './state'
+import { SourceLinks, useHref } from '../../ui'
 
-/** The timeline: every version, oldest first, on a rail down the left, each with its failure cards under it. */
-export function Timeline() {
-  const { day } = useJourney()
-  const latest = onDay(day).latest
+/** a chapter's one picture: an image with what it is said under it, or a sourced figure set large */
+function Picture({ chapter }: { chapter: Chapter }) {
+  const href = useHref()
+  const p = chapter.picture
+  if (p.kind === 'figure') {
+    return (
+      <figure className="jr-figure">
+        <p className="jr-figure__n" aria-hidden>
+          {p.value}
+        </p>
+        <figcaption>
+          <span className="sr-only">{p.value} </span>
+          {t(p.label)} <span className="jr-figure__src"><SourceLinks sources={p.sources} /></span>
+        </figcaption>
+      </figure>
+    )
+  }
   return (
-    <section id="timeline" className="jr-timeline">
-      <h2 className="jr-h2">{t(JOURNEY.timelineHeadline)}</h2>
-      <div className="jr-rail">
-        {VERSIONS.map((v) => (
-          <Fragment key={v.id}>
-            <VersionCard version={v} latest={latest?.id === v.id} />
-            {v.id === FLOODSCOUT_END.after && <FloodscoutEnd />}
-          </Fragment>
-        ))}
-      </div>
-    </section>
+    <figure className="jr-photo">
+      <img className="photo" src={href(p.file)} alt={t(p.alt)} width={p.width} height={p.height} loading="lazy" decoding="async" draggable={false} />
+      <figcaption>{t(p.caption)}</figcaption>
+    </figure>
   )
 }
 
-/** Why the Floodscout line ended, with the failure card that belongs to it under it. */
-function FloodscoutEnd() {
+/**
+ * How the design got here: four chapters on a rail down the left, oldest first. Each has
+ * its number in the gutter, its name, one picture, two or three sentences and what it
+ * taught us. The newest (Delphylax) has the coral node.
+ */
+export function Timeline() {
   return (
-    <section className="jr-version jr-end" aria-labelledby={FLOODSCOUT_END.id}>
-      <h3 id={FLOODSCOUT_END.id} className="jr-end__title">
-        {t(FLOODSCOUT_END.headline)}
-      </h3>
-      <p className="jr-version__was">{t(FLOODSCOUT_END.text)}</p>
-      <FailureGroups versionId={FLOODSCOUT_END.id} />
+    <section id="timeline" className="jr-timeline" aria-label={t(JOURNEY.headline)}>
+      <div className="jr-rail">
+        {JOURNEY.chapters.map((c, i) => (
+          <section key={c.id} id={`c-${c.id}`} className="jr-version jr-chapter" data-latest={i === JOURNEY.chapters.length - 1} aria-labelledby={`c-${c.id}-name`}>
+            <div className="jr-version__head">
+              <h2 id={`c-${c.id}-name`} className="jr-version__name">
+                {t(c.name)}
+              </h2>
+              <div className="jr-version__when" data-kind="date" aria-hidden>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="jr-version__body">
+                <Picture chapter={c} />
+                <p className="jr-version__was">{t(c.text)}</p>
+                <dl className="jr-ended">
+                  <dt>{t(JOURNEY.learned)}</dt>
+                  <dd>{t(c.learned)}</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
     </section>
   )
 }

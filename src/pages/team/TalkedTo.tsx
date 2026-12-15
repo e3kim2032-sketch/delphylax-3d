@@ -1,6 +1,5 @@
 import { TALKED_TO } from '../../data/team'
 import { t } from '../../data/text'
-import { ClaimLine } from './ClaimLine'
 import { TextLink } from './links'
 import { Scene } from './Scene'
 
@@ -12,7 +11,7 @@ const hasStory = (p: Person) => Boolean(p.told || p.changed || p.link)
 /**
  * Who we talked to. What the firefighters told us is the one large statement of the
  * scene, in the interview's own wording and under its own label; what we changed because
- * of it follows, with its stamp. Nothing here is set as a quotation.
+ * of it follows. Nothing here is set as a quotation.
  */
 export function TalkedTo() {
   const told = TALKED_TO.people.filter(hasStory)
@@ -41,7 +40,6 @@ export function TalkedTo() {
                 <>
                   <h3 className="tm-small">{t(TALKED_TO.changedLabel)}</h3>
                   <p className="tm-visit__what">{t(p.changed)}</p>
-                  {p.changedClaimId && <ClaimLine id={p.changedClaimId} />}
                 </>
               )}
               {p.link && (

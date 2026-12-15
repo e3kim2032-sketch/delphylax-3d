@@ -189,14 +189,22 @@ html[data-film='on'] .hud-sections {
 .fc-plan li[data-on='true'] {
   opacity: 1;
 }
-/* anything simulated says so, in words, where it is shown */
-.fc-simbig {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #c5b3ff;
+/* what's next: four short lines, the name of each in coral */
+.fc-next {
+  width: 100%;
+  max-width: 40rem;
 }
+.fc-next li {
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(243, 237, 225, 0.26);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.fc-next b {
+  font-weight: 700;
+  color: #ff8a73;
+}
+/* the Pod's drop is an animation, and says so in words */
 .fc-sim {
   display: flex;
   flex-wrap: wrap;
@@ -207,9 +215,6 @@ html[data-film='on'] .hud-sections {
   display: flex;
   flex-wrap: wrap;
   gap: 0 2rem;
-}
-.fc .segbar {
-  width: 100%;
 }
 
 /* ---- "3D model, not a photo" stays on screen with the boat ---- */
@@ -369,23 +374,6 @@ html[data-film='on'] .hud-sections {
   background: linear-gradient(180deg, rgba(255, 138, 115, 0), #ff8a73);
 }
 
-/* ---- the full proof board, opened from the film ---- */
-.film-panel {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-top: 4.5rem;
-  background: #0f1519;
-}
-.film-panel__close {
-  position: fixed;
-  top: 0.4rem;
-  right: 1rem;
-  z-index: 2;
-}
-
 @media (min-width: 640px) {
   .film-titles {
     padding: 5rem 5rem 6.5rem 2rem;
@@ -418,9 +406,6 @@ html[data-film='on'] .hud-sections {
   }
   .film-dots {
     right: 1.75rem;
-  }
-  .film-panel__close {
-    right: 5rem;
   }
 }
 

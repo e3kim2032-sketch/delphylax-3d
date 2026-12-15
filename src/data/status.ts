@@ -79,7 +79,7 @@ export const PART_STATUS_UNCONFIRMED = { label: tx('Place not recorded'), meanin
 export type PriceKind = 'estimate' | 'receipt'
 export const PRICE_KIND_ORDER: PriceKind[] = ['estimate', 'receipt']
 export const PRICE_KINDS: Record<PriceKind, { label: Text; short: Text; meaning: Text }> = {
-  estimate: { label: tx('Estimate'), short: tx('est.'), meaning: tx('Our own planning number, not a price we paid.') },
+  estimate: { label: tx('Estimate'), short: tx('est.'), meaning: tx('Our own planning number.') },
   /* shown as "Paid", not "Receipt": the amounts are Eddie's word (Dec 5, 2026), and no shop receipt is on file */
   receipt: { label: tx('Paid'), short: tx('paid'), meaning: tx('What we paid.') },
 }
@@ -129,7 +129,7 @@ export const CLAIMS: Claim[] = [
   { id: 'heat-camera', feature: tx('Heat camera'), stamp: 'WORKS', date: '2026-11-30', evidence: tx('It shows a live picture on the phone.'), failureIds: ['esp32-1', 'heat-camera'] },
   { id: 'camera', feature: tx('Normal camera'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('Not started.'), failureIds: [] },
   { id: 'lidar', feature: tx('LiDAR'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('It has arrived. It has not been tested.'), failureIds: [] },
-  { id: 'sonar', feature: tx('Sonar'), stamp: 'WORKS', date: '2026-12-01', evidence: tx('Two DFRobot SEN0599s are on the robot: one points forward, one points down for depth. Their readings show on the phone page.'), failureIds: ['sonar-1', 'sonar-2', 'sonar-3'] },
+  { id: 'sonar', feature: tx('Sonar'), stamp: 'WORKS', date: '2026-12-01', evidence: tx('Two DFRobot SEN0599s are on the robot: one points forward, one points down for depth. Their readings show on the phone page.'), failureIds: ['sonar-1', 'sonar-3'] },
   { id: 'gps', feature: tx('GPS'), stamp: 'NEXT', date: '2026-11-30', evidence: tx('It worked on the bench on Nov 21–22. It is disconnected now.'), failureIds: [] },
   {
     id: 'leak',

@@ -5,7 +5,7 @@ import type { PartId } from './research'
  * ids are the ones the 3D model already uses (PARTS_LEGEND in research.ts).
  *
  * `null` means there is nothing on the boat to point at: a part that was never fitted,
- * an order that never came, an idea that was dropped, or an earlier robot. Those cards
+ * an idea that was dropped, or an earlier robot. Those cards
  * highlight nothing.
  */
 export const FAILURE_PART: Record<string, PartId | null> = {
@@ -22,8 +22,6 @@ export const FAILURE_PART: Record<string, PartId | null> = {
   'lock-nuts': 'thrusters',
   'thruster-clamp': 'thrusters',
   'sonar-1': 'sensors',
-  // cancelled because shipping was too slow: it never reached the boat
-  'sonar-2': null,
   // arrived without pins and is not on the robot
   compass: null,
   // the model has no speaker to point at

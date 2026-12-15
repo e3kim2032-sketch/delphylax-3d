@@ -1,12 +1,11 @@
 import { POLICY, TEAM } from '../../data/team'
 import { t } from '../../data/text'
 import { Fold, SourceLinks } from '../../ui'
-import { ClaimLine } from './ClaimLine'
 import { Scene } from './Scene'
 
 /**
  * Minnie's block: the question as the scene's statement, the four steps of a pilot (a
- * sequence, so numbered) with their stamp, and who buys rescue equipment folded under it.
+ * sequence, so numbered), and who buys rescue equipment folded under it.
  */
 export function Policy() {
   return (
@@ -21,7 +20,6 @@ export function Policy() {
           <li key={t(step)}>{t(step)}</li>
         ))}
       </ol>
-      <ClaimLine id={POLICY.claimId} />
       <Fold label={t(POLICY.buyersLabel)}>
         <div className="tm-prose">
           <p>{t(POLICY.buyers)}</p>

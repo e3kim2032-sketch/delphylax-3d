@@ -23,20 +23,25 @@ const WAYPOINTS: Record<string, Waypoint> = {
   how: { pos: new THREE.Vector3(2.5, 1.75, 5.3), look: new THREE.Vector3(0.22, 0.74, -0.05), fov: 40 },
   // ahead of the bow, looking back: the Pod lands in front and the boat backs away into the distance
   pod: { pos: new THREE.Vector3(4.3, 1.3, 2.7), look: new THREE.Vector3(-0.75, 0.15, 1.5), fov: 38 },
-  // diver's view: hulls overhead, sonar field on the riverbed ahead
-  sandbox: { pos: new THREE.Vector3(-0.2, -0.8, 7.6), look: new THREE.Vector3(3.0, -1.9, -0.6), fov: 50 },
-  // the proof board is a solid band that hides the scene, so the camera spends it already at the Cost view:
-  // when the band scrolls away, the boat is there on open water instead of an empty sea
-  proof: { pos: new THREE.Vector3(0.2, 1.5, 5.9), look: new THREE.Vector3(-1.55, -0.25, 0), fov: 38 },
-  cost: { pos: new THREE.Vector3(0.2, 1.5, 5.9), look: new THREE.Vector3(-1.55, -0.25, 0), fov: 38 },
+  // what's next: back up over the water, the boat on open water to the side of the list
+  next: { pos: new THREE.Vector3(0.2, 1.5, 5.9), look: new THREE.Vector3(-1.55, -0.25, 0), fov: 38 },
 }
 
 // from the side the low light is behind, so the phone gets the light path on the water too
 const HERO_PORTRAIT: Waypoint = { pos: new THREE.Vector3(4.45, 0.52, 3.6), look: new THREE.Vector3(-0.1, 0.88, 0), fov: 44 }
+/*
+  A phone's Pod chapter. The desktop shot looks across the boat, and a narrow frame cut the
+  boat off at its edge. From further off the bow and low over the water, the boat, the Pod
+  lifted above it, the spot where the Pod lands (starboard, about 1.2 m out) and the whole
+  path the boat backs along (to x = -2.9) all sit in the top of the screen, between the
+  header and the chapter's words, with the horizon still in view.
+*/
+const POD_PORTRAIT: Waypoint = { pos: new THREE.Vector3(8, 0.7, 3.2), look: new THREE.Vector3(-0.4, -1.15, 0.45), fov: 40 }
 
 const ORDER = SECTIONS.map((s) => s.id)
+const POD_AT = ORDER.indexOf('pod')
 /** how far through a section (0 to 1) the camera stays put, so the boat stays framed while the section is read */
-const HOLD: Partial<Record<string, number>> = { how: 0.6, pod: 0.6, sandbox: 0.7 }
+const HOLD: Partial<Record<string, number>> = { how: 0.6, pod: 0.6 }
 
 /**
  * Scroll-driven camera: section waypoints blended with smoothstep,
@@ -85,6 +90,12 @@ export function CameraRig() {
       tmpLook.y += 0.7
     }
     if (back !== 1) tmpPos.sub(tmpLook).multiplyScalar(back).add(tmpLook)
+    // a phone in the Pod chapter takes its own shot, blended in and out as the chapter comes and goes
+    const inPod = portrait ? Math.max(0, 1 - Math.abs(p - POD_AT)) : 0
+    if (inPod > 0) {
+      tmpPos.lerp(POD_PORTRAIT.pos, inPod)
+      tmpLook.lerp(POD_PORTRAIT.look, inPod)
+    }
     // taken apart, the boat is wider and taller: step back so every part and pin stays in the clear
     if (sceneRefs.exploded > 0.001) tmpPos.sub(tmpLook).multiplyScalar(1 + 0.4 * sceneRefs.exploded).add(tmpLook)
     // in the film every shot creeps in: the camera closes on what it is looking at by a few percent
@@ -103,6 +114,7 @@ export function CameraRig() {
       tmpPos.y += (0.5 - film.push) * 0.2 * (1 - 0.6 * inHero)
     }
     let fov = THREE.MathUtils.lerp(a.fov, b.fov, f)
+    if (inPod > 0) fov = THREE.MathUtils.lerp(fov, POD_PORTRAIT.fov, inPod)
     if (portrait && inHero > 0) {
       // a phone's hero: the camera stays above the water, further back with a wider lens, and
       // tilts up so the boat floats low on the screen, in the gap between the words and the facts

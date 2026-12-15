@@ -1,21 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SECTIONS, PARTS_LEGEND, type PartId } from '../../../data/research'
 import { PROBLEM } from '../../../data/problem'
-import { COST, FIELD, HERO, HOW, POD, PROOF } from '../../../data/robot'
+import { HERO, HOW, NEXT, POD } from '../../../data/robot'
 import { SITE, TABS } from '../../../data/site'
-import { PROOF_STAMPS, PROOF_STAMP_ORDER } from '../../../data/status'
-import { AS_OF_LABEL, buildCost, claim, failureCounterText, fmtDate, measuredCount, proofBoard, won } from '../../../data/derive'
 import { t } from '../../../data/text'
-import { ClaimStamp, PriceMark, SegmentBar, SourceLinks, Stamp, useHref, type Segment } from '../../../ui'
-import { SimTag } from '../../../components/ui/primitives'
+import { SourceLinks, useHref } from '../../../ui'
 import { sceneRefs } from '../../../components/canvas/sceneRefs'
 import { useSiteStore, type Section } from '../../../store/useSiteStore'
 import { Rain } from '../../../motion/Rain'
 import { music } from '../../../motion/music'
 import { film } from '../../../three/film'
-import { lockScroll } from '../../../hooks/useScrollSync'
 import { LABELS } from '../labels'
-import { ProofBoard } from '../ProofBoard'
 import './film.css'
 
 /*
@@ -29,8 +24,8 @@ import './film.css'
       that drifts and creeps in during every shot).
     - The page's content is a run of CHAPTERS on one clock. Each chapter is a few BEATS:
       a line or two that comes up like a film title, then gives way to the next. Every
-      word, number, stamp and source in a beat is read from the same data files the text
-      page uses. Nothing is written here.
+      word, number and source in a beat is read from the same data files the text page
+      uses. Nothing is written here.
     - SCROLLING IS THE CLOCK. Every beat of the film is a stretch of the page (about a
       window's height: see BEAT_PX), and where the page is scrolled to is the moment on
       screen, so the reader moves through
@@ -38,12 +33,12 @@ import './film.css'
       holds, while the scene goes on moving. Play scrolls the page for you; the bar jumps
       to a chapter.
     - The clock drives the scene through the same controls the scrolled page used
-      (`setScroll`, the exploded view, the Pod's drop, the simulated ping), so the camera
-      and the boat act out each chapter.
+      (`setScroll`, the exploded view, the Pod's drop), so the camera and the boat act out
+      each chapter.
 
   The whole text page is still there: "Read mode" in the header shows it, and it is what
-  loads with reduced motion or without WebGL. Anything simulated carries its Simulation
-  label in the film too, and "3D model, not a photo" stays on screen throughout.
+  loads with reduced motion or without WebGL. The Pod's drop says it is an animation, and
+  "3D model, not a photo" stays on screen throughout.
 */
 
 interface Chapter {
@@ -61,8 +56,8 @@ const labelOf = (id: Section): string => SECTIONS.find((s) => s.id === id)?.labe
 /**
  * How much scrolling one beat takes, in pixels: most of a window's height, so one set of
  * titles is one good scroll and a small move of the wheel never skips a line. (It was
- * tied to the film's seconds before, and Eddie found it far too sensitive.) The thirteen
- * part labels are shorter stretches, so that chapter is not a third of the page.
+ * tied to the film's seconds before, and Eddie found it far too sensitive.) The part
+ * cards are shorter stretches, so that chapter is not a third of the page.
  */
 const BEAT_PX = 760
 const PART_PX = 480
@@ -80,19 +75,19 @@ function hold(...texts: string[]): number {
 
 const CHAPTERS: Chapter[] = [
   { id: 'rain', section: 'hero', label: t(L.rain), beats: [hold(t(SITE.meaning), t(SITE.meaningFrom)), hold(PROBLEM.stats[0].value, t(PROBLEM.stats[0].label)), 3] },
-  { id: 'hero', section: 'hero', label: labelOf('hero'), beats: [4.5, hold(t(HERO.sentence)), hold(failureCounterText())] },
+  { id: 'hero', section: 'hero', label: labelOf('hero'), beats: [4.5, hold(t(HERO.sentence))] },
   {
     id: 'problem',
     section: 'problem',
     label: labelOf('problem'),
-    beats: [hold(t(PROBLEM.headline)), ...PROBLEM.stats.map((s) => hold(s.value, t(s.label))), hold(t(PROBLEM.text), t(PROBLEM.why))],
+    beats: [hold(t(PROBLEM.headline)), ...PROBLEM.stats.slice(1).map((s) => hold(s.value, t(s.label))), hold(t(PROBLEM.why), t(PROBLEM.limit))],
   },
-  { id: 'how', section: 'how', label: labelOf('how'), beats: [hold(t(HOW.headline), t(HOW.modelNote)), ...HOW.parts.map((p) => hold(t(p.name), t(p.does), t(claim(p.claimId).evidence)))] },
-  { id: 'pod', section: 'pod', label: labelOf('pod'), beats: [hold(t(POD.headline)), hold(t(POD.told)), ...POD.plan.map((p) => hold(t(p.text))), hold(t(POD.real))] },
-  { id: 'sandbox', section: 'sandbox', label: labelOf('sandbox'), beats: [hold(t(FIELD.headline), t(FIELD.intro)), hold(t(FIELD.how), t(FIELD.madeUp)) + 3, hold(t(FIELD.why), t(FIELD.plan))] },
-  { id: 'proof', section: 'proof', label: labelOf('proof'), beats: [hold(t(PROOF.headline)), hold(t(PROOF.noneMeasured)) + 4] },
-  { id: 'cost', section: 'cost', label: labelOf('cost'), beats: [hold(t(COST.headline), t(COST.note)), 9] },
+  { id: 'how', section: 'how', label: labelOf('how'), beats: [hold(t(HOW.headline), t(HOW.modelNote)), ...HOW.parts.map((p) => hold(t(p.name), t(p.does)))] },
+  { id: 'pod', section: 'pod', label: labelOf('pod'), beats: [hold(t(POD.headline)), hold(t(POD.told)), ...POD.plan.map((line) => hold(t(line))), hold(t(POD.real))] },
+  { id: 'next', section: 'next', label: labelOf('next'), beats: [hold(t(NEXT.headline), ...NEXT.items.flatMap((i) => [t(i.name), t(i.text)])), 9] },
 ]
+/** the beat of the Pod chapter whose line is the release: the Pod drops from there on */
+const POD_RELEASE = 3
 const DUR = CHAPTERS.map((c) => c.beats.reduce((a, b) => a + b, 0))
 const START = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0))
 const TOTAL = DUR.reduce((a, b) => a + b, 0)
@@ -166,7 +161,7 @@ function pinOf(pin: string | null): PartId | null {
 /* ------------------------------------------------------------------ */
 /* The titles: what is on screen for each beat of each chapter          */
 /* ------------------------------------------------------------------ */
-function Titles({ id, beat, openRows, again }: { id: string; beat: number; openRows: () => void; again: () => void }) {
+function Titles({ id, beat, again }: { id: string; beat: number; again: () => void }) {
   const href = useHref()
   if (id === 'rain') {
     const record = PROBLEM.stats[0]
@@ -203,19 +198,9 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         </div>
       )
     }
-    if (beat === 1) {
-      return (
-        <div className="fc">
-          <p className="fc-say">{t(HERO.sentence)}</p>
-        </div>
-      )
-    }
     return (
       <div className="fc">
-        <p className="fc-say">{failureCounterText()}</p>
-        <a className="fc-link" href={href('journey/')}>
-          {t(HERO.journeyLink)}
-        </a>
+        <p className="fc-say">{t(HERO.sentence)}</p>
       </div>
     )
   }
@@ -228,8 +213,8 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         </div>
       )
     }
-    if (beat === 1 || beat === 2) {
-      const stat = PROBLEM.stats[beat - 1]
+    const stat = PROBLEM.stats[beat]
+    if (beat < PROBLEM.stats.length && stat) {
       return (
         <div className="fc">
           <p className="fc-num">{stat.value}</p>
@@ -242,9 +227,8 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
     }
     return (
       <div className="fc">
-        <p className="fc-say">{t(PROBLEM.text)}</p>
-        <p className="fc-small">{t(PROBLEM.textNote)}</p>
-        <p className="fc-line">{t(PROBLEM.why)}</p>
+        <p className="fc-say">{t(PROBLEM.why)}</p>
+        <p className="fc-line">{t(PROBLEM.limit)}</p>
       </div>
     )
   }
@@ -253,13 +237,12 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
     if (beat === 0) {
       return (
         <div className="fc">
-          <h2 className="fc-title fc-title--small">{t(HOW.headline).replace('{n}', String(HOW.parts.length))}</h2>
+          <h2 className="fc-title fc-title--small">{t(HOW.headline)}</h2>
           <p className="fc-line">{t(HOW.modelNote)}</p>
         </div>
       )
     }
     const part = HOW.parts[beat - 1]
-    const c = claim(part.claimId)
     return (
       <div className="fc">
         <p className="fc-count">
@@ -269,10 +252,7 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
           </span>
         </p>
         <h2 className="fc-title fc-title--small">{t(part.name)}</h2>
-        <Stamp kind="proof" value={c.stamp} date={c.date} plain />
         <p className="fc-line">{t(part.does)}</p>
-        {/* what is true of it today: the stamp is one word, this line is the reason for it */}
-        <p className="fc-small">{t(c.evidence)}</p>
       </div>
     )
   }
@@ -293,26 +273,19 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
         </div>
       )
     }
-    if (beat >= 2 && beat <= 4) {
-      const anim = claim(POD.animationClaimId)
+    if (beat >= 2 && beat < 2 + POD.plan.length) {
       return (
         <div className="fc">
           <p className="fc-small">{t(POD.soWeDesigned)}</p>
           <ol className="fc-plan">
-            {POD.plan.map((line, i) => {
-              const c = claim(line.claimId)
-              return (
-                <li key={t(line.text)} data-on={beat - 2 >= i}>
-                  <span>{t(line.text)}</span>
-                  <Stamp kind="proof" value={c.stamp} date={c.date} plain />
-                </li>
-              )
-            })}
+            {POD.plan.map((line, i) => (
+              <li key={t(line)} data-on={beat - 2 >= i}>
+                <span>{t(line)}</span>
+              </li>
+            ))}
           </ol>
-          {/* the drop on screen is an animation of the plan, and says so */}
-          <p className="fc-small fc-sim">
-            <SimTag /> <ClaimStamp id={POD.animationClaimId} plain /> {t(anim.evidence)}
-          </p>
+          {/* the drop on screen has not been seen for real, and says so */}
+          {beat >= POD_RELEASE && <p className="fc-small fc-sim">{t(POD.animation)}</p>}
         </div>
       )
     }
@@ -323,91 +296,30 @@ function Titles({ id, beat, openRows, again }: { id: string; beat: number; openR
     )
   }
 
-  if (id === 'sandbox') {
-    if (beat === 0) {
-      return (
-        <div className="fc">
-          <p className="fc-simbig">{t(FIELD.simulation)}</p>
-          <h2 className="fc-title fc-title--small">{t(FIELD.headline)}</h2>
-          <p className="fc-line">{t(FIELD.intro)}</p>
-          <ClaimStamp id={FIELD.claimId} plain />
-        </div>
-      )
-    }
-    if (beat === 1) {
-      return (
-        <div className="fc">
-          <p className="fc-simbig">{t(FIELD.simulation)}</p>
-          <p className="fc-say">{t(FIELD.how)}</p>
-          <p className="fc-small">{t(FIELD.madeUp)}</p>
-        </div>
-      )
-    }
-    // the design decision behind the search: a plan, stamped as one
-    return (
-      <div className="fc">
-        <h2 className="fc-title fc-title--small">{t(FIELD.why)}</h2>
-        <p className="fc-line">{t(FIELD.plan)}</p>
-        <ClaimStamp id={FIELD.planClaimId} plain />
-      </div>
-    )
-  }
-
-  if (id === 'proof') {
-    const rows = proofBoard()
-    const segments: Segment[] = PROOF_STAMP_ORDER.map((stamp) => ({
-      id: stamp,
-      label: t(PROOF_STAMPS[stamp].group),
-      count: rows.filter((c) => c.stamp === stamp).length,
-      tone: stamp.toLowerCase(),
-      meaning: t(PROOF_STAMPS[stamp].meaning),
-    })).filter((s) => s.count > 0 || s.id === 'MEASURED')
-    if (beat === 0) {
-      return (
-        <div className="fc">
-          <h2 className="fc-title fc-title--small">{t(PROOF.headline)}</h2>
-          <p className="fc-small">
-            {t(SITE.factsAsOf)} {AS_OF_LABEL}
-          </p>
-        </div>
-      )
-    }
-    return (
-      <div className="fc fc--wide">
-        {measuredCount() === 0 && <p className="fc-say">{t(PROOF.noneMeasured)}</p>}
-        <SegmentBar segments={segments} label={t(LABELS.proof.tally).replace('{n}', String(rows.length))} />
-        <button type="button" className="fc-link" onClick={openRows}>
-          {t(L.rows)}
-        </button>
-      </div>
-    )
-  }
-
-  // cost: the last chapter, and the end of the film
-  const cost = buildCost()
-  const [before, after = ''] = t(COST.headline).split('{total}')
+  // what's next: the last chapter, and the end of the film
   if (beat === 0) {
     return (
       <div className="fc">
-        <h2 className="fc-title fc-title--small">
-          {before}
-          {won(cost.won)}
-          {after} <PriceMark kind={cost.kind} long />
-        </h2>
-        <p className="fc-line">{t(COST.note).replace('{date}', fmtDate(cost.date))}</p>
+        <h2 className="fc-title fc-title--small">{t(NEXT.headline)}</h2>
+        <ul className="fc-next">
+          {NEXT.items.map((item) => (
+            <li key={t(item.name)}>
+              <b>{t(item.name)}.</b> {t(item.text)}
+            </li>
+          ))}
+        </ul>
       </div>
     )
   }
   return (
     <div className="fc">
-      <p className="fc-say">{t(COST.headlineRest)}</p>
       <ul className="fc-ends">
         <li>
-          <a className="fc-link" href={href('materials/')}>
-            {t(COST.receiptLink)}
+          <a className="fc-link" href={href('journey/')}>
+            {t(NEXT.journeyLink)}
           </a>
         </li>
-        {TABS.filter((p) => p.id === 'journey' || p.id === 'team').map((p) => (
+        {TABS.filter((p) => p.id === 'materials' || p.id === 'team').map((p) => (
           <li key={p.id}>
             <a className="fc-link" href={href(p.path)}>
               {t(p.label)}
@@ -453,8 +365,7 @@ export function Film() {
   // SOUND IS ON BY DEFAULT. A browser keeps a page silent until the reader's first click, tap or key
   // press, so until then it is 'wait' (and the corner says so). Turned off, it stays off on later visits.
   const [sound, setSound] = useState<'on' | 'off' | 'wait'>(() => (soundWanted() ? 'wait' : 'off'))
-  const [rows, setRows] = useState(false)
-  const clock = useRef({ time: 0, playing: false, held: false, lastPing: -10, c: -1, b: -1, top: '' })
+  const clock = useRef({ time: 0, playing: false, c: -1, b: -1, top: '' })
   const fills = useRef<(HTMLElement | null)[]>([])
   const root = useRef<HTMLDivElement>(null)
   const sheet = useRef<HTMLDivElement>(null)
@@ -543,7 +454,7 @@ export function Film() {
       const el = root.current
       if (!el) return
       // playing: the page is scrolled for the reader, a second of film a second
-      if (k.playing && !k.held && !document.hidden) window.scrollBy(0, scrollAt(k.time).speed * dt)
+      if (k.playing && !document.hidden) window.scrollBy(0, scrollAt(k.time).speed * dt)
       // the moment on screen is where the page is scrolled to
       k.time = Math.min(TOTAL - 0.01, timeAt(-el.getBoundingClientRect().top))
       if (k.playing && k.time >= TOTAL - 0.02) {
@@ -592,24 +503,14 @@ export function Film() {
         if (st.selectedPart !== pin) st.selectPart(pin)
       } else if (st.selectedPart !== null) st.selectPart(null)
 
-      // the Pod is dropped when its plan comes up, and goes back if the film is wound back
+      // the Pod is dropped when its release comes up, and goes back if the film is wound back
       if (ch.id === 'pod') {
-        if (b >= 2 && st.podDropAt === null) {
+        if (b >= POD_RELEASE && st.podDropAt === null) {
           st.dropPod()
           window.setTimeout(() => music.splash(), 900)
         }
-        if (b < 2 && st.podDropAt !== null) st.resetPod()
+        if (b < POD_RELEASE && st.podDropAt !== null) st.resetPod()
       }
-
-      // the simulated search sends a ping every few seconds (a simulation, and labelled as one)
-      if (ch.id === 'sandbox' && s < 0.5 && k.time - k.lastPing > 2.6 && (k.playing || Math.abs(k.time - k.lastPing) > 2.6)) {
-        if (k.playing) {
-          k.lastPing = k.time
-          st.emitPing(sceneRefs.nose.x, sceneRefs.nose.y, sceneRefs.nose.z)
-          music.ping()
-        }
-      }
-      if (ch.id !== 'sandbox') k.lastPing = -10
 
       music.setDepth(sceneRefs.depth01)
       // sad while it rains on the city; it lifts once the boat is on the water
@@ -697,21 +598,10 @@ export function Film() {
     }
   }, [])
 
-  // the list of rows is read with the film held, and the page behind it still
-  useEffect(() => {
-    clock.current.held = rows
-    lockScroll(rows)
-  }, [rows])
-
   const ch = CHAPTERS[at.c]
   const titles = useMemo(
     () => (
-      <Titles
-        id={ch.id}
-        beat={at.b}
-        openRows={() => setRows(true)}
-        again={() => seek(0)}
-      />
+      <Titles id={ch.id} beat={at.b} again={() => seek(0)} />
     ),
     [ch.id, at.b],
   )
@@ -777,14 +667,6 @@ export function Film() {
         </svg>
       </div>
 
-      {rows && (
-        <div className="film-panel" role="dialog" aria-modal="true" aria-label={t(PROOF.headline)}>
-          <button type="button" className="fc-link film-panel__close" onClick={() => setRows(false)}>
-            {t(L.close)}
-          </button>
-          <ProofBoard />
-        </div>
-      )}
     </div>
   )
 }

@@ -13,13 +13,13 @@ import type { Source } from './problem'
 export const MONEY = {
   headline: tx('What it costs, what it replaces, what a station would pay.'),
   /** printed under the headline; "{date}" is replaced by the day of the planning estimate */
-  basis: tx('Every figure of ours in this block is worked out from our planning estimate of {date}, which is being recounted.'),
+  basis: tx('Every figure of ours in this block is worked out from our cost estimate.'),
 
   /* ---- 1. cost comparison ---- */
   compare: {
     label: tx('Cost'),
     /** "{n}" is replaced by the computed ratio */
-    ratio: tx('Our estimate is about 1/{n} of that price.'),
+    ratio: tx('Our estimate is 1/{n} of that price.'),
     ours: tx('One Delphylax, parts and printing'),
     /** EMILY's price is a published figure, not our estimate */
     emily: {
@@ -34,13 +34,12 @@ export const MONEY = {
   /* ---- 2. competitor comparison, in words (no scores) ---- */
   rivals: {
     label: tx('What else exists'),
-    columns: { name: tx('Robot'), what: tx('What it is'), water: tx('How it gets in the water'), cost: tx('What it costs') },
+    columns: { name: tx('Robot'), what: tx('What it is'), cost: tx('What it costs') },
     rows: [
       {
         id: 'delphylax',
         name: tx('Delphylax'),
-        what: tx('A flood-rescue scout boat. A prototype that has not been in water.'),
-        water: tx('Not tried yet.'),
+        what: tx('A flood-rescue scout boat that finds people and leaves them a float.'),
         /** the page prints the build cost here, marked ESTIMATE */
         cost: null,
         source: null,
@@ -49,7 +48,6 @@ export const MONEY = {
         id: 'emily',
         name: tx('EMILY, a robotic lifeguard'),
         what: tx('A finished product, used by navies and lifeguards.'),
-        water: tx('Thrown in.'),
         /** the page prints `compare.emily` here: its price, its "published price" mark and its source */
         cost: null,
         source: null,
@@ -57,18 +55,18 @@ export const MONEY = {
       {
         id: 'rov',
         name: tx('Tethered ROV'),
-        what: tx('A finished underwater robot on a cable, for example Blueye or Deep Trekker.'),
-        water: tx('Needs a tether and an operator.'),
+        what: tx('A finished underwater robot on a cable, run by an operator, for example Blueye or Deep Trekker.'),
         cost: tx('Price not sourced here.'),
         source: null,
       },
-    ] as { id: string; name: Text; what: Text; water: Text; cost: Text | null; source: Source | null }[],
+    ] as { id: string; name: Text; what: Text; cost: Text | null; source: Source | null }[],
   },
 
   /* ---- 3. revenue estimates: each is a share of the build cost ---- */
   revenue: {
     label: tx('What a station would pay'),
-    note: tx('Three ideas, each worked out from the build cost. Every price here is an estimate, not a quote.'),
+    /* each price already carries its own Estimate mark, so the note does not say it again (Dec 15, 2026) */
+    note: tx('Three ideas, each worked out from the build cost.'),
     items: [
       {
         id: 'sale',

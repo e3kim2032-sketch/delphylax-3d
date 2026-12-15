@@ -1051,89 +1051,89 @@ html[data-mode='read'] .rb-ground::before {
 }
 
 /* ------------------------------------------------------------------ */
-/* Cost: a clear view of the boat over one very large line              */
+/* What's next: a clear view of the boat over one band                   */
 /* ------------------------------------------------------------------ */
 /* the open water above the band: the boat floats there */
-.rb-cost {
+.rb-next {
   padding-top: max(11rem, 30vh);
 }
-html[data-mode='read'] .rb-cost {
+html[data-mode='read'] .rb-next {
   padding-top: 7.5rem;
 }
-.rb-cost__band {
+.rb-next__band {
   padding: 2.25rem 1rem 2.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(11, 16, 20, 0.96);
   pointer-events: auto;
 }
-.rb-cost__in {
+.rb-next__in {
   max-width: 80rem;
 }
-.rb-cost h2 {
+.rb-next h2 {
   font-family: var(--font-display);
   color: #f3ede1;
 }
-/* the one large line: the total, with its mark right after it */
-.rb-cost__total {
+/* the one large line: the headline */
+.rb-next__total {
   display: block;
   font-size: clamp(2.5rem, 6.1vw, 5.75rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
-.rb-cost__total .price-mark {
-  position: relative;
-  top: -0.35em;
-  letter-spacing: 0.1em;
+/* four short lines, no dates */
+.rb-next__list {
+  display: grid;
+  gap: 0.6rem 3rem;
+  max-width: 72rem;
+  margin-top: 1.25rem;
 }
-.rb-cost__rest {
-  display: block;
-  margin-top: 0.75rem;
-  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: #d7dde3;
+.rb-next__list li {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.35;
 }
-.rb-cost__foot {
+.rb-next__list b {
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  .rb-next__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.rb-next__foot {
   display: grid;
   gap: 0.75rem 4rem;
   margin-top: 1.5rem;
 }
-.rb-cost__foot p {
-  max-width: 60ch;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #d7dde3;
+.rb-next__foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
 }
-.rb-cost__foot a {
+.rb-next__foot a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
   font-size: 1.0625rem;
 }
-.rb-cost__foot li:first-child a {
+.rb-next__foot li:first-child a {
   font-weight: 600;
 }
 @media (min-width: 640px) {
-  .rb-cost__band {
+  .rb-next__band {
     padding-left: 2rem;
     padding-right: 2rem;
   }
 }
 @media (min-width: 1024px) {
-  .rb-cost {
-    /* the open water between the proof band and this one: the boat floats in it, whole */
+  .rb-next {
+    /* the open water above this band: the boat floats in it, whole */
     padding-top: max(17rem, 44.5vh);
   }
-  .rb-cost__band {
+  .rb-next__band {
     padding: 2.75rem 5rem 3.25rem;
-  }
-  .rb-cost__foot {
-    grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
-    align-items: start;
   }
 }
 
@@ -1358,16 +1358,16 @@ html[data-mode='read'] .rb-cost {
 }
 
 /* ------------------------------------------------------------------ */
-/* Look 2: the cost is one flat coral band, the total very large         */
+/* Look 2: what's next is one flat coral band, the headline very large  */
 /* ------------------------------------------------------------------ */
-.rb-cost .rb-cost__band {
+.rb-next .rb-next__band {
   background: #e8654f;
 }
-.rb-cost .rb-cost__band :is(h2, p, a, span, small, li) {
+.rb-next .rb-next__band :is(h2, p, a, span, small, li) {
   color: #0f1519;
   text-decoration-color: currentColor;
 }
-.rb-cost .rb-cost__total {
+.rb-next .rb-next__total {
   font-size: clamp(2.8rem, 7.4vw, 7rem);
   line-height: 0.98;
 }

@@ -1,6 +1,5 @@
 import { useContext, type ReactNode } from 'react'
 import { SITE } from '../data/site'
-import { AS_OF_LABEL } from '../data/derive'
 import { t } from '../data/text'
 import { MenuButton } from './Menu'
 import { PageContext } from './root'
@@ -23,9 +22,6 @@ export function SiteHeader({ actions }: { actions?: ReactNode }) {
           </a>
         </div>
         <div className="site-header__actions">
-          <span className="chip site-header__facts">
-            {t(SITE.factsAsOf)} <time dateTime={SITE.asOf}>{AS_OF_LABEL}</time>
-          </span>
           {actions}
           <MenuButton />
         </div>

@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { HOW, type HowPart } from '../../data/robot'
-import { PROOF_BOARD } from '../../data/status'
 import { PARTS_LEGEND, type PartId } from '../../data/research'
-import { SITE } from '../../data/site'
-import { AS_OF_LABEL, claim } from '../../data/derive'
 import { t } from '../../data/text'
-import { Fold, Stamp } from '../../ui'
+import { Fold } from '../../ui'
 import { useSiteStore, useLive3d } from '../../store/useSiteStore'
 import { SectionHead } from './SectionHead'
-import { FailureLinks } from './FailureLinks'
 import { LABELS } from './labels'
 import './sections.css'
-
-/** the same words, whatever the capitals ("LiDAR" and "Lidar") */
-const sameWords = (a: string, b: string): boolean => a.trim().toLowerCase() === b.trim().toLowerCase()
 
 /** the numbered pin a part has on the 3D model: its number there (its place in PARTS_LEGEND, from 1) */
 function pinOf(part: HowPart) {
@@ -35,11 +28,9 @@ function useNarrow() {
 }
 
 /**
- * One part. Its row number is its place in this list (01 to 13); the number of its pin on
- * the 3D model is only in the "Pin n on the model" line. The head of the row is the name,
- * the claim the stamp is about (when that is not the part's own name) and the stamp as a
- * plain word, always top right. Under it: what the part does, and, for a claim that has no row on the
- * proof board, its evidence and failure stories.
+ * One feature. Its row number is its place in this list; the number of its pin on the 3D
+ * model is only in the "Pin n on the model" line. The head of the row is the name; under
+ * it, what the feature is designed to do.
  *
  * With the live model on, a part that has a pin is a button: choosing it takes the boat
  * apart and lights that pin. On a phone every row starts closed (head only) and the name
@@ -49,9 +40,6 @@ function PartRow({ part, index, live3d, narrow }: { part: HowPart; index: number
   const selected = useSiteStore((s) => s.selectedPart)
   const explodedOn = useSiteStore((s) => s.explodedOn)
   const [open, setOpen] = useState(false)
-  const c = claim(part.claimId)
-  const onBoard = PROOF_BOARD.includes(c.id)
-  const showLabel = !sameWords(t(c.feature), t(part.name))
   const pin = live3d ? pinOf(part) : null
   const on = pin !== null && explodedOn && selected === pin.id
   const moreId = `how-part-${part.id}`
@@ -104,28 +92,15 @@ function PartRow({ part, index, live3d, narrow }: { part: HowPart; index: number
             <span>{t(part.name)}</span>
           )}
         </h3>
-        {/* the date is said once, above the list: a row prints its own only when it is another day */}
-        <Stamp kind="proof" value={c.stamp} date={c.date === SITE.asOf ? null : c.date} plain />
-        {(showLabel || (pinLine && !narrow)) && (
+        {pinLine && !narrow && (
           <div className="label rb-part-meta">
-            {showLabel && (
-              <span>
-                {t(HOW.proofLabel)}: {t(c.feature)}
-              </span>
-            )}
-            {pinLine && !narrow && <span className="rb-pin-label">{pinLine}</span>}
+            <span className="rb-pin-label">{pinLine}</span>
           </div>
         )}
       </div>
       {/* a link inside a closed row opens the row when the keyboard reaches it */}
       <div id={moreId} className="rb-part-more" onFocus={narrow && !open ? () => setOpen(true) : undefined}>
         <p className="text-base leading-normal text-[#d7dde3]">{t(part.does)}</p>
-        {!onBoard && (
-          <>
-            <p className="mt-1 text-base leading-normal text-[#aab8c2]">{t(c.evidence)}</p>
-            <FailureLinks ids={c.failureIds} className="rb-fail--row" />
-          </>
-        )}
         {pinLine && narrow && <div className="label rb-pin-label mt-2">{pinLine}</div>}
       </div>
     </li>
@@ -134,10 +109,10 @@ function PartRow({ part, index, live3d, narrow }: { part: HowPart; index: number
 
 /**
  * How it works. On a laptop the boat floats in the middle of the screen with nothing over
- * it. The words and the two switches stay on the left; the list of parts is one solid
+ * it. The words and the two switches stay on the left; the list of features is one solid
  * panel flush to the right edge of the window, as tall as the section, and scrolls past.
- * The list says its date once, at its top. In Read mode there is no model, so the
- * switches go and the list reads as plain rows in two columns.
+ * In Read mode there is no model, so the switches go and the list reads as plain rows in
+ * two columns.
  */
 const REDUCED = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -154,13 +129,12 @@ function useWide() {
 
 /**
  * THE FILM. On a wide screen with the live boat, this section plays as you scroll: the
- * boat comes apart, and then one part at a time is ringed on the model while its name,
- * its stamp and what it does stand beside it. `index` is the part on screen.
+ * boat comes apart, and then one feature at a time is ringed on the model while its name
+ * and what it does stand beside it. `index` is the feature on screen.
  * The words are the same ones the list has; the full list is one line below, folded.
  */
 function Film({ index }: { index: number }) {
   const part = HOW.parts[index]
-  const c = claim(part.claimId)
   const count = HOW.parts.length
   return (
     <div className="rb-film">
@@ -173,10 +147,7 @@ function Film({ index }: { index: number }) {
       {/* the key restarts the rise for each new part */}
       <div className="rb-film__card" key={part.id}>
         <h3 className="rb-film__name">{t(part.name)}</h3>
-        <Stamp kind="proof" value={c.stamp} date={c.date} plain />
         <p className="rb-film__does">{t(part.does)}</p>
-        <p className="rb-film__ev">{t(c.evidence)}</p>
-        <FailureLinks ids={c.failureIds} className="rb-fail--row" />
       </div>
       <div className="rb-film__ticks" aria-hidden>
         {HOW.parts.map((p, i) => (
@@ -241,8 +212,7 @@ export function HowItWorks() {
     <section id="how" ref={root} className="rb-how" data-live={live3d} data-film={film}>
       <div className="rb-how__side">
         <div className="rb-side">
-          <SectionHead text={t(HOW.headline).replace('{n}', String(HOW.parts.length))} accent="first" className="lg:!text-[2rem] xl:!text-[2.4rem]" />
-          <p className="mt-5 text-[1.0625rem] leading-relaxed text-[#eef3f6]">{t(HOW.intro)}</p>
+          <SectionHead text={t(HOW.headline)} accent="first" className="lg:!text-[2rem] xl:!text-[2.4rem]" />
           {live3d && (
             <>
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -264,14 +234,10 @@ export function HowItWorks() {
           <>
             <Film index={index} />
             <Fold label={t(LABELS.how.all).replace('{n}', String(HOW.parts.length))}>
-            <p className="rb-how__asof">
-              {t(SITE.factsAsOf)} <time dateTime={SITE.asOf}>{AS_OF_LABEL}</time>
-            </p>
             <div className="rb-how__cols">
               <span className="label">
                 {t(LABELS.part)} · {t(LABELS.does)}
               </span>
-              <span className="label">{t(HOW.proofLabel)}</span>
             </div>
             <ol className={live3d ? undefined : 'rb-parts--wide'}>
               {HOW.parts.map((part, i) => (
@@ -282,14 +248,10 @@ export function HowItWorks() {
           </>
         ) : (
           <>
-            <p className="rb-how__asof">
-              {t(SITE.factsAsOf)} <time dateTime={SITE.asOf}>{AS_OF_LABEL}</time>
-            </p>
             <div className="rb-how__cols">
               <span className="label">
                 {t(LABELS.part)} · {t(LABELS.does)}
               </span>
-              <span className="label">{t(HOW.proofLabel)}</span>
             </div>
             <ol className={live3d ? undefined : 'rb-parts--wide'}>
               {HOW.parts.map((part, i) => (

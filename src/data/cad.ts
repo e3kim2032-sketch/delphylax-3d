@@ -8,7 +8,10 @@ import { tx, type Text } from './text'
  *
  * `failureId` links a part to its failure story only where the records already tie the
  * two together (the saddles that printed with supports, the holder the fish finder would
- * not stay in). Nothing here says where a part is today: that is the receipt's job.
+ * not stay in). Nothing here says where a part is today. The page shows no dates.
+ *
+ * The marker rack, disc and shroud files stay in public/models/cad but are off this list:
+ * the marker dropper is no longer on the robot (Eddie, Dec 8, 2026).
  */
 export type CadSetId = 'first' | 'v3' | 'pod-supports' | 'sen0599'
 
@@ -40,9 +43,6 @@ export const CAD_PARTS: CadPart[] = [
   { id: 'shell-front', name: tx('Cabin shell, front'), set: 'first', failureId: null },
   { id: 'shell-middle', name: tx('Cabin shell, middle'), set: 'first', failureId: null },
   { id: 'shell-back', name: tx('Cabin shell, back'), set: 'first', failureId: null },
-  { id: 'marker-rack', name: tx('Marker rack'), set: 'first', failureId: null },
-  { id: 'marker-disc', name: tx('Marker disc'), set: 'first', failureId: null },
-  { id: 'marker-shroud', name: tx('Marker shroud'), set: 'first', failureId: null },
   { id: 'pipe-saddle-v3', name: tx('Pipe saddle, version 3'), set: 'v3', failureId: 'saddle-supports' },
   { id: 'thruster-mount-v3', name: tx('Thruster mount, version 3'), set: 'v3', failureId: 'saddle-supports' },
   { id: 'sonar-holder-sen0599', name: tx('Sonar holder for the SEN0599'), set: 'sen0599', failureId: null },

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
-import { BoatParts, PinsContext, ThrusterClampsContext } from '../components/canvas/DelphylaxModel'
+import { BoatParts, MarkerRackContext, PinsContext, ThrusterClampsContext } from '../components/canvas/DelphylaxModel'
 import { CastShadows } from '../three/Sea'
 import { Pod, usePodGeometry, POD_ORIENT, POD_CORAL } from '../components/canvas/Pod'
 import { MM } from '../components/canvas/sceneRefs'
@@ -30,7 +30,9 @@ function Boat() {
         <PinsContext.Provider value={false}>
           {/* as on the site: the thruster body spins, so it is drawn without hose clamps */}
           <ThrusterClampsContext.Provider value={false}>
-            <BoatParts />
+            <MarkerRackContext.Provider value={false}>
+              <BoatParts />
+            </MarkerRackContext.Provider>
           </ThrusterClampsContext.Provider>
         </PinsContext.Provider>
       </group>

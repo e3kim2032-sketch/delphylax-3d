@@ -90,6 +90,12 @@ export const HiddenPinsContext = createContext<ReadonlySet<PartId>>(new Set())
  */
 export const ThrusterClampsContext = createContext(true)
 /**
+ * Whether the marker dropper (rack, disc, servo and shroud) is drawn. True by default, for
+ * the pitch. The site turns it off: the marker dropper is no longer on the robot (Eddie,
+ * Dec 8, 2026).
+ */
+export const MarkerRackContext = createContext(true)
+/**
  * Opt-in: a page may hand the boat an aim point for its searchlights (src/three/beam.ts).
  * The boat then turns its lamps towards that point and reports where the lamps are.
  * Without it (the default, and the pitch) the lamps point straight ahead as before.
@@ -661,6 +667,7 @@ function SonarFloat({ m }: { m: Mats }) {
 /** Every sub-assembly of the boat, in boat-local coordinates (bow at -z). */
 export function BoatParts() {
   const m = useMaterials()
+  const rack = useContext(MarkerRackContext)
   return (
     <>
       <Hull side={-1} m={m} />
@@ -668,7 +675,7 @@ export function BoatParts() {
       <Thruster side={-1} m={m} />
       <Thruster side={1} m={m} />
       <DeckAndCabin m={m} />
-      <MarkerRack m={m} />
+      {rack && <MarkerRack m={m} />}
       <SonarFloat m={m} />
       {/* the Pod itself is drawn by <Pod/> in world space; this is its numbered pin */}
       <Part explode={POD_EXPLODE}>
@@ -728,7 +735,7 @@ export function DelphylaxModel() {
 
     // autonomous sonar sweep
     const now = performance.now() / 1000
-    const interval = st.section === 'hero' ? 3.4 : st.section === 'sandbox' ? 6.5 : 4.8
+    const interval = st.section === 'hero' ? 3.4 : 4.8
     if (now - sceneRefs.lastPing > interval) emitPing(sceneRefs.nose.x, sceneRefs.nose.y, sceneRefs.nose.z)
     const last = st.pings[st.pings.length - 1]
     if (last && last.t > sceneRefs.lastPing) {

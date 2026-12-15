@@ -1,10 +1,9 @@
 import type { CSSProperties } from 'react'
 import { HERO, HOW } from '../../data/robot'
-import { JOURNEY } from '../../data/journey'
+import { PROBLEM } from '../../data/problem'
 import { SITE } from '../../data/site'
-import { failureCounts, failureCounterText } from '../../data/derive'
 import { t } from '../../data/text'
-import { useHref } from '../../ui'
+import { SourceLinks, useHref } from '../../ui'
 import { scrollToSection } from '../../hooks/useScrollSync'
 import { useSiteStore, useLive3d } from '../../store/useSiteStore'
 import './hero.css'
@@ -14,7 +13,7 @@ import './hero.css'
   docs/site-v2/shots/stills/c-cinematic.png is the picture Eddie picked (its headline has
   since become the robot's name): the camera low
   over the water, the warm low light behind the boat, haze and the light path on the
-  water, searchlights on, the headline top left, the failure counter along the bottom.
+  water, searchlights on, the headline top left, the record rain along the bottom.
   Since Dec 2026 (look 2) the type is a large serif and nothing is boxed: no pills, no cards.
   The scene itself is src/three/look.ts (look `c`), drawn by the page's 3D scene.
 
@@ -25,24 +24,14 @@ import './hero.css'
 */
 
 /**
- * The failure counter, set as one sentence in the headline face. Screen readers get the
- * sentence from derive.ts; the visible words are the same numbers and labels.
+ * The record rain, set along the bottom in the headline face: the film's opening figure,
+ * for Read mode, with its source.
  */
-function Counter() {
-  const c = failureCounts()
-  const cells: [number, string][] = [
-    [c.broke, t(JOURNEY.counter.broke)],
-    [c.fixed, t(JOURNEY.counter.fixed)],
-    [c.dropped, t(JOURNEY.counter.dropped)],
-    [c.open, t(JOURNEY.counter.open)],
-  ]
+function Record() {
+  const record = PROBLEM.stats[0]
   return (
-    <p className="hero-counter" aria-label={failureCounterText()}>
-      {cells.map(([n, label]) => (
-        <span key={label} aria-hidden>
-          {n} {label}.{' '}
-        </span>
-      ))}
+    <p className="hero-counter">
+      <b>{record.value}</b> {t(record.label)}. <span className="hero-source"><SourceLinks sources={record.sources} /></span>
     </p>
   )
 }
@@ -112,10 +101,10 @@ export function Hero() {
       {/* live: the tag sits by the boat's lower edge */}
       {live3d && <div className="hero-tag">{caption}</div>}
 
-      {/* the counter: words on the darkened water along the bottom, no box */}
+      {/* the record rain: words on the darkened water along the bottom, no box */}
       <div className="hero-strip hero-rise">
         <div className="hero-cell">
-          <Counter />
+          <Record />
         </div>
       </div>
     </section>

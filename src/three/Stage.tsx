@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
-import { BoatParts, PinsContext, ThrusterClampsContext, mm, LIDAR_AT, BOAT_S } from '../components/canvas/DelphylaxModel'
+import { BoatParts, MarkerRackContext, PinsContext, ThrusterClampsContext, mm, LIDAR_AT, BOAT_S } from '../components/canvas/DelphylaxModel'
 import { Pod, POD_CORAL, POD_ORIENT, usePodGeometry } from '../components/canvas/Pod'
 import type { PartId } from '../data/research'
 import { Sea, CastShadows } from './Sea'
@@ -169,7 +169,10 @@ export function FloatingBoat({ yaw = -Math.PI / 2, still = false, boatRef, root 
         <PinsContext.Provider value={false}>
           {/* the thruster body spins, so it is not clamped: the site's boat is drawn without those clamps */}
           <ThrusterClampsContext.Provider value={false}>
-            <BoatParts />
+            {/* the marker dropper is no longer on the robot */}
+            <MarkerRackContext.Provider value={false}>
+              <BoatParts />
+            </MarkerRackContext.Provider>
           </ThrusterClampsContext.Provider>
         </PinsContext.Provider>
       </group>

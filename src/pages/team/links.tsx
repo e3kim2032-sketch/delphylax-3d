@@ -1,9 +1,6 @@
 import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { failure } from '../../data/derive'
-import { t } from '../../data/text'
-import { useHref, failureAnchor } from '../../ui'
-import { L } from './labels'
+import { useHref } from '../../ui'
 
 /** A link written in the data: resolved from the site root; an outside link opens in a new tab. */
 export function DataLink({ to, className, children }: { to: string; className?: string; children: ReactNode }) {
@@ -33,14 +30,5 @@ export function TextLink({ to, children, className = '', arrow = false }: { to: 
       <span>{children}</span>
       {arrow && <ArrowRight size={16} aria-hidden />}
     </DataLink>
-  )
-}
-
-/** A link to one failure card on the Journey page. Its text is that failure's title. */
-export function FailureLink({ id, className = '' }: { id: string; className?: string }) {
-  return (
-    <TextLink to={failureAnchor(id)} className={className} arrow>
-      <span className="tm-link__lead">{t(L.onJourney)}</span> {t(failure(id).title)}
-    </TextLink>
   )
 }

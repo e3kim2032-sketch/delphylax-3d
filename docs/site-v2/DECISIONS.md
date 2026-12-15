@@ -699,3 +699,84 @@ Works, Limitations and Improvements now?", he answered "Yes, regroup". Done:
 - Kept in the repo, unbuilt: `simulator/index.html`, `src/pages/simulator/`, `src/sim/` and
   `tools/check/sim.mjs`. It runs with `npm run dev` at /simulator/. The Robot page's own
   "Simulated field test" chapter is a different thing and stays.
+
+## A project site, not a progress report (Eddie, Dec 8, 2026)
+
+- Eddie's brief: rewrite the site's content so it tells the journey to KSEF judges and
+  visitors who scan a QR code (about two minutes), not a progress report. Keep the 3D
+  design, layout, animations, colours, the 3D robot and the Team page. The full list of
+  what goes and what changes is `docs/site-v2/REWRITE.md`; Eddie answered "Yes, build it".
+- His answers to the list's questions: the Sonar card names both SEN0599s (depth and
+  ahead); the firefighters' existing quote stays word for word; the Team page loses only
+  its progress wording (and its empty photo frames: no faces anywhere).
+- Facts from the brief, in Eddie's words, now on the site as design:
+  - The Delphylax Pod is a glowing float at the back of the robot, released next to a
+    person by a servo and a string, so the person holds the float and not the robot.
+  - The Operator App: live video, sensors, a map and manual control over the robot's own
+    WiFi, with no internet or router needed.
+  - The camera sends live video to the operator's phone.
+  - Floodscout taught: watertight is not enough, it needs power for real currents, and
+    fewer custom parts.
+  - Mudsight restarted the robot as a PVC-pipe catamaran with brushless underwater
+    thrusters. Delphylax added the heat camera, sonar, LiDAR, a sealed electronics box
+    and the rescue Pod.
+  - What's next: autopilot, a long-range link, voice; the fourth bullet is reading sonar
+    and heat together (Eddie's "the plan" of Dec 5).
+- Defaults Eddie left standing (REWRITE.md questions 5 to 10): the camera card and the
+  app's map are described as designed; the competitor table drops its "How it gets in
+  the water" column; the servo bought for the markers stays off the parts list until
+  Eddie says the Pod uses it; the brief's "Gangnam 2022" is written "Seoul, August 2022",
+  as the sources say; lights, leak sensor and battery get no card of their own.
+- The marker dropper is no longer on the robot, and it is off every page.
+- The Robot page's "Simulated field test", the proof board and the cost chapter are off
+  the Robot page. The SEN0599 "first order was cancelled" lines are deleted from the data.
+- Where the build differs a little from REWRITE.md (Dec 9, 2026):
+  - The menu's line for Journey reads "Four chapters, from the problem to Delphylax.",
+    because the first chapter is the problem, not Floodscout.
+  - The Pod's length is "372 mm" (the CAD file's size) and the boat's "940 mm, nose to
+    tail" (the hero's "94 cm"), both without "about", as the no-hedging rule asks.
+  - The marker rack, disc and shroud are off the Journey page's list of printed parts.
+    Their CAD files stay in `public/models/cad/`.
+  - A member's photo on the Team page appears only when Eddie supplies one (hands and
+    hardware). With none, nothing is drawn.
+  - The text a browser shows without JavaScript (`index.html` and the other pages'
+    `index.html`) is rewritten to match, with no "Facts as of" date.
+  - The header's "Facts as of" date and the footer's date line are gone. `SITE.asOf` stays
+    in the data.
+  - On a phone, the film's Pod chapter has its own camera shot (`POD_PORTRAIT` in
+    `src/components/canvas/CameraRig.tsx`), as the hero already had. The wide-screen shot
+    cut the boat off at the edge of a narrow frame. From further off the bow and low over
+    the water, the boat, the Pod lifted above it, the Pod in the water and the boat backing
+    away all sit above the chapter's words. Wide screens keep the old shot.
+
+## The Team page, made simple (Eddie, Dec 15, 2026)
+
+- Eddie asked to change the roles, to use the team's photos (his own came first; Minnie's
+  and Luna's will follow), to take out anything that sounds unsure ("data as of", "on the
+  bench"), and to make the Team page "a super simple one" like wifind.tech/our-team,
+  without the whole journey.
+- His message said he was communication director and writer, then corrected it: Luna is
+  communication director. Asked, he chose: Eddie, project lead and builder; Minnie, policy
+  researcher; Luna, communication director and writer.
+- Asked what stays on the Team page, he chose "only the three of us". The page is now the
+  headline, the one line about the team, the three members (photo, name, role) and the
+  boat picture with the knight. Off the page, kept in `src/data/team.ts` and the
+  components in `src/pages/team/`: the heat-camera loop, who we talked to (the fire
+  station's words are still in the Robot film's Pod chapter), the flood index and the
+  pilot plan.
+- Faces: his photo replaces the Dec 8 "no faces anywhere" rule for the Team page. It is
+  cropped to him (no one else from the street, no shop sign, no phone screen) and saved as
+  `public/photos/team/eddie.webp` in sRGB with no hidden data. Until Minnie's and Luna's
+  photos come, each shows the first letter of the name in a coral circle (his choice).
+- Unsure words: the header's "Facts as of" date, the stamps and the status words were
+  already gone from the pages in the Dec 8 rewrite, which is built here but not yet
+  published, so the live site still shows them until it is. Also changed: the How-it-works
+  note reads "The 3D model shows the design."; our dollar figures lose "about"; the money
+  block loses the line "Every figure of ours in this block is worked out from our cost
+  estimate." and "Every price here is an estimate, not a quote." (each price keeps its own
+  Estimate mark); the Estimate key reads "Our own planning number.". Kept, because the
+  rules require them: "3D model, not a photo", "Our concept picture, not a photo", the
+  Estimate and Paid marks, and "no price yet" on the 7 lines with no price.
+- The menu's picture of the Team page (`public/menu/team.webp`) is a new capture of the new
+  page.
+
