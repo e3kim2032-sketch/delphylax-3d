@@ -23,8 +23,8 @@ const WAYPOINTS: Record<string, Waypoint> = {
   how: { pos: new THREE.Vector3(2.5, 1.75, 5.3), look: new THREE.Vector3(0.22, 0.74, -0.05), fov: 40 },
   // astern, looking forward: the Pod is let down off the back in front of the camera and the robot moves off into the distance
   pod: { pos: new THREE.Vector3(-4.4, 1.35, 2.2), look: new THREE.Vector3(0.2, 0.05, -1.1), fov: 38 },
-  // what's next: back up over the water, the boat on open water to the side of the list
-  next: { pos: new THREE.Vector3(0.2, 1.5, 5.9), look: new THREE.Vector3(-1.55, -0.25, 0), fov: 38 },
+  // what's next: back up over the water: the Pod glowing where it was let go, and the robot that backed away from it
+  next: { pos: new THREE.Vector3(1.0, 1.55, 6.6), look: new THREE.Vector3(1.05, -0.3, 0), fov: 38 },
 }
 
 // from the side the low light is behind, so the phone gets the light path on the water too
@@ -89,8 +89,9 @@ export function CameraRig() {
       tmpLook.y += 0.7
     }
     if (back !== 1) tmpPos.sub(tmpLook).multiplyScalar(back).add(tmpLook)
-    // a phone in the Pod chapter takes its own shot, blended in and out as the chapter comes and goes
-    const inPod = portrait ? Math.max(0, 1 - Math.abs(p - POD_AT)) : 0
+    // a phone in the Pod chapter takes its own shot, blended in as the chapter comes, and keeps it for
+    // the last chapter, so the Pod and the robot that backed away from it stay above the links
+    const inPod = portrait ? (p >= POD_AT ? 1 : Math.max(0, 1 - (POD_AT - p))) : 0
     if (inPod > 0) {
       tmpPos.lerp(POD_PORTRAIT.pos, inPod)
       tmpLook.lerp(POD_PORTRAIT.look, inPod)

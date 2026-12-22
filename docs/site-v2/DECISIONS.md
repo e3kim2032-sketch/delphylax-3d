@@ -801,8 +801,7 @@ Built here, on `site-v2`, not yet published:
   it, and the knight still sits on the cabin's roof. The pitch keeps the old drawn boat.
 - The Pod in the film is the Pod inside the new file (372 mm, the same size and shape as
   `delphylax_pod.glb`, plus the noodle). It hangs off the back, the file's own animation
-  lowers it, it floats and glows green, and the robot drives on, away from it. The camera
-  for that chapter now stands astern. The Journey stage's "The Pod" view still shows
+  lowers it, and it floats and glows green. The camera for that chapter now stands astern. The Journey stage's "The Pod" view still shows
   `delphylax_pod.glb`, now in white.
 - Taking the robot apart uses the file's own parts. Pins show only parts the file has; the
   Operator App card rings the electronics box (the file has no separate ESP32 board).
@@ -842,5 +841,10 @@ The Blender session sent a new export the same day, copied over
 - The boat picture, the Team page's knight and the menu pictures of the Robot and Journey
   pages were made again from it.
 
-Still open: the Pod chapter's line "The robot backs away" (in the animation the robot
-now drives forward, away from the Pod behind it).
+The Pod chapter says "The robot backs away", but the robot drove forward, away from the
+Pod. Eddie chose to change the animation. The Pod lands between the two hulls at the
+back, so reversing straight off would run into it. Asked how the real robot backs away,
+he chose "Turn, then back away": it drives forward a little, far enough to turn without
+its hulls sweeping the Pod, turns round to face the float (its lights and cameras on it),
+then reverses away. The last chapter's camera frames the glowing Pod and the robot facing
+it, and a phone keeps the Pod chapter's shot for the last chapter.

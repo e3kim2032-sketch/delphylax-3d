@@ -522,12 +522,18 @@ const filmPod = (): PodCue => {
   const at = useSiteStore.getState().podDropAt
   return { dropped: at !== null, since: at === null ? 0 : podSince(at), reduce: REDUCED }
 }
-/** how far the robot moves off once the Pod is in the water: forward, since the Pod went off its back */
-const MOVE_OFF = 2.6
+/*
+  After the drop the robot backs away (Eddie, Dec 22, 2026: "Turn, then back away"). The Pod lands
+  between the two hulls at the back, so reversing straight off would run into it: the robot drives
+  forward far enough to turn without its hulls sweeping the Pod, turns round on the spot to face
+  the float (its lights and cameras on it), then reverses away from it.
+*/
+const CLEAR = 1.3 // forward, until the robot can turn clear of the Pod
+const BACK_OFF = 1.5 // then backwards, facing the Pod
 
 /**
  * The robot on the Robot page's water: it floats, comes apart for "How it works", pings
- * with its sonar, lets the Pod down off its back and moves off so the person holds the
+ * with its sonar, lets the Pod down off its back and backs away so the person holds the
  * float and not the robot. The knight looks for the first group here, the boat's own.
  */
 export function SiteRobot() {
@@ -551,13 +557,19 @@ export function SiteRobot() {
     g.position.y = 0.02 + 16 * MM + Math.sin(t * 0.9) * 0.025 * (1 - depth * 0.6)
     g.rotation.z = Math.sin(t * 0.7) * 0.02
     g.rotation.x = Math.sin(t * 0.55 + 1) * 0.015
-    // once the Pod is in the water the robot moves off, bow first, away from it
-    const away = st.podDropAt === null ? 0 : THREE.MathUtils.smoothstep(podSince(st.podDropAt), LOWER + 0.9, LOWER + 4.4)
-    off.current = REDUCED ? MOVE_OFF * away : THREE.MathUtils.lerp(off.current, MOVE_OFF * away, 1 - Math.exp(-dt * 5))
+    // once the Pod is in the water: clear it, turn round to face it, back away from it
+    const since = st.podDropAt === null ? -1 : podSince(st.podDropAt)
+    const go = LOWER + 0.5
+    const clear = THREE.MathUtils.smoothstep(since, go, go + 1.6)
+    const turn = THREE.MathUtils.smoothstep(since, go + 1.3, go + 3.5)
+    const back = THREE.MathUtils.smoothstep(since, go + 3.3, go + 6.5)
+    const x = CLEAR * clear + BACK_OFF * back
+    off.current = REDUCED ? x : THREE.MathUtils.lerp(off.current, x, 1 - Math.exp(-dt * 5))
     g.position.x = off.current
-    const yaw = -Math.PI / 2 + st.pointer.x * 0.1
-    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, yaw, 1 - Math.exp(-dt * 2))
-    sceneRefs.heading = ((178 + st.pointer.x * 12 + 360) % 360 + 360) % 360
+    // the bow swings round past the camera's side of the water
+    const yaw = -Math.PI / 2 - Math.PI * turn + st.pointer.x * 0.1
+    g.rotation.y = REDUCED ? yaw : THREE.MathUtils.lerp(g.rotation.y, yaw, 1 - Math.exp(-dt * 2))
+    sceneRefs.heading = ((178 + 180 * turn + st.pointer.x * 12 + 360) % 360 + 360) % 360
 
     g.updateMatrixWorld()
     tmp.copy(sonar).applyMatrix4(g.matrixWorld)
