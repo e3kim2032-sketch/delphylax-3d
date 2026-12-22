@@ -21,8 +21,8 @@ const WAYPOINTS: Record<string, Waypoint> = {
   problem: { pos: new THREE.Vector3(-3.7, -0.5, 4.4), look: new THREE.Vector3(-1.5, -0.56, 0), fov: 44 },
   // surface level, exploded parts rise above
   how: { pos: new THREE.Vector3(2.5, 1.75, 5.3), look: new THREE.Vector3(0.22, 0.74, -0.05), fov: 40 },
-  // ahead of the bow, looking back: the Pod lands in front and the boat backs away into the distance
-  pod: { pos: new THREE.Vector3(4.3, 1.3, 2.7), look: new THREE.Vector3(-0.75, 0.15, 1.5), fov: 38 },
+  // astern, looking forward: the Pod is let down off the back in front of the camera and the robot moves off into the distance
+  pod: { pos: new THREE.Vector3(-4.4, 1.35, 2.2), look: new THREE.Vector3(0.2, 0.05, -1.1), fov: 38 },
   // what's next: back up over the water, the boat on open water to the side of the list
   next: { pos: new THREE.Vector3(0.2, 1.5, 5.9), look: new THREE.Vector3(-1.55, -0.25, 0), fov: 38 },
 }
@@ -30,13 +30,12 @@ const WAYPOINTS: Record<string, Waypoint> = {
 // from the side the low light is behind, so the phone gets the light path on the water too
 const HERO_PORTRAIT: Waypoint = { pos: new THREE.Vector3(4.45, 0.52, 3.6), look: new THREE.Vector3(-0.1, 0.88, 0), fov: 44 }
 /*
-  A phone's Pod chapter. The desktop shot looks across the boat, and a narrow frame cut the
-  boat off at its edge. From further off the bow and low over the water, the boat, the Pod
-  lifted above it, the spot where the Pod lands (starboard, about 1.2 m out) and the whole
-  path the boat backs along (to x = -2.9) all sit in the top of the screen, between the
-  header and the chapter's words, with the horizon still in view.
+  A phone's Pod chapter. A narrow frame cuts the robot off at its edge, so the camera stands
+  further back, astern and low over the water: the robot, the Pod hanging off its back, the
+  spot where it is let down and the path the robot moves off along (to x = 2.6) all sit in
+  the top of the screen, between the header and the chapter's words, with the horizon in view.
 */
-const POD_PORTRAIT: Waypoint = { pos: new THREE.Vector3(8, 0.7, 3.2), look: new THREE.Vector3(-0.4, -1.15, 0.45), fov: 40 }
+const POD_PORTRAIT: Waypoint = { pos: new THREE.Vector3(-8, 0.7, 2.6), look: new THREE.Vector3(0.6, -1.15, -0.2), fov: 40 }
 
 const ORDER = SECTIONS.map((s) => s.id)
 const POD_AT = ORDER.indexOf('pod')

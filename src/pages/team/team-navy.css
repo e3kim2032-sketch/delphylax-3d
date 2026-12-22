@@ -179,8 +179,8 @@
 /* the knight on the cabin's roof in the picture: its size and place are fractions of the picture */
 .tm-boat__knight {
   position: absolute;
-  left: 55.5%;
-  top: 6.5%;
+  left: 53.5%;
+  top: 8.2%;
   width: 9.5%;
   font-size: inherit;
 }

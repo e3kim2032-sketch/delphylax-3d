@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, Preload, Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
-import { DelphylaxModel, HiddenPinsContext, MarkerRackContext, SearchlightAimContext, ThrusterClampsContext } from './DelphylaxModel'
+import { HiddenPinsContext, MarkerRackContext, SearchlightAimContext, ThrusterClampsContext } from './DelphylaxModel'
+import { SiteRobot } from './Robot'
 import type { PartId } from '../../data/research'
 import { CameraRig } from './CameraRig'
 import { Sea, CastShadows } from '../../three/Sea'
@@ -205,7 +206,8 @@ export function Scene() {
               <MarkerRackContext.Provider value={false}>
                 <SearchlightAimContext.Provider value={beam}>
                   <Lean>
-                    <DelphylaxModel />
+                    {/* the robot from its own 3D model (Robot.tsx); the pitch keeps its old boat */}
+                    <SiteRobot />
                     {/* the knight, aboard: it must come right after the boat, which it looks for beside itself */}
                     <KnightCrew cue={crewCue} still={REDUCED} />
                   </Lean>

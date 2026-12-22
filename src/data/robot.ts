@@ -11,7 +11,8 @@ export const HERO = {
   sentence: tx('Delphylax is a 94 cm robot boat designed to find people in flooded streets and leave them a float.'),
   picture: {
     file: 'boat.webp',
-    alt: tx('3D model of the Delphylax boat: two white pipe hulls with coral nose cones, a deck, a coral cabin with a fin, and the dolphin-shaped Pod on the deck.'),
+    /* the robot's own 3D model (Dec 22, 2026), seen from astern; it was a coral drawing of the plan before */
+    alt: tx('3D model of the Delphylax robot: two white pipe hulls, a black deck, a white cabin with a fin and a LiDAR on top, and the white dolphin-shaped Pod hanging at the back with a blue pool noodle on its tail.'),
     kind: 'model' as 'model' | 'photo',
     width: 1600,
     height: 853,
@@ -32,6 +33,8 @@ export interface HowPart {
   id: string
   /** the numbered pin on the 3D model that this card rings, if there is one */
   pin: string | null
+  /** where on the robot, for a pin that sits in more than one place (the sensors: on top, at the front, the two sonars) */
+  spot?: 'top' | 'front' | 'heat' | 'sonar'
   name: Text
   does: Text
 }
@@ -48,12 +51,12 @@ export const HOW = {
   modelNote: tx('The 3D model shows the design.'),
   parts: [
     { id: 'hulls', pin: 'hulls', name: tx('Hulls and thrusters'), does: tx('It floats on two PVC pipe hulls, driven by two brushless underwater thrusters. Running one faster than the other turns it.') },
-    { id: 'heat-camera', pin: 'sensors', name: tx('Heat camera'), does: tx('Spots a warm body on the surface of the water and shows it on the phone. It cannot see under water.') },
-    { id: 'sonar', pin: 'sensors', name: tx('Sonar'), does: tx('Two sonar sensors under the water: one measures the depth under the robot, one looks ahead.') },
-    { id: 'lidar', pin: null, name: tx('LiDAR'), does: tx('A laser scanner that sees obstacles all around, above the water.') },
-    { id: 'camera', pin: null, name: tx('Camera'), does: tx('Sends live video to the operator’s phone.') },
+    { id: 'heat-camera', pin: 'sensors', spot: 'heat', name: tx('Heat camera'), does: tx('Spots a warm body on the surface of the water and shows it on the phone. It cannot see under water.') },
+    { id: 'sonar', pin: 'sensors', spot: 'sonar', name: tx('Sonar'), does: tx('Two sonar sensors under the water: one measures the depth under the robot, one looks ahead.') },
+    { id: 'lidar', pin: 'sensors', spot: 'top', name: tx('LiDAR'), does: tx('A laser scanner that sees obstacles all around, above the water.') },
+    { id: 'camera', pin: 'sensors', spot: 'front', name: tx('Camera'), does: tx('Sends live video to the operator’s phone.') },
     { id: 'pod', pin: 'pod', name: tx('The Pod'), does: tx('A glowing float at the back of the robot, released next to a person. See the next chapter.') },
-    { id: 'app', pin: 'esp32', name: tx('Operator App'), does: tx('Live video, sensor readings, a map and manual control, over the robot’s own WiFi. No internet or router needed.') },
+    { id: 'app', pin: 'box', name: tx('Operator App'), does: tx('Live video, sensor readings, a map and manual control, over the robot’s own WiFi. No internet or router needed.') },
   ] as HowPart[],
 } as const
 
@@ -78,7 +81,7 @@ export const POD = {
   animation: tx('Animation, not a real drop.'),
   modelCaption: tx('The Pod’s own CAD model'),
   replay: tx('Replay the drop'),
-  picture: { file: 'pod.webp', width: 1131, height: 666, alt: tx('The Delphylax Pod: a chunky coral dolphin-shaped float with a dorsal fin, a tail and raised DELPHYLAX lettering.') },
+  picture: { file: 'pod.webp', width: 1131, height: 666, alt: tx('The Delphylax Pod: a chunky white dolphin-shaped float with a dorsal fin, a tail and raised DELPHYLAX lettering.') },
 } as const
 
 /** What's next: what is not built yet, as one short list with no dates (Eddie's brief, Dec 8, 2026). */

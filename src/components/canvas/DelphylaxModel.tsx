@@ -112,13 +112,13 @@ export interface SearchlightAim {
 }
 export const SearchlightAimContext = createContext<SearchlightAim | null>(null)
 
-function Pin(props: { id: PartId; at: [number, number, number] }) {
+export function Pin(props: { id: PartId; at: [number, number, number]; spot?: string }) {
   const on = useContext(PinsContext)
   const hidden = useContext(HiddenPinsContext)
   return on && !hidden.has(props.id) ? <PinInner {...props} /> : null
 }
 
-function PinInner({ id, at }: { id: PartId; at: [number, number, number] }) {
+function PinInner({ id, at, spot }: { id: PartId; at: [number, number, number]; spot?: string }) {
   const select = useSiteStore((s) => s.selectPart)
   const selected = useSiteStore((s) => s.selectedPart)
   const ref = useRef<HTMLButtonElement>(null)
@@ -140,6 +140,7 @@ function PinInner({ id, at }: { id: PartId; at: [number, number, number] }) {
       <button
         ref={ref}
         tabIndex={-1}
+        data-spot={spot}
         aria-label={`${n}: ${part.name}`}
         onClick={(e) => {
           e.stopPropagation()

@@ -1,11 +1,11 @@
-import { useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
-import { BoatParts, MarkerRackContext, PinsContext, ThrusterClampsContext } from '../components/canvas/DelphylaxModel'
+import { PinsContext } from '../components/canvas/DelphylaxModel'
+import { RobotParts, ROBOT_FILE, POD_WHITE } from '../components/canvas/Robot'
 import { CastShadows } from '../three/Sea'
-import { Pod, usePodGeometry, POD_ORIENT, POD_CORAL } from '../components/canvas/Pod'
+import { usePodGeometry, POD_ORIENT } from '../components/canvas/Pod'
 import { MM } from '../components/canvas/sceneRefs'
 
 /**
@@ -13,31 +13,21 @@ import { MM } from '../components/canvas/sceneRefs'
  * transparent background, with the same lights as the live scene. Open it in
  * `npm run dev` and screenshot it to refresh the images in public/:
  *
- *   /tools/render.html            the boat with the Pod on deck   -> boat.webp
+ *   /tools/render.html            the robot, its Pod at the back  -> boat.webp
  *   /tools/render.html?shot=pod   the Pod alone, three-quarter    -> pod.webp
  *   /tools/render.html?shot=top   the Pod alone, from above       -> pod-top.webp
  *   /tools/render.html?shot=side  the Pod alone, from the side    -> the outline in pod-mark.png and fin-mark.png
  */
 const POD_MODEL = '/models/delphylax_pod.glb'
 const shot = new URLSearchParams(window.location.search).get('shot') ?? 'boat'
-const podOnDeck = () => ({ show: true, dropped: false, since: 0, reduce: true })
-
+/** The robot from its own 3D model, as the site draws it, with the Pod hanging at its back. */
 function Boat() {
-  const boat = useRef<THREE.Group>(null)
   return (
-    <>
-      <group ref={boat} rotation={[0, -Math.PI / 2, 0]} position={[0, 0.055, 0]}>
-        <PinsContext.Provider value={false}>
-          {/* as on the site: the thruster body spins, so it is drawn without hose clamps */}
-          <ThrusterClampsContext.Provider value={false}>
-            <MarkerRackContext.Provider value={false}>
-              <BoatParts />
-            </MarkerRackContext.Provider>
-          </ThrusterClampsContext.Provider>
-        </PinsContext.Provider>
-      </group>
-      <Pod boat={boat} control={podOnDeck} url={POD_MODEL} />
-    </>
+    <group rotation={[0, -Math.PI / 2, 0]} position={[0, 0.055, 0]}>
+      <PinsContext.Provider value={false}>
+        <RobotParts url={`/${ROBOT_FILE}`} />
+      </PinsContext.Provider>
+    </group>
   )
 }
 
@@ -48,14 +38,14 @@ function PodAlone({ yaw }: { yaw: number }) {
   return (
     <group rotation={[0, -Math.PI / 2 + yaw, 0]}>
       <mesh geometry={geo} rotation={POD_ORIENT} scale={MM}>
-        <meshPhysicalMaterial color={POD_CORAL} roughness={0.42} clearcoat={0.55} clearcoatRoughness={0.3} envMapIntensity={0.9} />
+        <meshPhysicalMaterial color={POD_WHITE} roughness={0.5} clearcoat={0.3} clearcoatRoughness={0.4} envMapIntensity={0.9} />
       </mesh>
     </group>
   )
 }
 
 const CAMERAS: Record<string, { fov: number; position: [number, number, number]; look: [number, number, number] }> = {
-  boat: { fov: 18, position: [2.9, 1.55, 4.7], look: [0.05, 0.16, 0] },
+  boat: { fov: 17, position: [-3.9, 1.9, -3.7], look: [0.0, 0.16, -0.12] },
   pod: { fov: 20, position: [1.25, 0.75, 2.2], look: [0, 0, 0] },
   top: { fov: 14, position: [0, 4.2, 0.001], look: [0, 0, 0] },
   side: { fov: 12, position: [0, 0, 4.4], look: [0, 0, 0] },
@@ -106,9 +96,10 @@ createRoot(document.getElementById('root')!).render(
       </>
     ) : (
       <>
-        <ambientLight intensity={0.4} color="#9fb8cc" />
-        <hemisphereLight args={['#6f94b3', '#101820', 0.6]} />
-        <directionalLight position={[3, 6, 2]} intensity={2.2} color="#c7dcff" />
+        {/* the Pod is printed white: a near-neutral key, so it does not read as blue */}
+        <ambientLight intensity={0.4} color="#c8d2da" />
+        <hemisphereLight args={['#b4c4d2', '#101820', 0.6]} />
+        <directionalLight position={[3, 6, 2]} intensity={2.4} color="#f6f4f0" />
         <pointLight position={[-3, 1.2, -2.5]} intensity={3.2} color="#ff6fae" distance={10} decay={2} />
         <pointLight position={[2.5, -1.2, 2.5]} intensity={3} color="#3b9eff" distance={10} decay={2} />
       </>

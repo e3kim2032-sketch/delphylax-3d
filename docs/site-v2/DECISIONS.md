@@ -784,3 +784,63 @@ Works, Limitations and Improvements now?", he answered "Yes, regroup". Done:
   `public/photos/team/luna.webp` in sRGB with no hidden data; the menu picture was captured
   again. Minnie still shows her letter until her photo comes.
 
+
+## The robot's own 3D model (Eddie, Dec 22, 2026)
+
+Eddie asked for the site's boat to be updated to the new 3D model of the whole robot
+("it needs to be updated to - the model"), made in a separate Blender session and handed
+over as `public/models/delphylax_robot.glb` (one file, 2.76 MB). What the Blender session
+had confirmed with him: the Pod is printed white, a blue pool noodle about 30 cm long sits
+on its tail, it hangs off the back and goes into the water off the back, it lights green
+when it touches the water, and the yellow fish finder sits in a purple holder at the front.
+
+Built here, on `site-v2`, not yet published:
+
+- The film and the Journey stage draw the robot from the new file in its own colours: white
+  pipe hulls and cabin, black deck, white Pod. The navy and coral stay in the page around
+  it, and the knight still sits on the cabin's roof. The pitch keeps the old drawn boat.
+- The Pod in the film is the Pod inside the new file (372 mm, the same size and shape as
+  `delphylax_pod.glb`, plus the noodle). It hangs off the back, the file's own animation
+  lowers it, it floats and glows green, and the robot drives on, away from it. The camera
+  for that chapter now stands astern. The Journey stage's "The Pod" view still shows
+  `delphylax_pod.glb`, now in white.
+- Taking the robot apart uses the file's own parts. Pins show only parts the file has; the
+  Operator App card rings the electronics box (the file has no separate ESP32 board).
+- The maker's printing on the pipe (a stock code) is hidden.
+- New pictures from the same model: `public/boat.webp` (from astern, so the Pod and noodle
+  show), `public/pod.webp` (white), and the menu pictures of the Robot and Journey pages.
+  The knight on the Team page's boat picture was moved onto the new roof. The two
+  descriptions (alt text) say white.
+
+Eddie's answers, the same day:
+
+- Colour: "white", for the robot and the Pod.
+- The downward sonar: "there is one in the middle of the board facing downwards", that is,
+  in the middle of the deck.
+- The heat camera: "in the deck with the lights and the camera", that is, at the front of
+  the cabin. In the film the Heat camera and Camera cards now ring that spot, the Sonar
+  card rings the sonar at the bow and the LiDAR card the scanner on top (the LiDAR and
+  Camera cards had no pin before, because the old drawn boat had neither).
+- Length: "length is 940". The site keeps 940 mm.
+- The Pod rule: "the pod just ignore that rule". The Pod in the film comes from the
+  robot's model; the rule in CLAUDE.md now says so.
+
+The Blender session sent a new export the same day, copied over
+`public/models/delphylax_robot.glb` (the first export was kept outside the repo):
+
+- The hulls are 940 mm end to end. The nose cones follow Eddie's own CAD file
+  (`mudsight.scad`), and the end caps were shortened to fit. Nothing else moved.
+- The downward sonar is in the file, at the centre of the deck's underside, facing down. It
+  is the sensor alone: how it is held and how far down it hangs are not known, so it has
+  no holder, and its height is the modeller's placement. On the site it stays in place when
+  the robot is taken apart, and the Sonar card rings both sonars.
+- The heat camera: the real front panel has the two lights in the middle and one small hole
+  on each side. Asked which hole is the heat camera, Eddie answered "Left hole" (seen from
+  the front, the robot's starboard side). A third export names that part `Heat_camera` (it
+  was `Front_cam_lens`); the Heat camera card rings it, and the Camera card rings the front
+  panel. The hole on the other side has no part behind it and no label.
+- The boat picture, the Team page's knight and the menu pictures of the Robot and Journey
+  pages were made again from it.
+
+Still open: the Pod chapter's line "The robot backs away" (in the animation the robot
+now drives forward, away from the Pod behind it).

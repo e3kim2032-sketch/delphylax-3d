@@ -3,8 +3,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
-import { BoatParts, MarkerRackContext, PinsContext, ThrusterClampsContext, mm, LIDAR_AT, BOAT_S } from '../components/canvas/DelphylaxModel'
-import { Pod, POD_CORAL, POD_ORIENT, usePodGeometry } from '../components/canvas/Pod'
+import { PinsContext, BOAT_S } from '../components/canvas/DelphylaxModel'
+import { POD_ORIENT, usePodGeometry } from '../components/canvas/Pod'
+import { RobotParts, ROBOT_FILE, ROBOT_HALOS, POD_WHITE } from '../components/canvas/Robot'
 import type { PartId } from '../data/research'
 import { Sea, CastShadows } from './Sea'
 import type { Look, V3 } from './look'
@@ -141,16 +142,15 @@ export function Stage({
 }
 
 /* ------------------------------------------------------------------ */
-/* A boat that only floats: no pins, no pings, the Pod on its deck       */
+/* A boat that only floats: no pins, no pings, the Pod hanging at its back */
 /* ------------------------------------------------------------------ */
 /** the Pod's CAD file, relative to the site root */
 const POD_FILE = 'models/delphylax_pod.glb'
-const DOCKED = () => ({ show: true, dropped: false, since: 0, reduce: true })
 
 /**
- * `root` is the path from the page back to the site root ("./" on Robot, "../" elsewhere). The Pod's file is
- * fetched from there, so it loads on every page of the built site. (React context does not reach inside the
- * canvas, so the page passes it in.)
+ * The robot from its own 3D model (components/canvas/Robot.tsx). `root` is the path from the page back to the
+ * site root ("./" on Robot, "../" elsewhere). The model's file is fetched from there, so it loads on every page
+ * of the built site. (React context does not reach inside the canvas, so the page passes it in.)
  */
 export function FloatingBoat({ yaw = -Math.PI / 2, still = false, boatRef, root = './' }: { yaw?: number; still?: boolean; boatRef?: RefObject<THREE.Group | null>; root?: string }) {
   const own = useRef<THREE.Group>(null)
@@ -167,16 +167,9 @@ export function FloatingBoat({ yaw = -Math.PI / 2, still = false, boatRef, root 
     <>
       <group ref={boat} rotation={[0, yaw, 0]}>
         <PinsContext.Provider value={false}>
-          {/* the thruster body spins, so it is not clamped: the site's boat is drawn without those clamps */}
-          <ThrusterClampsContext.Provider value={false}>
-            {/* the marker dropper is no longer on the robot */}
-            <MarkerRackContext.Provider value={false}>
-              <BoatParts />
-            </MarkerRackContext.Provider>
-          </ThrusterClampsContext.Provider>
+          <RobotParts url={`${root}${ROBOT_FILE}`} />
         </PinsContext.Provider>
       </group>
-      <Pod boat={boat} control={DOCKED} url={`${root}${POD_FILE}`} />
     </>
   )
 }
@@ -192,7 +185,8 @@ export function FloatingBoat({ yaw = -Math.PI / 2, still = false, boatRef, root 
 export function PodAlone({ still = false, root = './' }: { still?: boolean; root?: string }) {
   const g = useRef<THREE.Group>(null)
   const geo = usePodGeometry(`${root}${POD_FILE}`)
-  const skin = useMemo(() => new THREE.MeshPhysicalMaterial({ color: POD_CORAL, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3, envMapIntensity: 0.9 }), [])
+  // printed white (Eddie, Dec 21-22, 2026)
+  const skin = useMemo(() => new THREE.MeshPhysicalMaterial({ color: POD_WHITE, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.9 }), [])
   useFrame(({ clock }) => {
     const grp = g.current
     if (!grp) return
@@ -281,27 +275,8 @@ export function CadAlone({ url, still = false }: { url: string; still?: boolean 
 /* ------------------------------------------------------------------ */
 /* Halo rings on one part of the boat                                    */
 /* ------------------------------------------------------------------ */
-/** where the rings sit for each part id, in the boat's own coordinates (the pitch stage uses the same spots) */
-const HALO_AT: Partial<Record<PartId, { at: V3; r: number }[]>> = {
-  hulls: [
-    { at: mm(-210, -440, 0), r: 0.2 },
-    { at: mm(210, -440, 0), r: 0.2 },
-  ],
-  deck: [{ at: mm(0, 60, 62), r: 0.5 }],
-  box: [{ at: mm(0, 20, 130), r: 0.34 }],
-  esp32: [{ at: mm(35, 30, 96), r: 0.15 }],
-  battery: [{ at: mm(-40, 30, 96), r: 0.15 }],
-  escs: [{ at: mm(36, 100, 96), r: 0.15 }],
-  thrusters: [
-    { at: mm(-210, 310, -111), r: 0.17 },
-    { at: mm(210, 310, -111), r: 0.17 },
-  ],
-  sensors: [
-    { at: mm(0, -192, 141), r: 0.22 },
-    { at: mm(0, -277, -6), r: 0.17 },
-    { at: mm(LIDAR_AT[0], LIDAR_AT[1], LIDAR_AT[2] + 24), r: 0.15 },
-  ],
-}
+/** where the rings sit for each part id, in the boat's own coordinates, on the robot's 3D model */
+const HALO_AT = ROBOT_HALOS
 
 function Ring({ at, r, boat, still }: { at: V3; r: number; boat: RefObject<THREE.Group | null>; still: boolean }) {
   const g = useRef<THREE.Group>(null)

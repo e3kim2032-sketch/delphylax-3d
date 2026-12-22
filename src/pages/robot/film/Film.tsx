@@ -521,7 +521,13 @@ export function Film() {
       // and draws back before the beat ends. A part with no pin on the model has no line.
       const svg = leader.current
       if (svg) {
-        const pin = ch.id === 'how' && b > 0 ? document.querySelector('.scene-root .sonar-ring')?.closest('button') : null
+        // a part ringed in more than one place (the sensors) shows only the spot this card is about
+        const spot = ch.id === 'how' && b > 0 ? HOW.parts[b - 1].spot : undefined
+        for (const el of document.querySelectorAll<HTMLElement>('.scene-root button[data-spot]')) {
+          el.style.visibility = spot && el.dataset.spot !== spot ? 'hidden' : ''
+        }
+        const ring = spot ? `.scene-root button[data-spot="${spot}"] .sonar-ring` : '.scene-root .sonar-ring'
+        const pin = ch.id === 'how' && b > 0 ? document.querySelector(ring)?.closest('button') : null
         const label = pin ? titlesBox.current?.querySelector('.fc-count') : null
         const grow = pin && label ? smooth(w, 0.05, 0.22) * (1 - smooth(w, 0.84, 0.96)) : 0
         if (pin && label && grow > 0.01) {
