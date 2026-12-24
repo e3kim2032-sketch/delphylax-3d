@@ -848,3 +848,11 @@ he chose "Turn, then back away": it drives forward a little, far enough to turn 
 its hulls sweeping the Pod, turns round to face the float (its lights and cameras on it),
 then reverses away. The last chapter's camera frames the glowing Pod and the robot facing
 it, and a phone keeps the Pod chapter's shot for the last chapter.
+
+## Minnie's photo (Eddie, Dec 24, 2026)
+
+Eddie sent Minnie's photo: a portrait against a plain blue background, 184 by 214 pixels
+inside a white border. It is the square inside the border (172 pixels, its own size, not
+enlarged), converted from Display P3 to sRGB and saved as `public/photos/team/minnie.webp`
+with no hidden data. Nothing else is in it: no other people and no logo. Her letter circle
+is gone, and the menu's picture of the Team page was captured again with all three photos.

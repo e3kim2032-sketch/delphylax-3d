@@ -63,7 +63,9 @@ export const MEMBERS: Member[] = [
     owns: [tx('Policy and adoption research'), tx('Communications')],
     shows: [{ label: tx('Who would buy it, and how a pilot would run'), href: 'team/#policy' }],
     secondTry: null,
-    photo: null,
+    /* Minnie's photo, from Eddie (Dec 24, 2026): the square inside its white border, in sRGB with
+       no hidden data. It is 172 px, its own size, and is not enlarged. */
+    photo: { file: 'minnie.webp', alt: tx('Minnie, against a plain blue background'), size: 172 },
   },
   {
     id: 'luna',
